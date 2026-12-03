@@ -1,23 +1,58 @@
-# QOPF project delivery
+# Quantum-assisted Optimum-Path Forest (QOPF)
 
-- `code/`: Python classifier, optional compiled CPU gate interpreter, experiments, tests, executed notebook, datasets and numerical evidence.
-- `reports/portugues/` and `reports/english/`: independent LaTeX projects (`main.tex`, `report.pdf`, `figures/`).
-- `validation/`: regression and reconciliation records.
+**Grover-based search for graph-based pattern classification**
 
-## Run
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue) ![NumPy](https://img.shields.io/badge/NumPy-2.x-blue) ![Status](https://img.shields.io/badge/Status-research-orange)
 
-Enter `code/` and follow its README. Quantum conquest always computes squared distances with reversible gates after ideal QRAM feature/cost reads. Classical MST, updates and prediction use ordinary on-demand arithmetic.
+QOPF is a research implementation of the Optimum-Path Forest (OPF) classifier that integrates Grover-based search into the training conquest stage. It uses ideal quantum random-access memory (QRAM) and reversible arithmetic to identify improving targets, while prototype selection, updates and prediction remain classical.
 
-```sh
-python -m experiments.evaluate_real_coordinate --dataset iris --native-distance --seeds 0 --output results/my_iris
+## Highlights
+
+- Reversible X/MCX gate-based squared-distance computation, without a training distance matrix.
+- Sparse classical simulation of quantum search, with an optional compiled CPU gate interpreter.
+- Classical-reference validation on Iris and Wine, plus synthetic benchmarks.
+- Expected phase-oracle query analysis using classical profiles up to one million nodes.
+
+## Results
+
+| Dataset | Splits | Accuracy (mean ± SD) | Agreement with classical OPF |
+|---|---:|---:|---|
+| Iris | 10 | 94.89 ± 3.15% | Complete |
+| Wine | 10 | 94.34 ± 3.08% | Complete |
+
+![Expected phase-oracle calls and classical scan positions](reports/english/figures/scaling.png)
+
+The technical report documents empirical expected phase-oracle call exponents near 1.63. These are finite-grid query estimates under ideal QRAM assumptions, **not demonstrated quantum hardware speedups or universal complexity bounds**. No physical QRAM or QPU was used for the reported classifier experiments.
+
+## Getting started
+
+Requires Python 3.10 or later. From the extracted repository root:
+
+```bash
+cd code
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m experiments.evaluate_real_coordinate --dataset iris --seeds 0 --output results/my_iris
 ```
 
-`--native-distance` selects a faster CPU interpreter of the same gates, not a different quantum algorithm. No physical QRAM or QPU is used.
+On Windows, activate with `.venv\Scripts\activate` instead. For faster gate interpretation on Linux/WSL with g++, add `--native-distance` to the experiment command.
 
-## Reports and Overleaf
+```bash
+python -m unittest discover -s tests -v
+```
 
-Upload one report folder's main.tex and figures/, or use its supplied Overleaf ZIP. Set main.tex as main document. Bibliography is embedded. The Overleaf ZIP omits code and compiled PDFs.
+## Documentation and reproducibility
 
-Optional report builders are under code/report_tools/. build_reports.py regenerates bodies from sections.json and can overwrite direct main.tex edits; reconcile edits before using it.
+| Resource | Description |
+|---|---|
+| [Technical report (PDF)](reports/english/report.pdf) | Mathematical foundations, implementation and validation |
+| [LaTeX source](reports/english/main.tex) | English report source |
+| [Code documentation](code/README.md) | API, experiments, custom CSV and setup |
+| [Executed notebook](code/notebooks/qopf_coordinate.ipynb) | Reproducible classification examples |
+| [Experimental results](code/results/) | Numerical evidence and resource estimates |
+| [Validation records](validation/) | Regression and reconciliation records |
 
-The scaling figure compares classical scan positions with full expected controller phase calls Q_phi, including failed attempts and stopping. Detailed numerical evidence is in code/results/scaling_to_1000000/. Original million-node raw arrays are retained in the development workspace. The empirical fits are not physical speedups or universal complexity bounds.
+## Acknowledgments
+
+This project is partially funded by the Office of Naval Research (ONR) and the Air Force Office of Scientific Research (AFOSR) under grant **N62909-24-1-2012**.

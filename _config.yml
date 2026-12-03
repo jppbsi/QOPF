@@ -1,0 +1,7 @@
+title: QOPF
+description: Quantum-assisted Optimum-Path Forest
+theme: jekyll-theme-cayman
+exclude:
+  - code/build
+  - code/.venv
+  - PUBLISHING.md
