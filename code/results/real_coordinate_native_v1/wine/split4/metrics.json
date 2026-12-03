@@ -1,0 +1,76 @@
+{
+  "split_seed": 4,
+  "train_size": 125,
+  "test_size": 53,
+  "test": {
+    "labels": [
+      1,
+      2,
+      3
+    ],
+    "n": 53,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "f1_weighted": 1.0,
+    "opf_accuracy": 1.0,
+    "cohen_kappa": 1.0,
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        21,
+        0
+      ],
+      [
+        0,
+        0,
+        14
+      ]
+    ],
+    "per_class": [
+      {
+        "label": 1,
+        "support": 18,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "label": 2,
+        "support": 21,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "label": 3,
+        "support": 14,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "classical_reference_equal": true,
+  "recorded_matrix_forest_equal": true,
+  "prototype_count": 18,
+  "logical_qubits": 147,
+  "q": 7,
+  "d": 13,
+  "b": 7,
+  "p": 15,
+  "basis_storage": "Python arbitrary-precision integers",
+  "stored_basis_slots": 128,
+  "phase_oracle_calls": 44339,
+  "distance_gate_applications": 563207926,
+  "weight_matrix_bytes": 0,
+  "fit_total_seconds": 51.29612497599737,
+  "classical_fit_seconds": 0.0033142520114779472
+}

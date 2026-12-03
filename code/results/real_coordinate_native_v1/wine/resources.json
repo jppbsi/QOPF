@@ -1,0 +1,42 @@
+{
+  "logical_qubits": {
+    "min": 134,
+    "max": 150,
+    "mean": 140.8
+  },
+  "q": {
+    "min": 7,
+    "max": 7,
+    "mean": 7.0
+  },
+  "d": {
+    "min": 13,
+    "max": 13,
+    "mean": 13.0
+  },
+  "b": {
+    "min": 6,
+    "max": 7,
+    "mean": 6.5
+  },
+  "p": {
+    "min": 15,
+    "max": 16,
+    "mean": 15.1
+  },
+  "fit_total_seconds": {
+    "min": 50.05178430999513,
+    "max": 53.45916888301144,
+    "mean": 51.44739817619993
+  },
+  "phase_oracle_calls": {
+    "min": 43826,
+    "max": 44367,
+    "mean": 44159.3
+  },
+  "distance_gate_applications": {
+    "min": 498509630,
+    "max": 656181148,
+    "mean": 541231492.2
+  }
+}

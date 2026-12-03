@@ -1,0 +1,76 @@
+{
+  "split_seed": 7,
+  "train_size": 105,
+  "test_size": 45,
+  "test": {
+    "labels": [
+      "Iris-setosa",
+      "Iris-versicolor",
+      "Iris-virginica"
+    ],
+    "n": 45,
+    "accuracy": 0.9333333333333333,
+    "balanced_accuracy": 0.9333333333333332,
+    "precision_macro": 0.9345238095238096,
+    "recall_macro": 0.9333333333333332,
+    "f1_macro": 0.9332591768631814,
+    "f1_weighted": 0.9332591768631814,
+    "opf_accuracy": 0.95,
+    "cohen_kappa": 0.9,
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        1
+      ],
+      [
+        0,
+        2,
+        13
+      ]
+    ],
+    "per_class": [
+      {
+        "label": "Iris-setosa",
+        "support": 15,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "label": "Iris-versicolor",
+        "support": 15,
+        "precision": 0.875,
+        "recall": 0.9333333333333333,
+        "f1": 0.9032258064516129
+      },
+      {
+        "label": "Iris-virginica",
+        "support": 15,
+        "precision": 0.9285714285714286,
+        "recall": 0.8666666666666667,
+        "f1": 0.896551724137931
+      }
+    ]
+  },
+  "classical_reference_equal": true,
+  "recorded_matrix_forest_equal": true,
+  "prototype_count": 9,
+  "logical_qubits": 78,
+  "q": 7,
+  "d": 4,
+  "b": 7,
+  "p": 13,
+  "basis_storage": "Python arbitrary-precision integers",
+  "stored_basis_slots": 128,
+  "phase_oracle_calls": 36910,
+  "distance_gate_applications": 100046140,
+  "weight_matrix_bytes": 0,
+  "fit_total_seconds": 26.126521552010672,
+  "classical_fit_seconds": 0.0028946700040251017
+}

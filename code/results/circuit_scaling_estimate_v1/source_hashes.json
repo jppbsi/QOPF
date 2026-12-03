@@ -1,0 +1,6 @@
+{
+  "experiments/estimate_coordinate_scale.py": "a3d49d5b640daf055d90e5bb64bb60f2f79d5ca233dc5cddbd2a888338538b6b",
+  "qopf/grover.py": "5fd14a71cc70b9c9a2f5713815a7e4a744df9f56aef33624645d0abb46d19b33",
+  "qopf/native_distance.py": "583bfdcd20cf07b8bce213f86360619543cf1eeb8e6e5844ecf5e065da114b22",
+  "qopf/native_distance.cpp": "3dcc744a9a05304bfebcfb08a6da3981c5351e02be6d4c1460c444733e5c3ac9"
+}

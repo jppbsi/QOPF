@@ -1,0 +1,64 @@
+{
+  "native_matches_python_full_joint_states": [
+    {
+      "dataset": "iris",
+      "source": 7,
+      "logical_qubits": 78,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset": "iris",
+      "source": 10,
+      "logical_qubits": 78,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset": "iris",
+      "source": 25,
+      "logical_qubits": 78,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset": "wine",
+      "source": 0,
+      "logical_qubits": 147,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset": "wine",
+      "source": 4,
+      "logical_qubits": 147,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "dataset": "wine",
+      "source": 12,
+      "logical_qubits": 147,
+      "iterations": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

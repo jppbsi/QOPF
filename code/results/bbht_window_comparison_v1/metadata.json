@@ -1,0 +1,165 @@
+{
+  "inputs": [
+    "results/baseline",
+    "results/scale_10000",
+    "results/scale_100000"
+  ],
+  "trace_files": [
+    {
+      "path": "results/baseline/steps.csv",
+      "sha256": "566991643c3e588fd13d032ed2bf7f8428d8ff7a0fbe7e4f5f76624dcca609a7"
+    },
+    {
+      "path": "results/scale_10000/steps.csv",
+      "sha256": "bfe38a768e74551dde03a673fe3fa91b09e3c71ac6893ed9f759f801ec4187ea"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed0/steps.csv",
+      "sha256": "b1119db2bd829b81483d589f21c197a45de186bcf760c90f844bcd96212b3995"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed1/steps.csv",
+      "sha256": "ab32a306914865c6eae02261178d20e90d2f7089980fb1436d9a6a9acf651dd5"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed2/steps.csv",
+      "sha256": "cd7911210ba41484790581efdfa5c7cd32af145bf3726bbbaab534e871f59930"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed3/steps.csv",
+      "sha256": "04f5b02ea23c56723d904d3a5eda501915e81d848b31aded9b73032fe6fc27f4"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed4/steps.csv",
+      "sha256": "e9f636c300929e09ca49c6c215e656b3997a89f14e35efb38016efe57cfe20e4"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed5/steps.csv",
+      "sha256": "b40e24a5c8f1a4ae65b531413af856c9a2a16239cfd02bcf1f57567d6dfbee2d"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed6/steps.csv",
+      "sha256": "61811a9ccf2b2511129fa53b9ee8ef2e4232a9c0db3d68ac419b49c7ce8214d8"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed7/steps.csv",
+      "sha256": "a1b5e15ea43a641ab5cdf9c16a05947ceba66e27a42dfbd01a0dbcee0d38e9cd"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed8/steps.csv",
+      "sha256": "01a79b58566b19943e76bb7c31d52d2cc58cc35b179ba537173b20cb19a09eb0"
+    },
+    {
+      "path": "results/scale_100000/runs/elongated_n100000_seed9/steps.csv",
+      "sha256": "29b0b89b4f7d9926ee15711df3e35db718a8406a3ee074d447e23d264bb0df4c"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed0/steps.csv",
+      "sha256": "d08a298072ce12a6ef4026fff8937c16b125d635e7895c764a2a343f4c0d574f"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed1/steps.csv",
+      "sha256": "f6b9b97211a3d9df163beb0c1ab57020f4e63ffb1f06cc490f3be1edeb526849"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed2/steps.csv",
+      "sha256": "9652274fecd5780a66fefc7a928c8ac4cb92acb7964ed6d1089faf65bd1ca4e0"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed3/steps.csv",
+      "sha256": "7bfd5cfd547830e33807d3d556db182e2be4fdf2155a9964a8ec6e1d837dad74"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed4/steps.csv",
+      "sha256": "3931719fb98b83467b516b9343978c6ff38b85b233421c544c50b36db68c806c"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed5/steps.csv",
+      "sha256": "51dd7f8f30b7418edfe9dee2864d3758fae0dfecefd27557b2c3fc1cfe1106b6"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed6/steps.csv",
+      "sha256": "3f0d4dd52624743a0b348e750283c49f1a68a5fbfc063a343c7b311c4b4a7eff"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed7/steps.csv",
+      "sha256": "65c31b3b63acac1c79d14d4aba43cc6b8c004754dc0fb9e251fae7fe64657dda"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed8/steps.csv",
+      "sha256": "81da776410dad903b787148f71fa156f2cd8fda3cc8be276882037b73074bf4f"
+    },
+    {
+      "path": "results/scale_100000/runs/overlapping_n100000_seed9/steps.csv",
+      "sha256": "54060a514b824d8ee7d6775d894fc739ddcb14769b2a81141a09221f8976e6a6"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed0/steps.csv",
+      "sha256": "ebf83ab2ef9054f4371cfe555158332ba45d5a23629c7b7a123de74aaa6a8e91"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed1/steps.csv",
+      "sha256": "7707de23577a81a8b115f4d506500c033e2b387247cac13d5600d9d71125ee98"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed2/steps.csv",
+      "sha256": "2941c7171e9de5f6adf7c30118079f555cb44d62b1fed34af404d2b1d9f2aade"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed3/steps.csv",
+      "sha256": "b058eadbdff851c2301063d84730255ca8952634ac8b06bba91aff0e8c4051fd"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed4/steps.csv",
+      "sha256": "a7951d45f56936c6c077670d019e7cfc8901928738eef3a70ce54fe25022b9e9"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed5/steps.csv",
+      "sha256": "c88aa89b815ca7445c6e108b73b9f3b7a93193be2577c15fe9c90c425cebd843"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed6/steps.csv",
+      "sha256": "134c6d76751a9fa5558bcec9d099b46247cf80aaabd99b1be855e5ff4d66edb3"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed7/steps.csv",
+      "sha256": "15daf346d3ec8f8cfbe5199e401012ecf5da1fab9023d17487becc6d86221136"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed8/steps.csv",
+      "sha256": "e57927ca9740e2ba9ba0ad8c1a9516d1171c3fe13c067e3326442f42552e3d32"
+    },
+    {
+      "path": "results/scale_100000/runs/separated_n100000_seed9/steps.csv",
+      "sha256": "006e5d96d2e07d139db40a74851338f02e50f0af7b07d85195bf65e908e8970f"
+    }
+  ],
+  "profiles": 210,
+  "data_seeds": 10,
+  "delta": 0.001,
+  "configs": [
+    [
+      "integer",
+      1.1428571428571428
+    ],
+    [
+      "real",
+      1.1428571428571428
+    ],
+    [
+      "integer",
+      1.2
+    ],
+    [
+      "real",
+      1.2
+    ]
+  ],
+  "expectation_method": "finite-window recurrence using ideal averaged Grover probabilities; all random outcomes integrated",
+  "full_large_qopf_training": false,
+  "qrams_physical": false,
+  "production_code_changed": false,
+  "source_sha256": "906619ddcb3c347eb7dc7fbb5ff3e7e1ce847a5abdd5a0058edf2b971c15a740",
+  "elapsed_seconds": 8.884502228000201,
+  "analysis_source_sha256": "87cf3b8a7de51a5fee599bf3022c300703f07ff4305c5fb345221fa6d5fb042a"
+}

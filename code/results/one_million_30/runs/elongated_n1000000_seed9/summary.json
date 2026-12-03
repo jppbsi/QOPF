@@ -1,0 +1,4936 @@
+{
+  "complete": true,
+  "family": "elongated",
+  "n": 1000000,
+  "seed": 9,
+  "prototypes": [
+    995262,
+    8116,
+    582602
+  ],
+  "sources_processed": 1000000,
+  "total_improvements": 1038033875,
+  "query_proxy": 12856297366.854258,
+  "classical_positions": 1000000000000,
+  "fit_seconds": 390.68885363894515,
+  "execution_seconds": 394.6243953119847,
+  "statistics": {
+    "n": 1000000,
+    "sources": 1000000,
+    "segments": [
+      {
+        "sources": 1024,
+        "elapsed_seconds": 1.4005128849530593,
+        "last_1024_seconds": 1.4005128849530593
+      },
+      {
+        "sources": 2048,
+        "elapsed_seconds": 2.238034826994408,
+        "last_1024_seconds": 0.8375219420413487
+      },
+      {
+        "sources": 3072,
+        "elapsed_seconds": 2.9000566189642996,
+        "last_1024_seconds": 0.6620217919698916
+      },
+      {
+        "sources": 4096,
+        "elapsed_seconds": 3.5893109499593265,
+        "last_1024_seconds": 0.689254330995027
+      },
+      {
+        "sources": 5120,
+        "elapsed_seconds": 4.273709548986517,
+        "last_1024_seconds": 0.6843985990271904
+      },
+      {
+        "sources": 6144,
+        "elapsed_seconds": 5.167526484990958,
+        "last_1024_seconds": 0.8938169360044412
+      },
+      {
+        "sources": 7168,
+        "elapsed_seconds": 6.024409163976088,
+        "last_1024_seconds": 0.85688267898513
+      },
+      {
+        "sources": 8192,
+        "elapsed_seconds": 6.617601186968386,
+        "last_1024_seconds": 0.593192022992298
+      },
+      {
+        "sources": 9216,
+        "elapsed_seconds": 7.375705168989953,
+        "last_1024_seconds": 0.7581039820215665
+      },
+      {
+        "sources": 10240,
+        "elapsed_seconds": 7.853808578976896,
+        "last_1024_seconds": 0.478103409986943
+      },
+      {
+        "sources": 11264,
+        "elapsed_seconds": 8.35986009897897,
+        "last_1024_seconds": 0.5060515200020745
+      },
+      {
+        "sources": 12288,
+        "elapsed_seconds": 8.965616973000579,
+        "last_1024_seconds": 0.6057568740216084
+      },
+      {
+        "sources": 13312,
+        "elapsed_seconds": 9.555215977947228,
+        "last_1024_seconds": 0.5895990049466491
+      },
+      {
+        "sources": 14336,
+        "elapsed_seconds": 10.341775294975378,
+        "last_1024_seconds": 0.78655931702815
+      },
+      {
+        "sources": 15360,
+        "elapsed_seconds": 11.03131529095117,
+        "last_1024_seconds": 0.6895399959757924
+      },
+      {
+        "sources": 16384,
+        "elapsed_seconds": 11.733804999967106,
+        "last_1024_seconds": 0.7024897090159357
+      },
+      {
+        "sources": 17408,
+        "elapsed_seconds": 12.509464696981013,
+        "last_1024_seconds": 0.7756596970139071
+      },
+      {
+        "sources": 18432,
+        "elapsed_seconds": 13.187019450997468,
+        "last_1024_seconds": 0.6775547540164553
+      },
+      {
+        "sources": 19456,
+        "elapsed_seconds": 13.924592401948757,
+        "last_1024_seconds": 0.7375729509512894
+      },
+      {
+        "sources": 20480,
+        "elapsed_seconds": 14.618282830982935,
+        "last_1024_seconds": 0.6936904290341772
+      },
+      {
+        "sources": 21504,
+        "elapsed_seconds": 15.248352469992824,
+        "last_1024_seconds": 0.6300696390098892
+      },
+      {
+        "sources": 22528,
+        "elapsed_seconds": 15.908477710967418,
+        "last_1024_seconds": 0.6601252409745939
+      },
+      {
+        "sources": 23552,
+        "elapsed_seconds": 16.64589399198303,
+        "last_1024_seconds": 0.7374162810156122
+      },
+      {
+        "sources": 24576,
+        "elapsed_seconds": 17.392457705980632,
+        "last_1024_seconds": 0.7465637139976025
+      },
+      {
+        "sources": 25600,
+        "elapsed_seconds": 18.106817709980533,
+        "last_1024_seconds": 0.7143600039999001
+      },
+      {
+        "sources": 26624,
+        "elapsed_seconds": 18.813528749975376,
+        "last_1024_seconds": 0.7067110399948433
+      },
+      {
+        "sources": 27648,
+        "elapsed_seconds": 19.477997287991457,
+        "last_1024_seconds": 0.6644685380160809
+      },
+      {
+        "sources": 28672,
+        "elapsed_seconds": 20.255700545967557,
+        "last_1024_seconds": 0.7777032579760998
+      },
+      {
+        "sources": 29696,
+        "elapsed_seconds": 20.913160114956554,
+        "last_1024_seconds": 0.6574595689889975
+      },
+      {
+        "sources": 30720,
+        "elapsed_seconds": 21.530111320957076,
+        "last_1024_seconds": 0.6169512060005218
+      },
+      {
+        "sources": 31744,
+        "elapsed_seconds": 22.199640524981078,
+        "last_1024_seconds": 0.669529204024002
+      },
+      {
+        "sources": 32768,
+        "elapsed_seconds": 22.880292770976666,
+        "last_1024_seconds": 0.6806522459955886
+      },
+      {
+        "sources": 33792,
+        "elapsed_seconds": 23.581320928002242,
+        "last_1024_seconds": 0.7010281570255756
+      },
+      {
+        "sources": 34816,
+        "elapsed_seconds": 24.179905368946493,
+        "last_1024_seconds": 0.5985844409442507
+      },
+      {
+        "sources": 35840,
+        "elapsed_seconds": 24.92937351198634,
+        "last_1024_seconds": 0.7494681430398487
+      },
+      {
+        "sources": 36864,
+        "elapsed_seconds": 25.666366664983798,
+        "last_1024_seconds": 0.7369931529974565
+      },
+      {
+        "sources": 37888,
+        "elapsed_seconds": 26.377029703988228,
+        "last_1024_seconds": 0.7106630390044302
+      },
+      {
+        "sources": 38912,
+        "elapsed_seconds": 27.068901588965673,
+        "last_1024_seconds": 0.691871884977445
+      },
+      {
+        "sources": 39936,
+        "elapsed_seconds": 27.660505650972482,
+        "last_1024_seconds": 0.5916040620068088
+      },
+      {
+        "sources": 40960,
+        "elapsed_seconds": 28.34779966599308,
+        "last_1024_seconds": 0.6872940150205977
+      },
+      {
+        "sources": 41984,
+        "elapsed_seconds": 28.92288709298009,
+        "last_1024_seconds": 0.575087426987011
+      },
+      {
+        "sources": 43008,
+        "elapsed_seconds": 29.456943658995442,
+        "last_1024_seconds": 0.5340565660153516
+      },
+      {
+        "sources": 44032,
+        "elapsed_seconds": 30.028677744965535,
+        "last_1024_seconds": 0.5717340859700926
+      },
+      {
+        "sources": 45056,
+        "elapsed_seconds": 30.57201400399208,
+        "last_1024_seconds": 0.543336259026546
+      },
+      {
+        "sources": 46080,
+        "elapsed_seconds": 31.115380394970998,
+        "last_1024_seconds": 0.5433663909789175
+      },
+      {
+        "sources": 47104,
+        "elapsed_seconds": 31.62566020694794,
+        "last_1024_seconds": 0.5102798119769432
+      },
+      {
+        "sources": 48128,
+        "elapsed_seconds": 32.14470754697686,
+        "last_1024_seconds": 0.5190473400289193
+      },
+      {
+        "sources": 49152,
+        "elapsed_seconds": 32.705752508947626,
+        "last_1024_seconds": 0.5610449619707651
+      },
+      {
+        "sources": 50176,
+        "elapsed_seconds": 33.20762039197143,
+        "last_1024_seconds": 0.5018678830238059
+      },
+      {
+        "sources": 51200,
+        "elapsed_seconds": 33.84559173998423,
+        "last_1024_seconds": 0.6379713480127975
+      },
+      {
+        "sources": 52224,
+        "elapsed_seconds": 34.415587202995084,
+        "last_1024_seconds": 0.569995463010855
+      },
+      {
+        "sources": 53248,
+        "elapsed_seconds": 34.95563448697794,
+        "last_1024_seconds": 0.5400472839828581
+      },
+      {
+        "sources": 54272,
+        "elapsed_seconds": 35.56115238799248,
+        "last_1024_seconds": 0.6055179010145366
+      },
+      {
+        "sources": 55296,
+        "elapsed_seconds": 36.238767778966576,
+        "last_1024_seconds": 0.677615390974097
+      },
+      {
+        "sources": 56320,
+        "elapsed_seconds": 36.81332785997074,
+        "last_1024_seconds": 0.5745600810041651
+      },
+      {
+        "sources": 57344,
+        "elapsed_seconds": 37.41283968795324,
+        "last_1024_seconds": 0.5995118279824965
+      },
+      {
+        "sources": 58368,
+        "elapsed_seconds": 38.01787730999058,
+        "last_1024_seconds": 0.6050376220373437
+      },
+      {
+        "sources": 59392,
+        "elapsed_seconds": 38.58081798197236,
+        "last_1024_seconds": 0.562940671981778
+      },
+      {
+        "sources": 60416,
+        "elapsed_seconds": 39.08809585997369,
+        "last_1024_seconds": 0.5072778780013323
+      },
+      {
+        "sources": 61440,
+        "elapsed_seconds": 39.67331594199641,
+        "last_1024_seconds": 0.5852200820227154
+      },
+      {
+        "sources": 62464,
+        "elapsed_seconds": 40.23620795097668,
+        "last_1024_seconds": 0.5628920089802705
+      },
+      {
+        "sources": 63488,
+        "elapsed_seconds": 40.82195967796724,
+        "last_1024_seconds": 0.5857517269905657
+      },
+      {
+        "sources": 64512,
+        "elapsed_seconds": 41.41163416899508,
+        "last_1024_seconds": 0.5896744910278358
+      },
+      {
+        "sources": 65536,
+        "elapsed_seconds": 41.95849065395305,
+        "last_1024_seconds": 0.5468564849579707
+      },
+      {
+        "sources": 66560,
+        "elapsed_seconds": 42.507756097998936,
+        "last_1024_seconds": 0.5492654440458864
+      },
+      {
+        "sources": 67584,
+        "elapsed_seconds": 43.017225836985745,
+        "last_1024_seconds": 0.5094697389868088
+      },
+      {
+        "sources": 68608,
+        "elapsed_seconds": 43.46742689295206,
+        "last_1024_seconds": 0.45020105596631765
+      },
+      {
+        "sources": 69632,
+        "elapsed_seconds": 43.91386034496827,
+        "last_1024_seconds": 0.4464334520162083
+      },
+      {
+        "sources": 70656,
+        "elapsed_seconds": 44.37153677898459,
+        "last_1024_seconds": 0.45767643401632085
+      },
+      {
+        "sources": 71680,
+        "elapsed_seconds": 44.82936626498122,
+        "last_1024_seconds": 0.4578294859966263
+      },
+      {
+        "sources": 72704,
+        "elapsed_seconds": 45.283291815954726,
+        "last_1024_seconds": 0.4539255509735085
+      },
+      {
+        "sources": 73728,
+        "elapsed_seconds": 45.73125622695079,
+        "last_1024_seconds": 0.44796441099606454
+      },
+      {
+        "sources": 74752,
+        "elapsed_seconds": 46.16590758698294,
+        "last_1024_seconds": 0.43465136003214866
+      },
+      {
+        "sources": 75776,
+        "elapsed_seconds": 46.57295149698621,
+        "last_1024_seconds": 0.40704391000326723
+      },
+      {
+        "sources": 76800,
+        "elapsed_seconds": 47.08877534099156,
+        "last_1024_seconds": 0.5158238440053537
+      },
+      {
+        "sources": 77824,
+        "elapsed_seconds": 47.51771029998781,
+        "last_1024_seconds": 0.4289349589962512
+      },
+      {
+        "sources": 78848,
+        "elapsed_seconds": 47.93774616898736,
+        "last_1024_seconds": 0.42003586899954826
+      },
+      {
+        "sources": 79872,
+        "elapsed_seconds": 48.38243954698555,
+        "last_1024_seconds": 0.44469337799819186
+      },
+      {
+        "sources": 80896,
+        "elapsed_seconds": 48.79443703498691,
+        "last_1024_seconds": 0.4119974880013615
+      },
+      {
+        "sources": 81920,
+        "elapsed_seconds": 49.239686902961694,
+        "last_1024_seconds": 0.4452498679747805
+      },
+      {
+        "sources": 82944,
+        "elapsed_seconds": 49.67555823799921,
+        "last_1024_seconds": 0.4358713350375183
+      },
+      {
+        "sources": 83968,
+        "elapsed_seconds": 50.070318079961,
+        "last_1024_seconds": 0.39475984196178615
+      },
+      {
+        "sources": 84992,
+        "elapsed_seconds": 50.4835631439928,
+        "last_1024_seconds": 0.4132450640317984
+      },
+      {
+        "sources": 86016,
+        "elapsed_seconds": 50.92914631200256,
+        "last_1024_seconds": 0.4455831680097617
+      },
+      {
+        "sources": 87040,
+        "elapsed_seconds": 51.338815172959585,
+        "last_1024_seconds": 0.4096688609570265
+      },
+      {
+        "sources": 88064,
+        "elapsed_seconds": 51.76601708395174,
+        "last_1024_seconds": 0.427201910992153
+      },
+      {
+        "sources": 89088,
+        "elapsed_seconds": 52.19412988697877,
+        "last_1024_seconds": 0.4281128030270338
+      },
+      {
+        "sources": 90112,
+        "elapsed_seconds": 52.61837568000192,
+        "last_1024_seconds": 0.4242457930231467
+      },
+      {
+        "sources": 91136,
+        "elapsed_seconds": 53.032084203965496,
+        "last_1024_seconds": 0.41370852396357805
+      },
+      {
+        "sources": 92160,
+        "elapsed_seconds": 53.44483429094544,
+        "last_1024_seconds": 0.41275008697994053
+      },
+      {
+        "sources": 93184,
+        "elapsed_seconds": 53.88009642797988,
+        "last_1024_seconds": 0.4352621370344423
+      },
+      {
+        "sources": 94208,
+        "elapsed_seconds": 54.24451612395933,
+        "last_1024_seconds": 0.3644196959794499
+      },
+      {
+        "sources": 95232,
+        "elapsed_seconds": 54.58911805495154,
+        "last_1024_seconds": 0.34460193099221215
+      },
+      {
+        "sources": 96256,
+        "elapsed_seconds": 54.97800778999226,
+        "last_1024_seconds": 0.38888973504072055
+      },
+      {
+        "sources": 97280,
+        "elapsed_seconds": 55.50185873400187,
+        "last_1024_seconds": 0.5238509440096095
+      },
+      {
+        "sources": 98304,
+        "elapsed_seconds": 56.02125550399069,
+        "last_1024_seconds": 0.5193967699888162
+      },
+      {
+        "sources": 99328,
+        "elapsed_seconds": 56.55596073297784,
+        "last_1024_seconds": 0.5347052289871499
+      },
+      {
+        "sources": 100352,
+        "elapsed_seconds": 56.89074740099022,
+        "last_1024_seconds": 0.3347866680123843
+      },
+      {
+        "sources": 101376,
+        "elapsed_seconds": 57.263740157999564,
+        "last_1024_seconds": 0.3729927570093423
+      },
+      {
+        "sources": 102400,
+        "elapsed_seconds": 57.58682504395256,
+        "last_1024_seconds": 0.3230848859529942
+      },
+      {
+        "sources": 103424,
+        "elapsed_seconds": 57.91208401997574,
+        "last_1024_seconds": 0.32525897602317855
+      },
+      {
+        "sources": 104448,
+        "elapsed_seconds": 58.39958777499851,
+        "last_1024_seconds": 0.48750375502277166
+      },
+      {
+        "sources": 105472,
+        "elapsed_seconds": 58.731419806950726,
+        "last_1024_seconds": 0.3318320319522172
+      },
+      {
+        "sources": 106496,
+        "elapsed_seconds": 59.05269490595674,
+        "last_1024_seconds": 0.3212750990060158
+      },
+      {
+        "sources": 107520,
+        "elapsed_seconds": 59.410613082000054,
+        "last_1024_seconds": 0.357918176043313
+      },
+      {
+        "sources": 108544,
+        "elapsed_seconds": 59.81512574094813,
+        "last_1024_seconds": 0.40451265894807875
+      },
+      {
+        "sources": 109568,
+        "elapsed_seconds": 60.212378460972104,
+        "last_1024_seconds": 0.39725272002397105
+      },
+      {
+        "sources": 110592,
+        "elapsed_seconds": 60.670650144980755,
+        "last_1024_seconds": 0.4582716840086505
+      },
+      {
+        "sources": 111616,
+        "elapsed_seconds": 61.1081062159501,
+        "last_1024_seconds": 0.4374560709693469
+      },
+      {
+        "sources": 112640,
+        "elapsed_seconds": 61.46760915295454,
+        "last_1024_seconds": 0.3595029370044358
+      },
+      {
+        "sources": 113664,
+        "elapsed_seconds": 61.79746203997638,
+        "last_1024_seconds": 0.32985288702184334
+      },
+      {
+        "sources": 114688,
+        "elapsed_seconds": 62.17573378898669,
+        "last_1024_seconds": 0.3782717490103096
+      },
+      {
+        "sources": 115712,
+        "elapsed_seconds": 62.50330257997848,
+        "last_1024_seconds": 0.3275687909917906
+      },
+      {
+        "sources": 116736,
+        "elapsed_seconds": 62.840769428992644,
+        "last_1024_seconds": 0.337466849014163
+      },
+      {
+        "sources": 117760,
+        "elapsed_seconds": 63.176949201966636,
+        "last_1024_seconds": 0.33617977297399193
+      },
+      {
+        "sources": 118784,
+        "elapsed_seconds": 63.53432503994554,
+        "last_1024_seconds": 0.35737583797890693
+      },
+      {
+        "sources": 119808,
+        "elapsed_seconds": 63.87441626598593,
+        "last_1024_seconds": 0.34009122604038566
+      },
+      {
+        "sources": 120832,
+        "elapsed_seconds": 64.21849041699897,
+        "last_1024_seconds": 0.3440741510130465
+      },
+      {
+        "sources": 121856,
+        "elapsed_seconds": 64.56616405799286,
+        "last_1024_seconds": 0.3476736409938894
+      },
+      {
+        "sources": 122880,
+        "elapsed_seconds": 64.93388739594957,
+        "last_1024_seconds": 0.3677233379567042
+      },
+      {
+        "sources": 123904,
+        "elapsed_seconds": 65.36225342896068,
+        "last_1024_seconds": 0.4283660330111161
+      },
+      {
+        "sources": 124928,
+        "elapsed_seconds": 65.73407176695764,
+        "last_1024_seconds": 0.37181833799695596
+      },
+      {
+        "sources": 125952,
+        "elapsed_seconds": 66.12808266299544,
+        "last_1024_seconds": 0.3940108960377984
+      },
+      {
+        "sources": 126976,
+        "elapsed_seconds": 66.51474515796872,
+        "last_1024_seconds": 0.38666249497327954
+      },
+      {
+        "sources": 128000,
+        "elapsed_seconds": 66.86451629997464,
+        "last_1024_seconds": 0.3497711420059204
+      },
+      {
+        "sources": 129024,
+        "elapsed_seconds": 67.24682478199247,
+        "last_1024_seconds": 0.38230848201783374
+      },
+      {
+        "sources": 130048,
+        "elapsed_seconds": 67.67974552494707,
+        "last_1024_seconds": 0.43292074295459315
+      },
+      {
+        "sources": 131072,
+        "elapsed_seconds": 68.04272989695892,
+        "last_1024_seconds": 0.3629843720118515
+      },
+      {
+        "sources": 132096,
+        "elapsed_seconds": 68.36823562695645,
+        "last_1024_seconds": 0.3255057299975306
+      },
+      {
+        "sources": 133120,
+        "elapsed_seconds": 68.72544638998806,
+        "last_1024_seconds": 0.3572107630316168
+      },
+      {
+        "sources": 134144,
+        "elapsed_seconds": 69.06902713899035,
+        "last_1024_seconds": 0.3435807490022853
+      },
+      {
+        "sources": 135168,
+        "elapsed_seconds": 69.44348927499959,
+        "last_1024_seconds": 0.3744621360092424
+      },
+      {
+        "sources": 136192,
+        "elapsed_seconds": 69.79692328895908,
+        "last_1024_seconds": 0.35343401395948604
+      },
+      {
+        "sources": 137216,
+        "elapsed_seconds": 70.12810011999682,
+        "last_1024_seconds": 0.33117683103773743
+      },
+      {
+        "sources": 138240,
+        "elapsed_seconds": 70.55065387696959,
+        "last_1024_seconds": 0.42255375697277486
+      },
+      {
+        "sources": 139264,
+        "elapsed_seconds": 70.99170521798078,
+        "last_1024_seconds": 0.4410513410111889
+      },
+      {
+        "sources": 140288,
+        "elapsed_seconds": 71.37308225198649,
+        "last_1024_seconds": 0.381377034005709
+      },
+      {
+        "sources": 141312,
+        "elapsed_seconds": 71.70875608298229,
+        "last_1024_seconds": 0.33567383099580184
+      },
+      {
+        "sources": 142336,
+        "elapsed_seconds": 72.18482620397117,
+        "last_1024_seconds": 0.47607012098887935
+      },
+      {
+        "sources": 143360,
+        "elapsed_seconds": 72.51466004695976,
+        "last_1024_seconds": 0.32983384298859164
+      },
+      {
+        "sources": 144384,
+        "elapsed_seconds": 72.85573996498715,
+        "last_1024_seconds": 0.3410799180273898
+      },
+      {
+        "sources": 145408,
+        "elapsed_seconds": 73.1833127339487,
+        "last_1024_seconds": 0.3275727689615451
+      },
+      {
+        "sources": 146432,
+        "elapsed_seconds": 73.5597390869516,
+        "last_1024_seconds": 0.3764263530028984
+      },
+      {
+        "sources": 147456,
+        "elapsed_seconds": 73.90294933697442,
+        "last_1024_seconds": 0.34321025002282113
+      },
+      {
+        "sources": 148480,
+        "elapsed_seconds": 74.36124453297816,
+        "last_1024_seconds": 0.45829519600374624
+      },
+      {
+        "sources": 149504,
+        "elapsed_seconds": 74.80401618196629,
+        "last_1024_seconds": 0.4427716489881277
+      },
+      {
+        "sources": 150528,
+        "elapsed_seconds": 75.25061463797465,
+        "last_1024_seconds": 0.4465984560083598
+      },
+      {
+        "sources": 151552,
+        "elapsed_seconds": 75.73372702195775,
+        "last_1024_seconds": 0.48311238398309797
+      },
+      {
+        "sources": 152576,
+        "elapsed_seconds": 76.19690209499095,
+        "last_1024_seconds": 0.4631750730331987
+      },
+      {
+        "sources": 153600,
+        "elapsed_seconds": 76.68599669396644,
+        "last_1024_seconds": 0.48909459897549823
+      },
+      {
+        "sources": 154624,
+        "elapsed_seconds": 77.14126030396437,
+        "last_1024_seconds": 0.45526360999792814
+      },
+      {
+        "sources": 155648,
+        "elapsed_seconds": 77.6297435859451,
+        "last_1024_seconds": 0.4884832819807343
+      },
+      {
+        "sources": 156672,
+        "elapsed_seconds": 78.1275166599662,
+        "last_1024_seconds": 0.4977730740210973
+      },
+      {
+        "sources": 157696,
+        "elapsed_seconds": 78.46544761100085,
+        "last_1024_seconds": 0.3379309510346502
+      },
+      {
+        "sources": 158720,
+        "elapsed_seconds": 78.79288033698685,
+        "last_1024_seconds": 0.32743272598600015
+      },
+      {
+        "sources": 159744,
+        "elapsed_seconds": 79.12231894297292,
+        "last_1024_seconds": 0.3294386059860699
+      },
+      {
+        "sources": 160768,
+        "elapsed_seconds": 79.45808547199704,
+        "last_1024_seconds": 0.33576652902411297
+      },
+      {
+        "sources": 161792,
+        "elapsed_seconds": 79.83820678998018,
+        "last_1024_seconds": 0.3801213179831393
+      },
+      {
+        "sources": 162816,
+        "elapsed_seconds": 80.26575205900008,
+        "last_1024_seconds": 0.42754526901990175
+      },
+      {
+        "sources": 163840,
+        "elapsed_seconds": 80.6229097499745,
+        "last_1024_seconds": 0.3571576909744181
+      },
+      {
+        "sources": 164864,
+        "elapsed_seconds": 80.9522973659914,
+        "last_1024_seconds": 0.32938761601690203
+      },
+      {
+        "sources": 165888,
+        "elapsed_seconds": 81.28678852197481,
+        "last_1024_seconds": 0.3344911559834145
+      },
+      {
+        "sources": 166912,
+        "elapsed_seconds": 81.64286938495934,
+        "last_1024_seconds": 0.3560808629845269
+      },
+      {
+        "sources": 167936,
+        "elapsed_seconds": 81.97725005395478,
+        "last_1024_seconds": 0.3343806689954363
+      },
+      {
+        "sources": 168960,
+        "elapsed_seconds": 82.55617126094876,
+        "last_1024_seconds": 0.5789212069939822
+      },
+      {
+        "sources": 169984,
+        "elapsed_seconds": 82.96256117499433,
+        "last_1024_seconds": 0.406389914045576
+      },
+      {
+        "sources": 171008,
+        "elapsed_seconds": 83.3537924150005,
+        "last_1024_seconds": 0.3912312400061637
+      },
+      {
+        "sources": 172032,
+        "elapsed_seconds": 83.71459715097444,
+        "last_1024_seconds": 0.360804735973943
+      },
+      {
+        "sources": 173056,
+        "elapsed_seconds": 84.1304972099606,
+        "last_1024_seconds": 0.41590005898615345
+      },
+      {
+        "sources": 174080,
+        "elapsed_seconds": 84.62607586995,
+        "last_1024_seconds": 0.4955786599894054
+      },
+      {
+        "sources": 175104,
+        "elapsed_seconds": 84.96173280099174,
+        "last_1024_seconds": 0.3356569310417399
+      },
+      {
+        "sources": 176128,
+        "elapsed_seconds": 85.31109414296225,
+        "last_1024_seconds": 0.34936134197050706
+      },
+      {
+        "sources": 177152,
+        "elapsed_seconds": 85.64998545998242,
+        "last_1024_seconds": 0.3388913170201704
+      },
+      {
+        "sources": 178176,
+        "elapsed_seconds": 85.97855150100077,
+        "last_1024_seconds": 0.3285660410183482
+      },
+      {
+        "sources": 179200,
+        "elapsed_seconds": 86.30609399796231,
+        "last_1024_seconds": 0.3275424969615415
+      },
+      {
+        "sources": 180224,
+        "elapsed_seconds": 86.63241206796374,
+        "last_1024_seconds": 0.32631807000143453
+      },
+      {
+        "sources": 181248,
+        "elapsed_seconds": 86.96371376898605,
+        "last_1024_seconds": 0.33130170102231205
+      },
+      {
+        "sources": 182272,
+        "elapsed_seconds": 87.37109148595482,
+        "last_1024_seconds": 0.40737771696876734
+      },
+      {
+        "sources": 183296,
+        "elapsed_seconds": 87.88253895199159,
+        "last_1024_seconds": 0.5114474660367705
+      },
+      {
+        "sources": 184320,
+        "elapsed_seconds": 88.3321919409791,
+        "last_1024_seconds": 0.44965298898750916
+      },
+      {
+        "sources": 185344,
+        "elapsed_seconds": 88.73276088800048,
+        "last_1024_seconds": 0.4005689470213838
+      },
+      {
+        "sources": 186368,
+        "elapsed_seconds": 89.21470207796665,
+        "last_1024_seconds": 0.48194118996616453
+      },
+      {
+        "sources": 187392,
+        "elapsed_seconds": 89.54772703297203,
+        "last_1024_seconds": 0.333024955005385
+      },
+      {
+        "sources": 188416,
+        "elapsed_seconds": 89.88852248695912,
+        "last_1024_seconds": 0.34079545398708433
+      },
+      {
+        "sources": 189440,
+        "elapsed_seconds": 90.21670570696006,
+        "last_1024_seconds": 0.3281832200009376
+      },
+      {
+        "sources": 190464,
+        "elapsed_seconds": 90.66994359198725,
+        "last_1024_seconds": 0.45323788502719253
+      },
+      {
+        "sources": 191488,
+        "elapsed_seconds": 91.08873880800093,
+        "last_1024_seconds": 0.4187952160136774
+      },
+      {
+        "sources": 192512,
+        "elapsed_seconds": 91.43014264199883,
+        "last_1024_seconds": 0.34140383399790153
+      },
+      {
+        "sources": 193536,
+        "elapsed_seconds": 91.75998915696982,
+        "last_1024_seconds": 0.3298465149709955
+      },
+      {
+        "sources": 194560,
+        "elapsed_seconds": 92.0951850169804,
+        "last_1024_seconds": 0.3351958600105718
+      },
+      {
+        "sources": 195584,
+        "elapsed_seconds": 92.43719569098903,
+        "last_1024_seconds": 0.34201067400863394
+      },
+      {
+        "sources": 196608,
+        "elapsed_seconds": 92.89498565596296,
+        "last_1024_seconds": 0.45778996497392654
+      },
+      {
+        "sources": 197632,
+        "elapsed_seconds": 93.52389093796955,
+        "last_1024_seconds": 0.628905282006599
+      },
+      {
+        "sources": 198656,
+        "elapsed_seconds": 93.90390164795099,
+        "last_1024_seconds": 0.38001070998143405
+      },
+      {
+        "sources": 199680,
+        "elapsed_seconds": 94.24769476096844,
+        "last_1024_seconds": 0.34379311301745474
+      },
+      {
+        "sources": 200704,
+        "elapsed_seconds": 94.60464209399652,
+        "last_1024_seconds": 0.35694733302807435
+      },
+      {
+        "sources": 201728,
+        "elapsed_seconds": 94.9335533559788,
+        "last_1024_seconds": 0.3289112619822845
+      },
+      {
+        "sources": 202752,
+        "elapsed_seconds": 95.28297399898292,
+        "last_1024_seconds": 0.3494206430041231
+      },
+      {
+        "sources": 203776,
+        "elapsed_seconds": 95.66649080597563,
+        "last_1024_seconds": 0.3835168069927022
+      },
+      {
+        "sources": 204800,
+        "elapsed_seconds": 96.04375187098049,
+        "last_1024_seconds": 0.3772610650048591
+      },
+      {
+        "sources": 205824,
+        "elapsed_seconds": 96.36743900796864,
+        "last_1024_seconds": 0.32368713698815554
+      },
+      {
+        "sources": 206848,
+        "elapsed_seconds": 96.82280568697024,
+        "last_1024_seconds": 0.45536667900159955
+      },
+      {
+        "sources": 207872,
+        "elapsed_seconds": 97.37373764597578,
+        "last_1024_seconds": 0.5509319590055384
+      },
+      {
+        "sources": 208896,
+        "elapsed_seconds": 97.82758115994511,
+        "last_1024_seconds": 0.453843513969332
+      },
+      {
+        "sources": 209920,
+        "elapsed_seconds": 98.29271173395682,
+        "last_1024_seconds": 0.46513057401170954
+      },
+      {
+        "sources": 210944,
+        "elapsed_seconds": 98.73764839797514,
+        "last_1024_seconds": 0.44493666401831433
+      },
+      {
+        "sources": 211968,
+        "elapsed_seconds": 99.16869603400119,
+        "last_1024_seconds": 0.4310476360260509
+      },
+      {
+        "sources": 212992,
+        "elapsed_seconds": 99.50461132999044,
+        "last_1024_seconds": 0.3359152959892526
+      },
+      {
+        "sources": 214016,
+        "elapsed_seconds": 99.9260003209929,
+        "last_1024_seconds": 0.4213889910024591
+      },
+      {
+        "sources": 215040,
+        "elapsed_seconds": 100.28681044798577,
+        "last_1024_seconds": 0.36081012699287385
+      },
+      {
+        "sources": 216064,
+        "elapsed_seconds": 100.76834400196094,
+        "last_1024_seconds": 0.4815335539751686
+      },
+      {
+        "sources": 217088,
+        "elapsed_seconds": 101.10044777498115,
+        "last_1024_seconds": 0.3321037730202079
+      },
+      {
+        "sources": 218112,
+        "elapsed_seconds": 101.46307418396464,
+        "last_1024_seconds": 0.36262640898348764
+      },
+      {
+        "sources": 219136,
+        "elapsed_seconds": 101.99272348795785,
+        "last_1024_seconds": 0.5296493039932102
+      },
+      {
+        "sources": 220160,
+        "elapsed_seconds": 102.31382359098643,
+        "last_1024_seconds": 0.32110010302858427
+      },
+      {
+        "sources": 221184,
+        "elapsed_seconds": 102.69854040897917,
+        "last_1024_seconds": 0.3847168179927394
+      },
+      {
+        "sources": 222208,
+        "elapsed_seconds": 103.09146839397727,
+        "last_1024_seconds": 0.3929279849980958
+      },
+      {
+        "sources": 223232,
+        "elapsed_seconds": 103.44113267795183,
+        "last_1024_seconds": 0.34966428397456184
+      },
+      {
+        "sources": 224256,
+        "elapsed_seconds": 103.99480247095926,
+        "last_1024_seconds": 0.5536697930074297
+      },
+      {
+        "sources": 225280,
+        "elapsed_seconds": 104.36212034500204,
+        "last_1024_seconds": 0.36731787404278293
+      },
+      {
+        "sources": 226304,
+        "elapsed_seconds": 104.69905531196855,
+        "last_1024_seconds": 0.3369349669665098
+      },
+      {
+        "sources": 227328,
+        "elapsed_seconds": 105.04018430697033,
+        "last_1024_seconds": 0.34112899500178173
+      },
+      {
+        "sources": 228352,
+        "elapsed_seconds": 105.36417303199414,
+        "last_1024_seconds": 0.3239887250238098
+      },
+      {
+        "sources": 229376,
+        "elapsed_seconds": 105.710010048002,
+        "last_1024_seconds": 0.345837016007863
+      },
+      {
+        "sources": 230400,
+        "elapsed_seconds": 106.06285852997098,
+        "last_1024_seconds": 0.35284848196897656
+      },
+      {
+        "sources": 231424,
+        "elapsed_seconds": 106.42887208500179,
+        "last_1024_seconds": 0.3660135550308041
+      },
+      {
+        "sources": 232448,
+        "elapsed_seconds": 106.74911105795763,
+        "last_1024_seconds": 0.320238972955849
+      },
+      {
+        "sources": 233472,
+        "elapsed_seconds": 107.09673743398162,
+        "last_1024_seconds": 0.3476263760239817
+      },
+      {
+        "sources": 234496,
+        "elapsed_seconds": 107.44371705496451,
+        "last_1024_seconds": 0.3469796209828928
+      },
+      {
+        "sources": 235520,
+        "elapsed_seconds": 107.78029927896569,
+        "last_1024_seconds": 0.33658222400117666
+      },
+      {
+        "sources": 236544,
+        "elapsed_seconds": 108.12195788195822,
+        "last_1024_seconds": 0.34165860299253836
+      },
+      {
+        "sources": 237568,
+        "elapsed_seconds": 108.47408020595321,
+        "last_1024_seconds": 0.35212232399499044
+      },
+      {
+        "sources": 238592,
+        "elapsed_seconds": 108.81452249595895,
+        "last_1024_seconds": 0.3404422900057398
+      },
+      {
+        "sources": 239616,
+        "elapsed_seconds": 109.18349876697175,
+        "last_1024_seconds": 0.36897627101279795
+      },
+      {
+        "sources": 240640,
+        "elapsed_seconds": 109.56238386698533,
+        "last_1024_seconds": 0.37888510001357645
+      },
+      {
+        "sources": 241664,
+        "elapsed_seconds": 109.89121671998873,
+        "last_1024_seconds": 0.32883285300340503
+      },
+      {
+        "sources": 242688,
+        "elapsed_seconds": 110.21248231700156,
+        "last_1024_seconds": 0.3212655970128253
+      },
+      {
+        "sources": 243712,
+        "elapsed_seconds": 110.5478048879886,
+        "last_1024_seconds": 0.33532257098704576
+      },
+      {
+        "sources": 244736,
+        "elapsed_seconds": 110.89519347599708,
+        "last_1024_seconds": 0.34738858800847083
+      },
+      {
+        "sources": 245760,
+        "elapsed_seconds": 111.25832076795632,
+        "last_1024_seconds": 0.36312729195924476
+      },
+      {
+        "sources": 246784,
+        "elapsed_seconds": 111.63420594396302,
+        "last_1024_seconds": 0.37588517600670457
+      },
+      {
+        "sources": 247808,
+        "elapsed_seconds": 111.99258381896652,
+        "last_1024_seconds": 0.35837787500349805
+      },
+      {
+        "sources": 248832,
+        "elapsed_seconds": 112.35967996600084,
+        "last_1024_seconds": 0.36709614703431726
+      },
+      {
+        "sources": 249856,
+        "elapsed_seconds": 112.71601648599608,
+        "last_1024_seconds": 0.35633651999523863
+      },
+      {
+        "sources": 250880,
+        "elapsed_seconds": 113.07958477997454,
+        "last_1024_seconds": 0.36356829397846013
+      },
+      {
+        "sources": 251904,
+        "elapsed_seconds": 113.49201147997519,
+        "last_1024_seconds": 0.4124267000006512
+      },
+      {
+        "sources": 252928,
+        "elapsed_seconds": 113.93416881898884,
+        "last_1024_seconds": 0.4421573390136473
+      },
+      {
+        "sources": 253952,
+        "elapsed_seconds": 114.29706111794803,
+        "last_1024_seconds": 0.3628922989591956
+      },
+      {
+        "sources": 254976,
+        "elapsed_seconds": 114.6715354299522,
+        "last_1024_seconds": 0.3744743120041676
+      },
+      {
+        "sources": 256000,
+        "elapsed_seconds": 115.0213084279676,
+        "last_1024_seconds": 0.3497729980153963
+      },
+      {
+        "sources": 257024,
+        "elapsed_seconds": 115.42867661599303,
+        "last_1024_seconds": 0.40736818802542984
+      },
+      {
+        "sources": 258048,
+        "elapsed_seconds": 115.96822787198471,
+        "last_1024_seconds": 0.5395512559916824
+      },
+      {
+        "sources": 259072,
+        "elapsed_seconds": 116.4339665309526,
+        "last_1024_seconds": 0.46573865896789357
+      },
+      {
+        "sources": 260096,
+        "elapsed_seconds": 116.91905022895662,
+        "last_1024_seconds": 0.4850836980040185
+      },
+      {
+        "sources": 261120,
+        "elapsed_seconds": 117.2976760219899,
+        "last_1024_seconds": 0.3786257930332795
+      },
+      {
+        "sources": 262144,
+        "elapsed_seconds": 117.62313773098867,
+        "last_1024_seconds": 0.32546170899877325
+      },
+      {
+        "sources": 263168,
+        "elapsed_seconds": 117.96298152097734,
+        "last_1024_seconds": 0.33984378998866305
+      },
+      {
+        "sources": 264192,
+        "elapsed_seconds": 118.34646044997498,
+        "last_1024_seconds": 0.383478928997647
+      },
+      {
+        "sources": 265216,
+        "elapsed_seconds": 118.71851941000205,
+        "last_1024_seconds": 0.3720589600270614
+      },
+      {
+        "sources": 266240,
+        "elapsed_seconds": 119.11436044995207,
+        "last_1024_seconds": 0.39584103995002806
+      },
+      {
+        "sources": 267264,
+        "elapsed_seconds": 119.58692234096816,
+        "last_1024_seconds": 0.4725618910160847
+      },
+      {
+        "sources": 268288,
+        "elapsed_seconds": 120.00834883097559,
+        "last_1024_seconds": 0.42142649000743404
+      },
+      {
+        "sources": 269312,
+        "elapsed_seconds": 120.34577077295398,
+        "last_1024_seconds": 0.33742194197839126
+      },
+      {
+        "sources": 270336,
+        "elapsed_seconds": 120.69253812194802,
+        "last_1024_seconds": 0.3467673489940353
+      },
+      {
+        "sources": 271360,
+        "elapsed_seconds": 121.03097681398503,
+        "last_1024_seconds": 0.33843869203701615
+      },
+      {
+        "sources": 272384,
+        "elapsed_seconds": 121.38656238897238,
+        "last_1024_seconds": 0.35558557498734444
+      },
+      {
+        "sources": 273408,
+        "elapsed_seconds": 121.76265192596475,
+        "last_1024_seconds": 0.37608953699236736
+      },
+      {
+        "sources": 274432,
+        "elapsed_seconds": 122.13266652799211,
+        "last_1024_seconds": 0.3700146020273678
+      },
+      {
+        "sources": 275456,
+        "elapsed_seconds": 122.60690579697257,
+        "last_1024_seconds": 0.47423926898045465
+      },
+      {
+        "sources": 276480,
+        "elapsed_seconds": 122.98828600294655,
+        "last_1024_seconds": 0.3813802059739828
+      },
+      {
+        "sources": 277504,
+        "elapsed_seconds": 123.43079555395525,
+        "last_1024_seconds": 0.4425095510086976
+      },
+      {
+        "sources": 278528,
+        "elapsed_seconds": 123.93567521794466,
+        "last_1024_seconds": 0.5048796639894135
+      },
+      {
+        "sources": 279552,
+        "elapsed_seconds": 124.27676453196909,
+        "last_1024_seconds": 0.34108931402442977
+      },
+      {
+        "sources": 280576,
+        "elapsed_seconds": 124.7302815989824,
+        "last_1024_seconds": 0.4535170670133084
+      },
+      {
+        "sources": 281600,
+        "elapsed_seconds": 125.08726151997689,
+        "last_1024_seconds": 0.3569799209944904
+      },
+      {
+        "sources": 282624,
+        "elapsed_seconds": 125.43120871298015,
+        "last_1024_seconds": 0.3439471930032596
+      },
+      {
+        "sources": 283648,
+        "elapsed_seconds": 125.79321202798747,
+        "last_1024_seconds": 0.3620033150073141
+      },
+      {
+        "sources": 284672,
+        "elapsed_seconds": 126.15181884396588,
+        "last_1024_seconds": 0.35860681597841904
+      },
+      {
+        "sources": 285696,
+        "elapsed_seconds": 126.53982477699174,
+        "last_1024_seconds": 0.38800593302585185
+      },
+      {
+        "sources": 286720,
+        "elapsed_seconds": 127.01316324697109,
+        "last_1024_seconds": 0.47333846997935325
+      },
+      {
+        "sources": 287744,
+        "elapsed_seconds": 127.45374846697086,
+        "last_1024_seconds": 0.4405852199997753
+      },
+      {
+        "sources": 288768,
+        "elapsed_seconds": 127.79177195299417,
+        "last_1024_seconds": 0.3380234860233031
+      },
+      {
+        "sources": 289792,
+        "elapsed_seconds": 128.28956664400175,
+        "last_1024_seconds": 0.49779469100758433
+      },
+      {
+        "sources": 290816,
+        "elapsed_seconds": 128.8255378959584,
+        "last_1024_seconds": 0.5359712519566528
+      },
+      {
+        "sources": 291840,
+        "elapsed_seconds": 129.32829290797235,
+        "last_1024_seconds": 0.5027550120139495
+      },
+      {
+        "sources": 292864,
+        "elapsed_seconds": 129.80860591394594,
+        "last_1024_seconds": 0.48031300597358495
+      },
+      {
+        "sources": 293888,
+        "elapsed_seconds": 130.24717628996586,
+        "last_1024_seconds": 0.4385703760199249
+      },
+      {
+        "sources": 294912,
+        "elapsed_seconds": 130.72079747496173,
+        "last_1024_seconds": 0.4736211849958636
+      },
+      {
+        "sources": 295936,
+        "elapsed_seconds": 131.1800418299972,
+        "last_1024_seconds": 0.4592443550354801
+      },
+      {
+        "sources": 296960,
+        "elapsed_seconds": 131.62555727595463,
+        "last_1024_seconds": 0.445515445957426
+      },
+      {
+        "sources": 297984,
+        "elapsed_seconds": 132.03707584994845,
+        "last_1024_seconds": 0.41151857399381697
+      },
+      {
+        "sources": 299008,
+        "elapsed_seconds": 132.47441586694913,
+        "last_1024_seconds": 0.4373400170006789
+      },
+      {
+        "sources": 300032,
+        "elapsed_seconds": 132.89821034896886,
+        "last_1024_seconds": 0.4237944820197299
+      },
+      {
+        "sources": 301056,
+        "elapsed_seconds": 133.31249086098978,
+        "last_1024_seconds": 0.4142805120209232
+      },
+      {
+        "sources": 302080,
+        "elapsed_seconds": 133.7166368140024,
+        "last_1024_seconds": 0.40414595301263034
+      },
+      {
+        "sources": 303104,
+        "elapsed_seconds": 134.1405102359713,
+        "last_1024_seconds": 0.4238734219688922
+      },
+      {
+        "sources": 304128,
+        "elapsed_seconds": 134.53751777199795,
+        "last_1024_seconds": 0.3970075360266492
+      },
+      {
+        "sources": 305152,
+        "elapsed_seconds": 134.9405865149456,
+        "last_1024_seconds": 0.40306874294765294
+      },
+      {
+        "sources": 306176,
+        "elapsed_seconds": 135.36132707999786,
+        "last_1024_seconds": 0.420740565052256
+      },
+      {
+        "sources": 307200,
+        "elapsed_seconds": 135.7541413269937,
+        "last_1024_seconds": 0.3928142469958402
+      },
+      {
+        "sources": 308224,
+        "elapsed_seconds": 136.16359306394588,
+        "last_1024_seconds": 0.4094517369521782
+      },
+      {
+        "sources": 309248,
+        "elapsed_seconds": 136.5727959809592,
+        "last_1024_seconds": 0.40920291701331735
+      },
+      {
+        "sources": 310272,
+        "elapsed_seconds": 136.97730984597,
+        "last_1024_seconds": 0.4045138650108129
+      },
+      {
+        "sources": 311296,
+        "elapsed_seconds": 137.40388841199456,
+        "last_1024_seconds": 0.4265785660245456
+      },
+      {
+        "sources": 312320,
+        "elapsed_seconds": 137.79971825395478,
+        "last_1024_seconds": 0.39582984196022153
+      },
+      {
+        "sources": 313344,
+        "elapsed_seconds": 138.21075287199346,
+        "last_1024_seconds": 0.41103461803868413
+      },
+      {
+        "sources": 314368,
+        "elapsed_seconds": 138.60959568299586,
+        "last_1024_seconds": 0.39884281100239605
+      },
+      {
+        "sources": 315392,
+        "elapsed_seconds": 139.0154719479615,
+        "last_1024_seconds": 0.40587626496562734
+      },
+      {
+        "sources": 316416,
+        "elapsed_seconds": 139.41111892199842,
+        "last_1024_seconds": 0.3956469740369357
+      },
+      {
+        "sources": 317440,
+        "elapsed_seconds": 139.8002836209489,
+        "last_1024_seconds": 0.38916469895048067
+      },
+      {
+        "sources": 318464,
+        "elapsed_seconds": 140.22184904199094,
+        "last_1024_seconds": 0.42156542104203254
+      },
+      {
+        "sources": 319488,
+        "elapsed_seconds": 140.63249662797898,
+        "last_1024_seconds": 0.41064758598804474
+      },
+      {
+        "sources": 320512,
+        "elapsed_seconds": 141.02659447398037,
+        "last_1024_seconds": 0.39409784600138664
+      },
+      {
+        "sources": 321536,
+        "elapsed_seconds": 141.43131141999038,
+        "last_1024_seconds": 0.4047169460100122
+      },
+      {
+        "sources": 322560,
+        "elapsed_seconds": 141.82483112299815,
+        "last_1024_seconds": 0.39351970300776884
+      },
+      {
+        "sources": 323584,
+        "elapsed_seconds": 142.25598427798832,
+        "last_1024_seconds": 0.43115315499017015
+      },
+      {
+        "sources": 324608,
+        "elapsed_seconds": 142.76662652596133,
+        "last_1024_seconds": 0.5106422479730099
+      },
+      {
+        "sources": 325632,
+        "elapsed_seconds": 143.27521042496664,
+        "last_1024_seconds": 0.5085838990053162
+      },
+      {
+        "sources": 326656,
+        "elapsed_seconds": 143.80517511296785,
+        "last_1024_seconds": 0.5299646880012006
+      },
+      {
+        "sources": 327680,
+        "elapsed_seconds": 144.3539661479881,
+        "last_1024_seconds": 0.5487910350202583
+      },
+      {
+        "sources": 328704,
+        "elapsed_seconds": 144.83442914596526,
+        "last_1024_seconds": 0.4804629979771562
+      },
+      {
+        "sources": 329728,
+        "elapsed_seconds": 145.34518825495616,
+        "last_1024_seconds": 0.5107591089908965
+      },
+      {
+        "sources": 330752,
+        "elapsed_seconds": 145.87181186897215,
+        "last_1024_seconds": 0.526623614015989
+      },
+      {
+        "sources": 331776,
+        "elapsed_seconds": 146.39546473999508,
+        "last_1024_seconds": 0.5236528710229322
+      },
+      {
+        "sources": 332800,
+        "elapsed_seconds": 146.87962984194746,
+        "last_1024_seconds": 0.48416510195238516
+      },
+      {
+        "sources": 333824,
+        "elapsed_seconds": 147.38966334995348,
+        "last_1024_seconds": 0.5100335080060177
+      },
+      {
+        "sources": 334848,
+        "elapsed_seconds": 147.90999205195112,
+        "last_1024_seconds": 0.5203287019976415
+      },
+      {
+        "sources": 335872,
+        "elapsed_seconds": 148.43014267797116,
+        "last_1024_seconds": 0.5201506260200404
+      },
+      {
+        "sources": 336896,
+        "elapsed_seconds": 148.91595833998872,
+        "last_1024_seconds": 0.48581566201755777
+      },
+      {
+        "sources": 337920,
+        "elapsed_seconds": 149.44596512895077,
+        "last_1024_seconds": 0.530006788962055
+      },
+      {
+        "sources": 338944,
+        "elapsed_seconds": 149.9668821839732,
+        "last_1024_seconds": 0.5209170550224371
+      },
+      {
+        "sources": 339968,
+        "elapsed_seconds": 150.44099596899468,
+        "last_1024_seconds": 0.4741137850214727
+      },
+      {
+        "sources": 340992,
+        "elapsed_seconds": 150.92834509396926,
+        "last_1024_seconds": 0.48734912497457117
+      },
+      {
+        "sources": 342016,
+        "elapsed_seconds": 151.44438634096878,
+        "last_1024_seconds": 0.5160412469995208
+      },
+      {
+        "sources": 343040,
+        "elapsed_seconds": 151.98598638095427,
+        "last_1024_seconds": 0.5416000399854966
+      },
+      {
+        "sources": 344064,
+        "elapsed_seconds": 152.49915519496426,
+        "last_1024_seconds": 0.5131688140099868
+      },
+      {
+        "sources": 345088,
+        "elapsed_seconds": 153.0103304599761,
+        "last_1024_seconds": 0.5111752650118433
+      },
+      {
+        "sources": 346112,
+        "elapsed_seconds": 153.50788229698082,
+        "last_1024_seconds": 0.49755183700472116
+      },
+      {
+        "sources": 347136,
+        "elapsed_seconds": 154.01193249895005,
+        "last_1024_seconds": 0.5040502019692212
+      },
+      {
+        "sources": 348160,
+        "elapsed_seconds": 154.48997103696456,
+        "last_1024_seconds": 0.47803853801451623
+      },
+      {
+        "sources": 349184,
+        "elapsed_seconds": 155.01826838200213,
+        "last_1024_seconds": 0.5282973450375721
+      },
+      {
+        "sources": 350208,
+        "elapsed_seconds": 155.53274530294584,
+        "last_1024_seconds": 0.5144769209437072
+      },
+      {
+        "sources": 351232,
+        "elapsed_seconds": 156.02400189096807,
+        "last_1024_seconds": 0.4912565880222246
+      },
+      {
+        "sources": 352256,
+        "elapsed_seconds": 156.52529381000204,
+        "last_1024_seconds": 0.5012919190339744
+      },
+      {
+        "sources": 353280,
+        "elapsed_seconds": 157.04156324500218,
+        "last_1024_seconds": 0.5162694350001402
+      },
+      {
+        "sources": 354304,
+        "elapsed_seconds": 157.5707747299457,
+        "last_1024_seconds": 0.5292114849435166
+      },
+      {
+        "sources": 355328,
+        "elapsed_seconds": 158.06192892696708,
+        "last_1024_seconds": 0.4911541970213875
+      },
+      {
+        "sources": 356352,
+        "elapsed_seconds": 158.59456010599388,
+        "last_1024_seconds": 0.5326311790267937
+      },
+      {
+        "sources": 357376,
+        "elapsed_seconds": 159.10898176796036,
+        "last_1024_seconds": 0.5144216619664803
+      },
+      {
+        "sources": 358400,
+        "elapsed_seconds": 159.62898904795293,
+        "last_1024_seconds": 0.5200072799925692
+      },
+      {
+        "sources": 359424,
+        "elapsed_seconds": 160.1167134869611,
+        "last_1024_seconds": 0.4877244390081614
+      },
+      {
+        "sources": 360448,
+        "elapsed_seconds": 160.6430222039926,
+        "last_1024_seconds": 0.5263087170314975
+      },
+      {
+        "sources": 361472,
+        "elapsed_seconds": 161.16463337797904,
+        "last_1024_seconds": 0.5216111739864573
+      },
+      {
+        "sources": 362496,
+        "elapsed_seconds": 161.69237879000138,
+        "last_1024_seconds": 0.527745412022341
+      },
+      {
+        "sources": 363520,
+        "elapsed_seconds": 162.22429440094857,
+        "last_1024_seconds": 0.5319156109471805
+      },
+      {
+        "sources": 364544,
+        "elapsed_seconds": 162.71200595394475,
+        "last_1024_seconds": 0.4877115529961884
+      },
+      {
+        "sources": 365568,
+        "elapsed_seconds": 163.21230701397872,
+        "last_1024_seconds": 0.5003010600339621
+      },
+      {
+        "sources": 366592,
+        "elapsed_seconds": 163.7040473939851,
+        "last_1024_seconds": 0.49174038000637665
+      },
+      {
+        "sources": 367616,
+        "elapsed_seconds": 164.2130672739586,
+        "last_1024_seconds": 0.5090198799734935
+      },
+      {
+        "sources": 368640,
+        "elapsed_seconds": 164.71745513397036,
+        "last_1024_seconds": 0.504387860011775
+      },
+      {
+        "sources": 369664,
+        "elapsed_seconds": 165.18720668699825,
+        "last_1024_seconds": 0.4697515530278906
+      },
+      {
+        "sources": 370688,
+        "elapsed_seconds": 165.67879887198796,
+        "last_1024_seconds": 0.49159218498971313
+      },
+      {
+        "sources": 371712,
+        "elapsed_seconds": 166.19464125699596,
+        "last_1024_seconds": 0.5158423850079998
+      },
+      {
+        "sources": 372736,
+        "elapsed_seconds": 166.68987591797486,
+        "last_1024_seconds": 0.4952346609788947
+      },
+      {
+        "sources": 373760,
+        "elapsed_seconds": 167.15799367194995,
+        "last_1024_seconds": 0.46811775397509336
+      },
+      {
+        "sources": 374784,
+        "elapsed_seconds": 167.64776679198258,
+        "last_1024_seconds": 0.4897731200326234
+      },
+      {
+        "sources": 375808,
+        "elapsed_seconds": 168.12571107799886,
+        "last_1024_seconds": 0.4779442860162817
+      },
+      {
+        "sources": 376832,
+        "elapsed_seconds": 168.67624039098155,
+        "last_1024_seconds": 0.5505293129826896
+      },
+      {
+        "sources": 377856,
+        "elapsed_seconds": 169.1564777859603,
+        "last_1024_seconds": 0.48023739497875795
+      },
+      {
+        "sources": 378880,
+        "elapsed_seconds": 169.63594801694853,
+        "last_1024_seconds": 0.47947023098822683
+      },
+      {
+        "sources": 379904,
+        "elapsed_seconds": 170.1194829379674,
+        "last_1024_seconds": 0.4835349210188724
+      },
+      {
+        "sources": 380928,
+        "elapsed_seconds": 170.59344439394772,
+        "last_1024_seconds": 0.4739614559803158
+      },
+      {
+        "sources": 381952,
+        "elapsed_seconds": 171.0873953019618,
+        "last_1024_seconds": 0.49395090801408514
+      },
+      {
+        "sources": 382976,
+        "elapsed_seconds": 171.56326097197598,
+        "last_1024_seconds": 0.4758656700141728
+      },
+      {
+        "sources": 384000,
+        "elapsed_seconds": 172.07832924695686,
+        "last_1024_seconds": 0.5150682749808766
+      },
+      {
+        "sources": 385024,
+        "elapsed_seconds": 172.6065115579986,
+        "last_1024_seconds": 0.5281823110417463
+      },
+      {
+        "sources": 386048,
+        "elapsed_seconds": 173.0888645319501,
+        "last_1024_seconds": 0.48235297395149246
+      },
+      {
+        "sources": 387072,
+        "elapsed_seconds": 173.6086459819926,
+        "last_1024_seconds": 0.5197814500425011
+      },
+      {
+        "sources": 388096,
+        "elapsed_seconds": 174.10235224995995,
+        "last_1024_seconds": 0.4937062679673545
+      },
+      {
+        "sources": 389120,
+        "elapsed_seconds": 174.5992182569462,
+        "last_1024_seconds": 0.49686600698623806
+      },
+      {
+        "sources": 390144,
+        "elapsed_seconds": 175.06204439897556,
+        "last_1024_seconds": 0.4628261420293711
+      },
+      {
+        "sources": 391168,
+        "elapsed_seconds": 175.4439679919742,
+        "last_1024_seconds": 0.3819235929986462
+      },
+      {
+        "sources": 392192,
+        "elapsed_seconds": 175.84706401795847,
+        "last_1024_seconds": 0.40309602598426864
+      },
+      {
+        "sources": 393216,
+        "elapsed_seconds": 176.22598694398766,
+        "last_1024_seconds": 0.3789229260291904
+      },
+      {
+        "sources": 394240,
+        "elapsed_seconds": 176.6456055069575,
+        "last_1024_seconds": 0.4196185629698448
+      },
+      {
+        "sources": 395264,
+        "elapsed_seconds": 177.0179545969586,
+        "last_1024_seconds": 0.3723490900010802
+      },
+      {
+        "sources": 396288,
+        "elapsed_seconds": 177.40482059196802,
+        "last_1024_seconds": 0.38686599500942975
+      },
+      {
+        "sources": 397312,
+        "elapsed_seconds": 177.7830200069584,
+        "last_1024_seconds": 0.3781994149903767
+      },
+      {
+        "sources": 398336,
+        "elapsed_seconds": 178.17459668195806,
+        "last_1024_seconds": 0.3915766749996692
+      },
+      {
+        "sources": 399360,
+        "elapsed_seconds": 178.5512507739477,
+        "last_1024_seconds": 0.3766540919896215
+      },
+      {
+        "sources": 400384,
+        "elapsed_seconds": 178.98188764596125,
+        "last_1024_seconds": 0.43063687201356515
+      },
+      {
+        "sources": 401408,
+        "elapsed_seconds": 179.37972164194798,
+        "last_1024_seconds": 0.39783399598672986
+      },
+      {
+        "sources": 402432,
+        "elapsed_seconds": 179.7519721929566,
+        "last_1024_seconds": 0.37225055100861937
+      },
+      {
+        "sources": 403456,
+        "elapsed_seconds": 180.14593790099025,
+        "last_1024_seconds": 0.3939657080336474
+      },
+      {
+        "sources": 404480,
+        "elapsed_seconds": 180.5362474679714,
+        "last_1024_seconds": 0.39030956698115915
+      },
+      {
+        "sources": 405504,
+        "elapsed_seconds": 180.92449239298003,
+        "last_1024_seconds": 0.38824492500862107
+      },
+      {
+        "sources": 406528,
+        "elapsed_seconds": 181.3282632509945,
+        "last_1024_seconds": 0.4037708580144681
+      },
+      {
+        "sources": 407552,
+        "elapsed_seconds": 181.72197222197428,
+        "last_1024_seconds": 0.3937089709797874
+      },
+      {
+        "sources": 408576,
+        "elapsed_seconds": 182.10755921294913,
+        "last_1024_seconds": 0.3855869909748435
+      },
+      {
+        "sources": 409600,
+        "elapsed_seconds": 182.5160598109942,
+        "last_1024_seconds": 0.408500598045066
+      },
+      {
+        "sources": 410624,
+        "elapsed_seconds": 182.90061674598837,
+        "last_1024_seconds": 0.38455693499417976
+      },
+      {
+        "sources": 411648,
+        "elapsed_seconds": 183.29937026795233,
+        "last_1024_seconds": 0.39875352196395397
+      },
+      {
+        "sources": 412672,
+        "elapsed_seconds": 183.72525089595,
+        "last_1024_seconds": 0.4258806279976852
+      },
+      {
+        "sources": 413696,
+        "elapsed_seconds": 184.09344606898958,
+        "last_1024_seconds": 0.3681951730395667
+      },
+      {
+        "sources": 414720,
+        "elapsed_seconds": 184.4771710279747,
+        "last_1024_seconds": 0.3837249589851126
+      },
+      {
+        "sources": 415744,
+        "elapsed_seconds": 184.8604090559529,
+        "last_1024_seconds": 0.3832380279782228
+      },
+      {
+        "sources": 416768,
+        "elapsed_seconds": 185.20289822597988,
+        "last_1024_seconds": 0.34248917002696544
+      },
+      {
+        "sources": 417792,
+        "elapsed_seconds": 185.56458256795304,
+        "last_1024_seconds": 0.36168434197315946
+      },
+      {
+        "sources": 418816,
+        "elapsed_seconds": 185.93350727995858,
+        "last_1024_seconds": 0.368924712005537
+      },
+      {
+        "sources": 419840,
+        "elapsed_seconds": 186.35822076996556,
+        "last_1024_seconds": 0.42471349000697955
+      },
+      {
+        "sources": 420864,
+        "elapsed_seconds": 186.78452005097643,
+        "last_1024_seconds": 0.4262992810108699
+      },
+      {
+        "sources": 421888,
+        "elapsed_seconds": 187.18517978896853,
+        "last_1024_seconds": 0.4006597379921004
+      },
+      {
+        "sources": 422912,
+        "elapsed_seconds": 187.55559482896933,
+        "last_1024_seconds": 0.3704150400008075
+      },
+      {
+        "sources": 423936,
+        "elapsed_seconds": 187.9456109899911,
+        "last_1024_seconds": 0.3900161610217765
+      },
+      {
+        "sources": 424960,
+        "elapsed_seconds": 188.34113375999732,
+        "last_1024_seconds": 0.3955227700062096
+      },
+      {
+        "sources": 425984,
+        "elapsed_seconds": 188.72184083994944,
+        "last_1024_seconds": 0.38070707995211706
+      },
+      {
+        "sources": 427008,
+        "elapsed_seconds": 189.11772798898164,
+        "last_1024_seconds": 0.39588714903220534
+      },
+      {
+        "sources": 428032,
+        "elapsed_seconds": 189.5168711579754,
+        "last_1024_seconds": 0.3991431689937599
+      },
+      {
+        "sources": 429056,
+        "elapsed_seconds": 189.91604908497538,
+        "last_1024_seconds": 0.39917792699998245
+      },
+      {
+        "sources": 430080,
+        "elapsed_seconds": 190.2939811409451,
+        "last_1024_seconds": 0.37793205596972257
+      },
+      {
+        "sources": 431104,
+        "elapsed_seconds": 190.6683607659652,
+        "last_1024_seconds": 0.37437962502008304
+      },
+      {
+        "sources": 432128,
+        "elapsed_seconds": 191.05787253996823,
+        "last_1024_seconds": 0.38951177400304005
+      },
+      {
+        "sources": 433152,
+        "elapsed_seconds": 191.42777415399905,
+        "last_1024_seconds": 0.3699016140308231
+      },
+      {
+        "sources": 434176,
+        "elapsed_seconds": 191.7997342669987,
+        "last_1024_seconds": 0.37196011299965903
+      },
+      {
+        "sources": 435200,
+        "elapsed_seconds": 192.19930208398728,
+        "last_1024_seconds": 0.399567816988565
+      },
+      {
+        "sources": 436224,
+        "elapsed_seconds": 192.59252876997925,
+        "last_1024_seconds": 0.3932266859919764
+      },
+      {
+        "sources": 437248,
+        "elapsed_seconds": 192.97425651695812,
+        "last_1024_seconds": 0.3817277469788678
+      },
+      {
+        "sources": 438272,
+        "elapsed_seconds": 193.35596716898726,
+        "last_1024_seconds": 0.3817106520291418
+      },
+      {
+        "sources": 439296,
+        "elapsed_seconds": 193.77923512796406,
+        "last_1024_seconds": 0.42326795897679403
+      },
+      {
+        "sources": 440320,
+        "elapsed_seconds": 194.18827045697253,
+        "last_1024_seconds": 0.40903532900847495
+      },
+      {
+        "sources": 441344,
+        "elapsed_seconds": 194.57399582798826,
+        "last_1024_seconds": 0.3857253710157238
+      },
+      {
+        "sources": 442368,
+        "elapsed_seconds": 194.97017688298365,
+        "last_1024_seconds": 0.39618105499539524
+      },
+      {
+        "sources": 443392,
+        "elapsed_seconds": 195.32623397099087,
+        "last_1024_seconds": 0.35605708800721914
+      },
+      {
+        "sources": 444416,
+        "elapsed_seconds": 195.67553435295122,
+        "last_1024_seconds": 0.3493003819603473
+      },
+      {
+        "sources": 445440,
+        "elapsed_seconds": 196.0294172159629,
+        "last_1024_seconds": 0.3538828630116768
+      },
+      {
+        "sources": 446464,
+        "elapsed_seconds": 196.4149053739966,
+        "last_1024_seconds": 0.38548815803369507
+      },
+      {
+        "sources": 447488,
+        "elapsed_seconds": 196.77430529694539,
+        "last_1024_seconds": 0.3593999229487963
+      },
+      {
+        "sources": 448512,
+        "elapsed_seconds": 197.12292418797733,
+        "last_1024_seconds": 0.348618891031947
+      },
+      {
+        "sources": 449536,
+        "elapsed_seconds": 197.51812691998202,
+        "last_1024_seconds": 0.3952027320046909
+      },
+      {
+        "sources": 450560,
+        "elapsed_seconds": 197.88454255799297,
+        "last_1024_seconds": 0.3664156380109489
+      },
+      {
+        "sources": 451584,
+        "elapsed_seconds": 198.24305056699086,
+        "last_1024_seconds": 0.3585080089978874
+      },
+      {
+        "sources": 452608,
+        "elapsed_seconds": 198.5889633189654,
+        "last_1024_seconds": 0.34591275197453797
+      },
+      {
+        "sources": 453632,
+        "elapsed_seconds": 198.9510296039516,
+        "last_1024_seconds": 0.36206628498621285
+      },
+      {
+        "sources": 454656,
+        "elapsed_seconds": 199.30857056798413,
+        "last_1024_seconds": 0.35754096403252333
+      },
+      {
+        "sources": 455680,
+        "elapsed_seconds": 199.67895659100031,
+        "last_1024_seconds": 0.37038602301618084
+      },
+      {
+        "sources": 456704,
+        "elapsed_seconds": 200.06257987796562,
+        "last_1024_seconds": 0.3836232869653031
+      },
+      {
+        "sources": 457728,
+        "elapsed_seconds": 200.4408436449594,
+        "last_1024_seconds": 0.3782637669937685
+      },
+      {
+        "sources": 458752,
+        "elapsed_seconds": 200.80053064198,
+        "last_1024_seconds": 0.3596869970206171
+      },
+      {
+        "sources": 459776,
+        "elapsed_seconds": 201.16112917196006,
+        "last_1024_seconds": 0.36059852998005226
+      },
+      {
+        "sources": 460800,
+        "elapsed_seconds": 201.51098010595888,
+        "last_1024_seconds": 0.34985093399882317
+      },
+      {
+        "sources": 461824,
+        "elapsed_seconds": 201.934371101961,
+        "last_1024_seconds": 0.4233909960021265
+      },
+      {
+        "sources": 462848,
+        "elapsed_seconds": 202.285600600997,
+        "last_1024_seconds": 0.35122949903598055
+      },
+      {
+        "sources": 463872,
+        "elapsed_seconds": 202.69682966999244,
+        "last_1024_seconds": 0.4112290689954534
+      },
+      {
+        "sources": 464896,
+        "elapsed_seconds": 203.06708654394606,
+        "last_1024_seconds": 0.37025687395362183
+      },
+      {
+        "sources": 465920,
+        "elapsed_seconds": 203.40944233397022,
+        "last_1024_seconds": 0.3423557900241576
+      },
+      {
+        "sources": 466944,
+        "elapsed_seconds": 203.78189527598443,
+        "last_1024_seconds": 0.3724529420142062
+      },
+      {
+        "sources": 467968,
+        "elapsed_seconds": 204.13798679597676,
+        "last_1024_seconds": 0.3560915199923329
+      },
+      {
+        "sources": 468992,
+        "elapsed_seconds": 204.522858288954,
+        "last_1024_seconds": 0.3848714929772541
+      },
+      {
+        "sources": 470016,
+        "elapsed_seconds": 204.89982701395638,
+        "last_1024_seconds": 0.3769687250023708
+      },
+      {
+        "sources": 471040,
+        "elapsed_seconds": 205.25449813494924,
+        "last_1024_seconds": 0.3546711209928617
+      },
+      {
+        "sources": 472064,
+        "elapsed_seconds": 205.64204970595893,
+        "last_1024_seconds": 0.38755157100968063
+      },
+      {
+        "sources": 473088,
+        "elapsed_seconds": 206.00129979796475,
+        "last_1024_seconds": 0.3592500920058228
+      },
+      {
+        "sources": 474112,
+        "elapsed_seconds": 206.40361512597883,
+        "last_1024_seconds": 0.4023153280140832
+      },
+      {
+        "sources": 475136,
+        "elapsed_seconds": 206.79098093498033,
+        "last_1024_seconds": 0.3873658090014942
+      },
+      {
+        "sources": 476160,
+        "elapsed_seconds": 207.18672563496511,
+        "last_1024_seconds": 0.3957446999847889
+      },
+      {
+        "sources": 477184,
+        "elapsed_seconds": 207.54987538198475,
+        "last_1024_seconds": 0.36314974701963365
+      },
+      {
+        "sources": 478208,
+        "elapsed_seconds": 207.90355268400162,
+        "last_1024_seconds": 0.35367730201687664
+      },
+      {
+        "sources": 479232,
+        "elapsed_seconds": 208.25161428999854,
+        "last_1024_seconds": 0.34806160599691793
+      },
+      {
+        "sources": 480256,
+        "elapsed_seconds": 208.70999509398825,
+        "last_1024_seconds": 0.45838080398971215
+      },
+      {
+        "sources": 481280,
+        "elapsed_seconds": 209.1897308579646,
+        "last_1024_seconds": 0.4797357639763504
+      },
+      {
+        "sources": 482304,
+        "elapsed_seconds": 209.63863270595903,
+        "last_1024_seconds": 0.4489018479944207
+      },
+      {
+        "sources": 483328,
+        "elapsed_seconds": 210.0887643599999,
+        "last_1024_seconds": 0.45013165404088795
+      },
+      {
+        "sources": 484352,
+        "elapsed_seconds": 210.57993600697955,
+        "last_1024_seconds": 0.49117164697963744
+      },
+      {
+        "sources": 485376,
+        "elapsed_seconds": 211.03674159798538,
+        "last_1024_seconds": 0.45680559100583196
+      },
+      {
+        "sources": 486400,
+        "elapsed_seconds": 211.51688061997993,
+        "last_1024_seconds": 0.48013902199454606
+      },
+      {
+        "sources": 487424,
+        "elapsed_seconds": 212.00380855298135,
+        "last_1024_seconds": 0.4869279330014251
+      },
+      {
+        "sources": 488448,
+        "elapsed_seconds": 212.4803923939471,
+        "last_1024_seconds": 0.476583840965759
+      },
+      {
+        "sources": 489472,
+        "elapsed_seconds": 212.95326562295668,
+        "last_1024_seconds": 0.47287322900956497
+      },
+      {
+        "sources": 490496,
+        "elapsed_seconds": 213.43712248199154,
+        "last_1024_seconds": 0.48385685903485864
+      },
+      {
+        "sources": 491520,
+        "elapsed_seconds": 213.9269604559522,
+        "last_1024_seconds": 0.4898379739606753
+      },
+      {
+        "sources": 492544,
+        "elapsed_seconds": 214.3902260879986,
+        "last_1024_seconds": 0.4632656320463866
+      },
+      {
+        "sources": 493568,
+        "elapsed_seconds": 214.83150988898706,
+        "last_1024_seconds": 0.4412838009884581
+      },
+      {
+        "sources": 494592,
+        "elapsed_seconds": 215.1784348319634,
+        "last_1024_seconds": 0.3469249429763295
+      },
+      {
+        "sources": 495616,
+        "elapsed_seconds": 215.51833647495368,
+        "last_1024_seconds": 0.33990164299029857
+      },
+      {
+        "sources": 496640,
+        "elapsed_seconds": 215.86663890996715,
+        "last_1024_seconds": 0.3483024350134656
+      },
+      {
+        "sources": 497664,
+        "elapsed_seconds": 216.22606750397244,
+        "last_1024_seconds": 0.35942859400529414
+      },
+      {
+        "sources": 498688,
+        "elapsed_seconds": 216.6780686879647,
+        "last_1024_seconds": 0.45200118399225175
+      },
+      {
+        "sources": 499712,
+        "elapsed_seconds": 217.14382584497798,
+        "last_1024_seconds": 0.4657571570132859
+      },
+      {
+        "sources": 500736,
+        "elapsed_seconds": 217.54805150796892,
+        "last_1024_seconds": 0.40422566299093887
+      },
+      {
+        "sources": 501760,
+        "elapsed_seconds": 217.88820565794595,
+        "last_1024_seconds": 0.34015414997702464
+      },
+      {
+        "sources": 502784,
+        "elapsed_seconds": 218.26332493097289,
+        "last_1024_seconds": 0.3751192730269395
+      },
+      {
+        "sources": 503808,
+        "elapsed_seconds": 218.67090524098603,
+        "last_1024_seconds": 0.4075803100131452
+      },
+      {
+        "sources": 504832,
+        "elapsed_seconds": 219.10062152298633,
+        "last_1024_seconds": 0.42971628200029954
+      },
+      {
+        "sources": 505856,
+        "elapsed_seconds": 219.57479690696346,
+        "last_1024_seconds": 0.47417538397712633
+      },
+      {
+        "sources": 506880,
+        "elapsed_seconds": 219.93391715997132,
+        "last_1024_seconds": 0.359120253007859
+      },
+      {
+        "sources": 507904,
+        "elapsed_seconds": 220.27585580095183,
+        "last_1024_seconds": 0.34193864098051563
+      },
+      {
+        "sources": 508928,
+        "elapsed_seconds": 220.62658349995036,
+        "last_1024_seconds": 0.35072769899852574
+      },
+      {
+        "sources": 509952,
+        "elapsed_seconds": 221.07010036800057,
+        "last_1024_seconds": 0.4435168680502102
+      },
+      {
+        "sources": 510976,
+        "elapsed_seconds": 221.54546562797623,
+        "last_1024_seconds": 0.4753652599756606
+      },
+      {
+        "sources": 512000,
+        "elapsed_seconds": 222.00451258395333,
+        "last_1024_seconds": 0.4590469559771009
+      },
+      {
+        "sources": 513024,
+        "elapsed_seconds": 222.45569004898425,
+        "last_1024_seconds": 0.4511774650309235
+      },
+      {
+        "sources": 514048,
+        "elapsed_seconds": 222.87714491895167,
+        "last_1024_seconds": 0.42145486996741965
+      },
+      {
+        "sources": 515072,
+        "elapsed_seconds": 223.31920927099418,
+        "last_1024_seconds": 0.4420643520425074
+      },
+      {
+        "sources": 516096,
+        "elapsed_seconds": 223.772200761945,
+        "last_1024_seconds": 0.45299149095080793
+      },
+      {
+        "sources": 517120,
+        "elapsed_seconds": 224.17321001499658,
+        "last_1024_seconds": 0.4010092530515976
+      },
+      {
+        "sources": 518144,
+        "elapsed_seconds": 224.65842209896073,
+        "last_1024_seconds": 0.48521208396414295
+      },
+      {
+        "sources": 519168,
+        "elapsed_seconds": 225.12215379596455,
+        "last_1024_seconds": 0.4637316970038228
+      },
+      {
+        "sources": 520192,
+        "elapsed_seconds": 225.5868312579696,
+        "last_1024_seconds": 0.46467746200505644
+      },
+      {
+        "sources": 521216,
+        "elapsed_seconds": 226.03758588299388,
+        "last_1024_seconds": 0.450754625024274
+      },
+      {
+        "sources": 522240,
+        "elapsed_seconds": 226.44760656094877,
+        "last_1024_seconds": 0.41002067795488983
+      },
+      {
+        "sources": 523264,
+        "elapsed_seconds": 226.8060399919632,
+        "last_1024_seconds": 0.3584334310144186
+      },
+      {
+        "sources": 524288,
+        "elapsed_seconds": 227.1809454629547,
+        "last_1024_seconds": 0.3749054709915072
+      },
+      {
+        "sources": 525312,
+        "elapsed_seconds": 227.60157081799116,
+        "last_1024_seconds": 0.4206253550364636
+      },
+      {
+        "sources": 526336,
+        "elapsed_seconds": 228.06484681897564,
+        "last_1024_seconds": 0.46327600098447874
+      },
+      {
+        "sources": 527360,
+        "elapsed_seconds": 228.56883134495,
+        "last_1024_seconds": 0.5039845259743743
+      },
+      {
+        "sources": 528384,
+        "elapsed_seconds": 229.0539935079869,
+        "last_1024_seconds": 0.4851621630368754
+      },
+      {
+        "sources": 529408,
+        "elapsed_seconds": 229.49343100195983,
+        "last_1024_seconds": 0.43943749397294596
+      },
+      {
+        "sources": 530432,
+        "elapsed_seconds": 229.97979669697816,
+        "last_1024_seconds": 0.4863656950183213
+      },
+      {
+        "sources": 531456,
+        "elapsed_seconds": 230.37592747894814,
+        "last_1024_seconds": 0.39613078196998686
+      },
+      {
+        "sources": 532480,
+        "elapsed_seconds": 230.73089253995568,
+        "last_1024_seconds": 0.3549650610075332
+      },
+      {
+        "sources": 533504,
+        "elapsed_seconds": 231.08890849800082,
+        "last_1024_seconds": 0.35801595804514363
+      },
+      {
+        "sources": 534528,
+        "elapsed_seconds": 231.54697713599307,
+        "last_1024_seconds": 0.4580686379922554
+      },
+      {
+        "sources": 535552,
+        "elapsed_seconds": 232.04228114098078,
+        "last_1024_seconds": 0.4953040049877018
+      },
+      {
+        "sources": 536576,
+        "elapsed_seconds": 232.49695615895325,
+        "last_1024_seconds": 0.4546750179724768
+      },
+      {
+        "sources": 537600,
+        "elapsed_seconds": 232.93886873399606,
+        "last_1024_seconds": 0.44191257504280657
+      },
+      {
+        "sources": 538624,
+        "elapsed_seconds": 233.3083363249898,
+        "last_1024_seconds": 0.36946759099373594
+      },
+      {
+        "sources": 539648,
+        "elapsed_seconds": 233.78063847497106,
+        "last_1024_seconds": 0.4723021499812603
+      },
+      {
+        "sources": 540672,
+        "elapsed_seconds": 234.2930489409482,
+        "last_1024_seconds": 0.5124104659771547
+      },
+      {
+        "sources": 541696,
+        "elapsed_seconds": 234.72948597598588,
+        "last_1024_seconds": 0.4364370350376703
+      },
+      {
+        "sources": 542720,
+        "elapsed_seconds": 235.22083732194733,
+        "last_1024_seconds": 0.4913513459614478
+      },
+      {
+        "sources": 543744,
+        "elapsed_seconds": 235.66899031598587,
+        "last_1024_seconds": 0.44815299403853714
+      },
+      {
+        "sources": 544768,
+        "elapsed_seconds": 236.04268337099347,
+        "last_1024_seconds": 0.37369305500760674
+      },
+      {
+        "sources": 545792,
+        "elapsed_seconds": 236.390426457976,
+        "last_1024_seconds": 0.34774308698251843
+      },
+      {
+        "sources": 546816,
+        "elapsed_seconds": 236.7466204049997,
+        "last_1024_seconds": 0.3561939470237121
+      },
+      {
+        "sources": 547840,
+        "elapsed_seconds": 237.15687104396056,
+        "last_1024_seconds": 0.41025063896086067
+      },
+      {
+        "sources": 548864,
+        "elapsed_seconds": 237.6163227709476,
+        "last_1024_seconds": 0.45945172698702663
+      },
+      {
+        "sources": 549888,
+        "elapsed_seconds": 238.13666422397364,
+        "last_1024_seconds": 0.5203414530260488
+      },
+      {
+        "sources": 550912,
+        "elapsed_seconds": 238.61984185496112,
+        "last_1024_seconds": 0.483177630987484
+      },
+      {
+        "sources": 551936,
+        "elapsed_seconds": 239.07713513396448,
+        "last_1024_seconds": 0.4572932790033519
+      },
+      {
+        "sources": 552960,
+        "elapsed_seconds": 239.55203237599926,
+        "last_1024_seconds": 0.47489724203478545
+      },
+      {
+        "sources": 553984,
+        "elapsed_seconds": 240.0454462149646,
+        "last_1024_seconds": 0.4934138389653526
+      },
+      {
+        "sources": 555008,
+        "elapsed_seconds": 240.48314160696464,
+        "last_1024_seconds": 0.4376953920000233
+      },
+      {
+        "sources": 556032,
+        "elapsed_seconds": 240.86761622695485,
+        "last_1024_seconds": 0.3844746199902147
+      },
+      {
+        "sources": 557056,
+        "elapsed_seconds": 241.22348939895164,
+        "last_1024_seconds": 0.3558731719967909
+      },
+      {
+        "sources": 558080,
+        "elapsed_seconds": 241.59143357898574,
+        "last_1024_seconds": 0.367944180034101
+      },
+      {
+        "sources": 559104,
+        "elapsed_seconds": 241.9542178059928,
+        "last_1024_seconds": 0.3627842270070687
+      },
+      {
+        "sources": 560128,
+        "elapsed_seconds": 242.31027464097133,
+        "last_1024_seconds": 0.35605683497851714
+      },
+      {
+        "sources": 561152,
+        "elapsed_seconds": 242.66418676398462,
+        "last_1024_seconds": 0.3539121230132878
+      },
+      {
+        "sources": 562176,
+        "elapsed_seconds": 243.02494029398076,
+        "last_1024_seconds": 0.3607535299961455
+      },
+      {
+        "sources": 563200,
+        "elapsed_seconds": 243.3964648899855,
+        "last_1024_seconds": 0.37152459600474685
+      },
+      {
+        "sources": 564224,
+        "elapsed_seconds": 243.75359551794827,
+        "last_1024_seconds": 0.3571306279627606
+      },
+      {
+        "sources": 565248,
+        "elapsed_seconds": 244.1060756589868,
+        "last_1024_seconds": 0.35248014103854075
+      },
+      {
+        "sources": 566272,
+        "elapsed_seconds": 244.468743875972,
+        "last_1024_seconds": 0.3626682169851847
+      },
+      {
+        "sources": 567296,
+        "elapsed_seconds": 244.8347120449762,
+        "last_1024_seconds": 0.3659681690041907
+      },
+      {
+        "sources": 568320,
+        "elapsed_seconds": 245.1956247809576,
+        "last_1024_seconds": 0.36091273598140106
+      },
+      {
+        "sources": 569344,
+        "elapsed_seconds": 245.54541066696402,
+        "last_1024_seconds": 0.3497858860064298
+      },
+      {
+        "sources": 570368,
+        "elapsed_seconds": 245.91760632797377,
+        "last_1024_seconds": 0.372195661009755
+      },
+      {
+        "sources": 571392,
+        "elapsed_seconds": 246.26487008697586,
+        "last_1024_seconds": 0.3472637590020895
+      },
+      {
+        "sources": 572416,
+        "elapsed_seconds": 246.61673769995105,
+        "last_1024_seconds": 0.3518676129751839
+      },
+      {
+        "sources": 573440,
+        "elapsed_seconds": 246.97670900798403,
+        "last_1024_seconds": 0.35997130803298205
+      },
+      {
+        "sources": 574464,
+        "elapsed_seconds": 247.3603475369746,
+        "last_1024_seconds": 0.3836385289905593
+      },
+      {
+        "sources": 575488,
+        "elapsed_seconds": 247.71264473395422,
+        "last_1024_seconds": 0.35229719697963446
+      },
+      {
+        "sources": 576512,
+        "elapsed_seconds": 248.07204307999928,
+        "last_1024_seconds": 0.3593983460450545
+      },
+      {
+        "sources": 577536,
+        "elapsed_seconds": 248.43447328195907,
+        "last_1024_seconds": 0.36243020195979625
+      },
+      {
+        "sources": 578560,
+        "elapsed_seconds": 248.79642475995934,
+        "last_1024_seconds": 0.3619514780002646
+      },
+      {
+        "sources": 579584,
+        "elapsed_seconds": 249.1545318569988,
+        "last_1024_seconds": 0.35810709703946486
+      },
+      {
+        "sources": 580608,
+        "elapsed_seconds": 249.5185806339723,
+        "last_1024_seconds": 0.3640487769735046
+      },
+      {
+        "sources": 581632,
+        "elapsed_seconds": 249.88968752796063,
+        "last_1024_seconds": 0.3711068939883262
+      },
+      {
+        "sources": 582656,
+        "elapsed_seconds": 250.24217909999425,
+        "last_1024_seconds": 0.3524915720336139
+      },
+      {
+        "sources": 583680,
+        "elapsed_seconds": 250.59962177899433,
+        "last_1024_seconds": 0.3574426790000871
+      },
+      {
+        "sources": 584704,
+        "elapsed_seconds": 250.96511807496427,
+        "last_1024_seconds": 0.36549629596993327
+      },
+      {
+        "sources": 585728,
+        "elapsed_seconds": 251.32677294895984,
+        "last_1024_seconds": 0.36165487399557605
+      },
+      {
+        "sources": 586752,
+        "elapsed_seconds": 251.69467670097947,
+        "last_1024_seconds": 0.3679037520196289
+      },
+      {
+        "sources": 587776,
+        "elapsed_seconds": 252.05021230096463,
+        "last_1024_seconds": 0.35553559998515993
+      },
+      {
+        "sources": 588800,
+        "elapsed_seconds": 252.4320871879463,
+        "last_1024_seconds": 0.38187488698167726
+      },
+      {
+        "sources": 589824,
+        "elapsed_seconds": 252.8068815099541,
+        "last_1024_seconds": 0.3747943220078014
+      },
+      {
+        "sources": 590848,
+        "elapsed_seconds": 253.17325545300264,
+        "last_1024_seconds": 0.3663739430485293
+      },
+      {
+        "sources": 591872,
+        "elapsed_seconds": 253.53447075397708,
+        "last_1024_seconds": 0.3612153009744361
+      },
+      {
+        "sources": 592896,
+        "elapsed_seconds": 253.9023362249718,
+        "last_1024_seconds": 0.36786547099472955
+      },
+      {
+        "sources": 593920,
+        "elapsed_seconds": 254.27237450995017,
+        "last_1024_seconds": 0.37003828497836366
+      },
+      {
+        "sources": 594944,
+        "elapsed_seconds": 254.63780863798456,
+        "last_1024_seconds": 0.36543412803439423
+      },
+      {
+        "sources": 595968,
+        "elapsed_seconds": 254.99903452699073,
+        "last_1024_seconds": 0.3612258890061639
+      },
+      {
+        "sources": 596992,
+        "elapsed_seconds": 255.36272175097838,
+        "last_1024_seconds": 0.36368722398765385
+      },
+      {
+        "sources": 598016,
+        "elapsed_seconds": 255.72634604998166,
+        "last_1024_seconds": 0.363624299003277
+      },
+      {
+        "sources": 599040,
+        "elapsed_seconds": 256.09515790699515,
+        "last_1024_seconds": 0.3688118570134975
+      },
+      {
+        "sources": 600064,
+        "elapsed_seconds": 256.45961363596143,
+        "last_1024_seconds": 0.3644557289662771
+      },
+      {
+        "sources": 601088,
+        "elapsed_seconds": 256.81353876995854,
+        "last_1024_seconds": 0.3539251339971088
+      },
+      {
+        "sources": 602112,
+        "elapsed_seconds": 257.188658540952,
+        "last_1024_seconds": 0.3751197709934786
+      },
+      {
+        "sources": 603136,
+        "elapsed_seconds": 257.56206277699675,
+        "last_1024_seconds": 0.3734042360447347
+      },
+      {
+        "sources": 604160,
+        "elapsed_seconds": 257.9295909939683,
+        "last_1024_seconds": 0.36752821697155014
+      },
+      {
+        "sources": 605184,
+        "elapsed_seconds": 258.30208334495546,
+        "last_1024_seconds": 0.3724923509871587
+      },
+      {
+        "sources": 606208,
+        "elapsed_seconds": 258.66842545499094,
+        "last_1024_seconds": 0.36634211003547534
+      },
+      {
+        "sources": 607232,
+        "elapsed_seconds": 259.0295725640026,
+        "last_1024_seconds": 0.3611471090116538
+      },
+      {
+        "sources": 608256,
+        "elapsed_seconds": 259.391783739964,
+        "last_1024_seconds": 0.36221117596141994
+      },
+      {
+        "sources": 609280,
+        "elapsed_seconds": 259.7689317619661,
+        "last_1024_seconds": 0.37714802200207487
+      },
+      {
+        "sources": 610304,
+        "elapsed_seconds": 260.13445920997765,
+        "last_1024_seconds": 0.36552744801156223
+      },
+      {
+        "sources": 611328,
+        "elapsed_seconds": 260.4893925449578,
+        "last_1024_seconds": 0.35493333498016
+      },
+      {
+        "sources": 612352,
+        "elapsed_seconds": 260.8539933759603,
+        "last_1024_seconds": 0.36460083100246266
+      },
+      {
+        "sources": 613376,
+        "elapsed_seconds": 261.2212835099781,
+        "last_1024_seconds": 0.3672901340178214
+      },
+      {
+        "sources": 614400,
+        "elapsed_seconds": 261.59029317100067,
+        "last_1024_seconds": 0.3690096610225737
+      },
+      {
+        "sources": 615424,
+        "elapsed_seconds": 261.9583211549907,
+        "last_1024_seconds": 0.3680279839900322
+      },
+      {
+        "sources": 616448,
+        "elapsed_seconds": 262.3464722939534,
+        "last_1024_seconds": 0.38815113896271214
+      },
+      {
+        "sources": 617472,
+        "elapsed_seconds": 262.71955815399997,
+        "last_1024_seconds": 0.3730858600465581
+      },
+      {
+        "sources": 618496,
+        "elapsed_seconds": 263.0821046329802,
+        "last_1024_seconds": 0.36254647898022085
+      },
+      {
+        "sources": 619520,
+        "elapsed_seconds": 263.4532943479717,
+        "last_1024_seconds": 0.37118971499148756
+      },
+      {
+        "sources": 620544,
+        "elapsed_seconds": 263.8368023299845,
+        "last_1024_seconds": 0.3835079820128158
+      },
+      {
+        "sources": 621568,
+        "elapsed_seconds": 264.2173546089907,
+        "last_1024_seconds": 0.3805522790062241
+      },
+      {
+        "sources": 622592,
+        "elapsed_seconds": 264.58120334299747,
+        "last_1024_seconds": 0.36384873400675133
+      },
+      {
+        "sources": 623616,
+        "elapsed_seconds": 264.9594593429938,
+        "last_1024_seconds": 0.37825599999632686
+      },
+      {
+        "sources": 624640,
+        "elapsed_seconds": 265.32965592097025,
+        "last_1024_seconds": 0.3701965779764578
+      },
+      {
+        "sources": 625664,
+        "elapsed_seconds": 265.69246409699554,
+        "last_1024_seconds": 0.3628081760252826
+      },
+      {
+        "sources": 626688,
+        "elapsed_seconds": 266.0734419049695,
+        "last_1024_seconds": 0.3809778079739772
+      },
+      {
+        "sources": 627712,
+        "elapsed_seconds": 266.45192837994546,
+        "last_1024_seconds": 0.37848647497594357
+      },
+      {
+        "sources": 628736,
+        "elapsed_seconds": 266.8164284749655,
+        "last_1024_seconds": 0.3645000950200483
+      },
+      {
+        "sources": 629760,
+        "elapsed_seconds": 267.1939265319961,
+        "last_1024_seconds": 0.377498057030607
+      },
+      {
+        "sources": 630784,
+        "elapsed_seconds": 267.5721482859808,
+        "last_1024_seconds": 0.3782217539846897
+      },
+      {
+        "sources": 631808,
+        "elapsed_seconds": 267.9389261829783,
+        "last_1024_seconds": 0.36677789699751884
+      },
+      {
+        "sources": 632832,
+        "elapsed_seconds": 268.30618707695976,
+        "last_1024_seconds": 0.36726089398143813
+      },
+      {
+        "sources": 633856,
+        "elapsed_seconds": 268.68601053894963,
+        "last_1024_seconds": 0.37982346198987216
+      },
+      {
+        "sources": 634880,
+        "elapsed_seconds": 269.07025537994923,
+        "last_1024_seconds": 0.38424484099959955
+      },
+      {
+        "sources": 635904,
+        "elapsed_seconds": 269.45151557499776,
+        "last_1024_seconds": 0.38126019504852593
+      },
+      {
+        "sources": 636928,
+        "elapsed_seconds": 269.81897791597294,
+        "last_1024_seconds": 0.36746234097518027
+      },
+      {
+        "sources": 637952,
+        "elapsed_seconds": 270.1847660399508,
+        "last_1024_seconds": 0.3657881239778362
+      },
+      {
+        "sources": 638976,
+        "elapsed_seconds": 270.55296113697113,
+        "last_1024_seconds": 0.3681950970203616
+      },
+      {
+        "sources": 640000,
+        "elapsed_seconds": 270.90717822295846,
+        "last_1024_seconds": 0.3542170859873295
+      },
+      {
+        "sources": 641024,
+        "elapsed_seconds": 271.2688051259611,
+        "last_1024_seconds": 0.361626903002616
+      },
+      {
+        "sources": 642048,
+        "elapsed_seconds": 271.62941675196635,
+        "last_1024_seconds": 0.36061162600526586
+      },
+      {
+        "sources": 643072,
+        "elapsed_seconds": 272.0285821359721,
+        "last_1024_seconds": 0.3991653840057552
+      },
+      {
+        "sources": 644096,
+        "elapsed_seconds": 272.43568318197504,
+        "last_1024_seconds": 0.4071010460029356
+      },
+      {
+        "sources": 645120,
+        "elapsed_seconds": 272.8174212309532,
+        "last_1024_seconds": 0.3817380489781499
+      },
+      {
+        "sources": 646144,
+        "elapsed_seconds": 273.2193857919774,
+        "last_1024_seconds": 0.4019645610242151
+      },
+      {
+        "sources": 647168,
+        "elapsed_seconds": 273.60270985297393,
+        "last_1024_seconds": 0.3833240609965287
+      },
+      {
+        "sources": 648192,
+        "elapsed_seconds": 274.0124065299751,
+        "last_1024_seconds": 0.40969667700119317
+      },
+      {
+        "sources": 649216,
+        "elapsed_seconds": 274.4195389599772,
+        "last_1024_seconds": 0.4071324300020933
+      },
+      {
+        "sources": 650240,
+        "elapsed_seconds": 274.84576489095343,
+        "last_1024_seconds": 0.42622593097621575
+      },
+      {
+        "sources": 651264,
+        "elapsed_seconds": 275.40223627199885,
+        "last_1024_seconds": 0.5564713810454123
+      },
+      {
+        "sources": 652288,
+        "elapsed_seconds": 275.99166157096624,
+        "last_1024_seconds": 0.5894252989673987
+      },
+      {
+        "sources": 653312,
+        "elapsed_seconds": 276.52033616695553,
+        "last_1024_seconds": 0.5286745959892869
+      },
+      {
+        "sources": 654336,
+        "elapsed_seconds": 276.90968926495407,
+        "last_1024_seconds": 0.3893530979985371
+      },
+      {
+        "sources": 655360,
+        "elapsed_seconds": 277.22393874794943,
+        "last_1024_seconds": 0.3142494829953648
+      },
+      {
+        "sources": 656384,
+        "elapsed_seconds": 277.54918321594596,
+        "last_1024_seconds": 0.3252444679965265
+      },
+      {
+        "sources": 657408,
+        "elapsed_seconds": 277.86980179697275,
+        "last_1024_seconds": 0.3206185810267925
+      },
+      {
+        "sources": 658432,
+        "elapsed_seconds": 278.20211070397636,
+        "last_1024_seconds": 0.3323089070036076
+      },
+      {
+        "sources": 659456,
+        "elapsed_seconds": 278.53025981999235,
+        "last_1024_seconds": 0.32814911601599306
+      },
+      {
+        "sources": 660480,
+        "elapsed_seconds": 278.85728336597094,
+        "last_1024_seconds": 0.32702354597859085
+      },
+      {
+        "sources": 661504,
+        "elapsed_seconds": 279.20923707599286,
+        "last_1024_seconds": 0.3519537100219168
+      },
+      {
+        "sources": 662528,
+        "elapsed_seconds": 279.6409049819922,
+        "last_1024_seconds": 0.43166790599934757
+      },
+      {
+        "sources": 663552,
+        "elapsed_seconds": 280.0612932369695,
+        "last_1024_seconds": 0.42038825497729704
+      },
+      {
+        "sources": 664576,
+        "elapsed_seconds": 280.43874189199414,
+        "last_1024_seconds": 0.37744865502463654
+      },
+      {
+        "sources": 665600,
+        "elapsed_seconds": 280.89966596098384,
+        "last_1024_seconds": 0.46092406898969784
+      },
+      {
+        "sources": 666624,
+        "elapsed_seconds": 281.34135497099487,
+        "last_1024_seconds": 0.4416890100110322
+      },
+      {
+        "sources": 667648,
+        "elapsed_seconds": 281.7065956139704,
+        "last_1024_seconds": 0.36524064297555014
+      },
+      {
+        "sources": 668672,
+        "elapsed_seconds": 282.02453027898446,
+        "last_1024_seconds": 0.317934665014036
+      },
+      {
+        "sources": 669696,
+        "elapsed_seconds": 282.3405791769619,
+        "last_1024_seconds": 0.3160488979774527
+      },
+      {
+        "sources": 670720,
+        "elapsed_seconds": 282.6538308549789,
+        "last_1024_seconds": 0.31325167801696807
+      },
+      {
+        "sources": 671744,
+        "elapsed_seconds": 282.9785385399591,
+        "last_1024_seconds": 0.3247076849802397
+      },
+      {
+        "sources": 672768,
+        "elapsed_seconds": 283.29725943296216,
+        "last_1024_seconds": 0.3187208930030465
+      },
+      {
+        "sources": 673792,
+        "elapsed_seconds": 283.61193343799096,
+        "last_1024_seconds": 0.3146740050287917
+      },
+      {
+        "sources": 674816,
+        "elapsed_seconds": 283.9695228599594,
+        "last_1024_seconds": 0.35758942196844146
+      },
+      {
+        "sources": 675840,
+        "elapsed_seconds": 284.316178154957,
+        "last_1024_seconds": 0.3466552949976176
+      },
+      {
+        "sources": 676864,
+        "elapsed_seconds": 284.6394561129855,
+        "last_1024_seconds": 0.32327795802848414
+      },
+      {
+        "sources": 677888,
+        "elapsed_seconds": 284.95360968995374,
+        "last_1024_seconds": 0.31415357696823776
+      },
+      {
+        "sources": 678912,
+        "elapsed_seconds": 285.2856784699834,
+        "last_1024_seconds": 0.33206878002965823
+      },
+      {
+        "sources": 679936,
+        "elapsed_seconds": 285.62395000999095,
+        "last_1024_seconds": 0.338271540007554
+      },
+      {
+        "sources": 680960,
+        "elapsed_seconds": 285.9391948989942,
+        "last_1024_seconds": 0.31524488900322467
+      },
+      {
+        "sources": 681984,
+        "elapsed_seconds": 286.27440696099075,
+        "last_1024_seconds": 0.3352120619965717
+      },
+      {
+        "sources": 683008,
+        "elapsed_seconds": 286.75649511197116,
+        "last_1024_seconds": 0.4820881509804167
+      },
+      {
+        "sources": 684032,
+        "elapsed_seconds": 287.0747753769974,
+        "last_1024_seconds": 0.31828026502626017
+      },
+      {
+        "sources": 685056,
+        "elapsed_seconds": 287.4073623799486,
+        "last_1024_seconds": 0.33258700295118615
+      },
+      {
+        "sources": 686080,
+        "elapsed_seconds": 287.7462973469519,
+        "last_1024_seconds": 0.33893496700329706
+      },
+      {
+        "sources": 687104,
+        "elapsed_seconds": 288.0781115319696,
+        "last_1024_seconds": 0.33181418501771986
+      },
+      {
+        "sources": 688128,
+        "elapsed_seconds": 288.39430426998297,
+        "last_1024_seconds": 0.316192738013342
+      },
+      {
+        "sources": 689152,
+        "elapsed_seconds": 288.71515592595097,
+        "last_1024_seconds": 0.32085165596799925
+      },
+      {
+        "sources": 690176,
+        "elapsed_seconds": 289.0402713479707,
+        "last_1024_seconds": 0.325115422019735
+      },
+      {
+        "sources": 691200,
+        "elapsed_seconds": 289.3829509319621,
+        "last_1024_seconds": 0.3426795839914121
+      },
+      {
+        "sources": 692224,
+        "elapsed_seconds": 289.70588008197956,
+        "last_1024_seconds": 0.32292915001744404
+      },
+      {
+        "sources": 693248,
+        "elapsed_seconds": 290.0404064319446,
+        "last_1024_seconds": 0.3345263499650173
+      },
+      {
+        "sources": 694272,
+        "elapsed_seconds": 290.36973889399087,
+        "last_1024_seconds": 0.3293324620462954
+      },
+      {
+        "sources": 695296,
+        "elapsed_seconds": 290.69891179096885,
+        "last_1024_seconds": 0.3291728969779797
+      },
+      {
+        "sources": 696320,
+        "elapsed_seconds": 291.02544203796424,
+        "last_1024_seconds": 0.32653024699538946
+      },
+      {
+        "sources": 697344,
+        "elapsed_seconds": 291.3502447079518,
+        "last_1024_seconds": 0.32480266998754814
+      },
+      {
+        "sources": 698368,
+        "elapsed_seconds": 291.6816950759967,
+        "last_1024_seconds": 0.3314503680448979
+      },
+      {
+        "sources": 699392,
+        "elapsed_seconds": 292.0314015549957,
+        "last_1024_seconds": 0.3497064789989963
+      },
+      {
+        "sources": 700416,
+        "elapsed_seconds": 292.51981159398565,
+        "last_1024_seconds": 0.4884100389899686
+      },
+      {
+        "sources": 701440,
+        "elapsed_seconds": 293.02634553494863,
+        "last_1024_seconds": 0.5065339409629814
+      },
+      {
+        "sources": 702464,
+        "elapsed_seconds": 293.46040576399537,
+        "last_1024_seconds": 0.4340602290467359
+      },
+      {
+        "sources": 703488,
+        "elapsed_seconds": 293.77981357695535,
+        "last_1024_seconds": 0.3194078129599802
+      },
+      {
+        "sources": 704512,
+        "elapsed_seconds": 294.1020086299977,
+        "last_1024_seconds": 0.3221950530423783
+      },
+      {
+        "sources": 705536,
+        "elapsed_seconds": 294.43178459396586,
+        "last_1024_seconds": 0.3297759639681317
+      },
+      {
+        "sources": 706560,
+        "elapsed_seconds": 294.74995783995837,
+        "last_1024_seconds": 0.3181732459925115
+      },
+      {
+        "sources": 707584,
+        "elapsed_seconds": 295.14807211398147,
+        "last_1024_seconds": 0.39811427402310073
+      },
+      {
+        "sources": 708608,
+        "elapsed_seconds": 295.5788532269653,
+        "last_1024_seconds": 0.4307811129838228
+      },
+      {
+        "sources": 709632,
+        "elapsed_seconds": 296.02530670998385,
+        "last_1024_seconds": 0.4464534830185585
+      },
+      {
+        "sources": 710656,
+        "elapsed_seconds": 296.4406088599935,
+        "last_1024_seconds": 0.41530215000966564
+      },
+      {
+        "sources": 711680,
+        "elapsed_seconds": 296.79765657597454,
+        "last_1024_seconds": 0.35704771598102525
+      },
+      {
+        "sources": 712704,
+        "elapsed_seconds": 297.1114286929951,
+        "last_1024_seconds": 0.3137721170205623
+      },
+      {
+        "sources": 713728,
+        "elapsed_seconds": 297.4393724199617,
+        "last_1024_seconds": 0.3279437269666232
+      },
+      {
+        "sources": 714752,
+        "elapsed_seconds": 297.7600532619981,
+        "last_1024_seconds": 0.32068084203638136
+      },
+      {
+        "sources": 715776,
+        "elapsed_seconds": 298.10924491100013,
+        "last_1024_seconds": 0.34919164900202304
+      },
+      {
+        "sources": 716800,
+        "elapsed_seconds": 298.4283104019705,
+        "last_1024_seconds": 0.31906549097038805
+      },
+      {
+        "sources": 717824,
+        "elapsed_seconds": 298.8958583099884,
+        "last_1024_seconds": 0.4675479080178775
+      },
+      {
+        "sources": 718848,
+        "elapsed_seconds": 299.33774859894766,
+        "last_1024_seconds": 0.4418902889592573
+      },
+      {
+        "sources": 719872,
+        "elapsed_seconds": 299.6800083639682,
+        "last_1024_seconds": 0.34225976502057165
+      },
+      {
+        "sources": 720896,
+        "elapsed_seconds": 300.0086699849926,
+        "last_1024_seconds": 0.32866162102436647
+      },
+      {
+        "sources": 721920,
+        "elapsed_seconds": 300.479329913971,
+        "last_1024_seconds": 0.4706599289784208
+      },
+      {
+        "sources": 722944,
+        "elapsed_seconds": 300.8538340749801,
+        "last_1024_seconds": 0.37450416100909933
+      },
+      {
+        "sources": 723968,
+        "elapsed_seconds": 301.18705414095894,
+        "last_1024_seconds": 0.33322006597882137
+      },
+      {
+        "sources": 724992,
+        "elapsed_seconds": 301.52290414000163,
+        "last_1024_seconds": 0.3358499990426935
+      },
+      {
+        "sources": 726016,
+        "elapsed_seconds": 301.8419804429868,
+        "last_1024_seconds": 0.31907630298519507
+      },
+      {
+        "sources": 727040,
+        "elapsed_seconds": 302.1649108369602,
+        "last_1024_seconds": 0.3229303939733654
+      },
+      {
+        "sources": 728064,
+        "elapsed_seconds": 302.4764501999598,
+        "last_1024_seconds": 0.3115393629996106
+      },
+      {
+        "sources": 729088,
+        "elapsed_seconds": 302.92171895399224,
+        "last_1024_seconds": 0.4452687540324405
+      },
+      {
+        "sources": 730112,
+        "elapsed_seconds": 303.320743897988,
+        "last_1024_seconds": 0.39902494399575517
+      },
+      {
+        "sources": 731136,
+        "elapsed_seconds": 303.63796165399253,
+        "last_1024_seconds": 0.3172177560045384
+      },
+      {
+        "sources": 732160,
+        "elapsed_seconds": 303.9632962459582,
+        "last_1024_seconds": 0.3253345919656567
+      },
+      {
+        "sources": 733184,
+        "elapsed_seconds": 304.2841083929525,
+        "last_1024_seconds": 0.3208121469942853
+      },
+      {
+        "sources": 734208,
+        "elapsed_seconds": 304.6124853339861,
+        "last_1024_seconds": 0.328376941033639
+      },
+      {
+        "sources": 735232,
+        "elapsed_seconds": 304.93343431595713,
+        "last_1024_seconds": 0.3209489819710143
+      },
+      {
+        "sources": 736256,
+        "elapsed_seconds": 305.28729360195575,
+        "last_1024_seconds": 0.3538592859986238
+      },
+      {
+        "sources": 737280,
+        "elapsed_seconds": 305.7418702719733,
+        "last_1024_seconds": 0.4545766700175591
+      },
+      {
+        "sources": 738304,
+        "elapsed_seconds": 306.1946674819919,
+        "last_1024_seconds": 0.45279721001861617
+      },
+      {
+        "sources": 739328,
+        "elapsed_seconds": 306.68169330694946,
+        "last_1024_seconds": 0.4870258249575272
+      },
+      {
+        "sources": 740352,
+        "elapsed_seconds": 307.1796457709861,
+        "last_1024_seconds": 0.4979524640366435
+      },
+      {
+        "sources": 741376,
+        "elapsed_seconds": 307.547406142985,
+        "last_1024_seconds": 0.3677603719988838
+      },
+      {
+        "sources": 742400,
+        "elapsed_seconds": 307.8677178910002,
+        "last_1024_seconds": 0.32031174801522866
+      },
+      {
+        "sources": 743424,
+        "elapsed_seconds": 308.19579990895,
+        "last_1024_seconds": 0.3280820179497823
+      },
+      {
+        "sources": 744448,
+        "elapsed_seconds": 308.51697558298474,
+        "last_1024_seconds": 0.3211756740347482
+      },
+      {
+        "sources": 745472,
+        "elapsed_seconds": 308.87670678598806,
+        "last_1024_seconds": 0.35973120300332084
+      },
+      {
+        "sources": 746496,
+        "elapsed_seconds": 309.220394028991,
+        "last_1024_seconds": 0.3436872430029325
+      },
+      {
+        "sources": 747520,
+        "elapsed_seconds": 309.5746960300021,
+        "last_1024_seconds": 0.3543020010110922
+      },
+      {
+        "sources": 748544,
+        "elapsed_seconds": 309.89286344795255,
+        "last_1024_seconds": 0.31816741795046255
+      },
+      {
+        "sources": 749568,
+        "elapsed_seconds": 310.21560706797754,
+        "last_1024_seconds": 0.322743620024994
+      },
+      {
+        "sources": 750592,
+        "elapsed_seconds": 310.54151901596924,
+        "last_1024_seconds": 0.325911947991699
+      },
+      {
+        "sources": 751616,
+        "elapsed_seconds": 310.8698722739937,
+        "last_1024_seconds": 0.3283532580244355
+      },
+      {
+        "sources": 752640,
+        "elapsed_seconds": 311.1920450969483,
+        "last_1024_seconds": 0.3221728229545988
+      },
+      {
+        "sources": 753664,
+        "elapsed_seconds": 311.52867214696016,
+        "last_1024_seconds": 0.3366270500118844
+      },
+      {
+        "sources": 754688,
+        "elapsed_seconds": 311.8556998790009,
+        "last_1024_seconds": 0.3270277320407331
+      },
+      {
+        "sources": 755712,
+        "elapsed_seconds": 312.28893197199795,
+        "last_1024_seconds": 0.4332320929970592
+      },
+      {
+        "sources": 756736,
+        "elapsed_seconds": 312.63641545397695,
+        "last_1024_seconds": 0.3474834819789976
+      },
+      {
+        "sources": 757760,
+        "elapsed_seconds": 312.9672394299996,
+        "last_1024_seconds": 0.330823976022657
+      },
+      {
+        "sources": 758784,
+        "elapsed_seconds": 313.29406030499376,
+        "last_1024_seconds": 0.326820874994155
+      },
+      {
+        "sources": 759808,
+        "elapsed_seconds": 313.60851629596436,
+        "last_1024_seconds": 0.3144559909706004
+      },
+      {
+        "sources": 760832,
+        "elapsed_seconds": 313.95894614898134,
+        "last_1024_seconds": 0.35042985301697627
+      },
+      {
+        "sources": 761856,
+        "elapsed_seconds": 314.3043386199861,
+        "last_1024_seconds": 0.34539247100474313
+      },
+      {
+        "sources": 762880,
+        "elapsed_seconds": 314.650516772992,
+        "last_1024_seconds": 0.3461781530058943
+      },
+      {
+        "sources": 763904,
+        "elapsed_seconds": 315.02137667895295,
+        "last_1024_seconds": 0.3708599059609696
+      },
+      {
+        "sources": 764928,
+        "elapsed_seconds": 315.3493038759916,
+        "last_1024_seconds": 0.3279271970386617
+      },
+      {
+        "sources": 765952,
+        "elapsed_seconds": 315.6641316599562,
+        "last_1024_seconds": 0.31482778396457434
+      },
+      {
+        "sources": 766976,
+        "elapsed_seconds": 316.00361033697845,
+        "last_1024_seconds": 0.33947867702227086
+      },
+      {
+        "sources": 768000,
+        "elapsed_seconds": 316.330968063965,
+        "last_1024_seconds": 0.32735772698652
+      },
+      {
+        "sources": 769024,
+        "elapsed_seconds": 316.6478159019607,
+        "last_1024_seconds": 0.3168478379957378
+      },
+      {
+        "sources": 770048,
+        "elapsed_seconds": 316.96619784098584,
+        "last_1024_seconds": 0.3183819390251301
+      },
+      {
+        "sources": 771072,
+        "elapsed_seconds": 317.29059159895405,
+        "last_1024_seconds": 0.3243937579682097
+      },
+      {
+        "sources": 772096,
+        "elapsed_seconds": 317.6263326459448,
+        "last_1024_seconds": 0.3357410469907336
+      },
+      {
+        "sources": 773120,
+        "elapsed_seconds": 318.0424851969583,
+        "last_1024_seconds": 0.4161525510135107
+      },
+      {
+        "sources": 774144,
+        "elapsed_seconds": 318.4235580659588,
+        "last_1024_seconds": 0.38107286900049075
+      },
+      {
+        "sources": 775168,
+        "elapsed_seconds": 318.7704036439536,
+        "last_1024_seconds": 0.3468455779948272
+      },
+      {
+        "sources": 776192,
+        "elapsed_seconds": 319.0957354379934,
+        "last_1024_seconds": 0.32533179403981194
+      },
+      {
+        "sources": 777216,
+        "elapsed_seconds": 319.42863625998143,
+        "last_1024_seconds": 0.3329008219880052
+      },
+      {
+        "sources": 778240,
+        "elapsed_seconds": 319.75378113996703,
+        "last_1024_seconds": 0.3251448799856007
+      },
+      {
+        "sources": 779264,
+        "elapsed_seconds": 320.15029696997954,
+        "last_1024_seconds": 0.396515830012504
+      },
+      {
+        "sources": 780288,
+        "elapsed_seconds": 320.4794183030026,
+        "last_1024_seconds": 0.32912133302306756
+      },
+      {
+        "sources": 781312,
+        "elapsed_seconds": 320.8071241269936,
+        "last_1024_seconds": 0.327705823990982
+      },
+      {
+        "sources": 782336,
+        "elapsed_seconds": 321.1373292389908,
+        "last_1024_seconds": 0.33020511199720204
+      },
+      {
+        "sources": 783360,
+        "elapsed_seconds": 321.4722385699861,
+        "last_1024_seconds": 0.33490933099528775
+      },
+      {
+        "sources": 784384,
+        "elapsed_seconds": 321.7962796379579,
+        "last_1024_seconds": 0.32404106797184795
+      },
+      {
+        "sources": 785408,
+        "elapsed_seconds": 322.12061560497386,
+        "last_1024_seconds": 0.3243359670159407
+      },
+      {
+        "sources": 786432,
+        "elapsed_seconds": 322.4485664719832,
+        "last_1024_seconds": 0.32795086700934917
+      },
+      {
+        "sources": 787456,
+        "elapsed_seconds": 322.78819059598027,
+        "last_1024_seconds": 0.339624123997055
+      },
+      {
+        "sources": 788480,
+        "elapsed_seconds": 323.1559675479657,
+        "last_1024_seconds": 0.3677769519854337
+      },
+      {
+        "sources": 789504,
+        "elapsed_seconds": 323.51985819998663,
+        "last_1024_seconds": 0.3638906520209275
+      },
+      {
+        "sources": 790528,
+        "elapsed_seconds": 323.83791962696705,
+        "last_1024_seconds": 0.31806142698042095
+      },
+      {
+        "sources": 791552,
+        "elapsed_seconds": 324.18798930494813,
+        "last_1024_seconds": 0.35006967798108235
+      },
+      {
+        "sources": 792576,
+        "elapsed_seconds": 324.5204060089891,
+        "last_1024_seconds": 0.332416704040952
+      },
+      {
+        "sources": 793600,
+        "elapsed_seconds": 324.84708774398314,
+        "last_1024_seconds": 0.32668173499405384
+      },
+      {
+        "sources": 794624,
+        "elapsed_seconds": 325.17522085498786,
+        "last_1024_seconds": 0.32813311100471765
+      },
+      {
+        "sources": 795648,
+        "elapsed_seconds": 325.5035857759649,
+        "last_1024_seconds": 0.3283649209770374
+      },
+      {
+        "sources": 796672,
+        "elapsed_seconds": 325.8553020239924,
+        "last_1024_seconds": 0.35171624802751467
+      },
+      {
+        "sources": 797696,
+        "elapsed_seconds": 326.2296580830007,
+        "last_1024_seconds": 0.37435605900827795
+      },
+      {
+        "sources": 798720,
+        "elapsed_seconds": 326.5592888559913,
+        "last_1024_seconds": 0.32963077299064025
+      },
+      {
+        "sources": 799744,
+        "elapsed_seconds": 326.88018618995557,
+        "last_1024_seconds": 0.3208973339642398
+      },
+      {
+        "sources": 800768,
+        "elapsed_seconds": 327.2059083759668,
+        "last_1024_seconds": 0.32572218601126224
+      },
+      {
+        "sources": 801792,
+        "elapsed_seconds": 327.5355881069554,
+        "last_1024_seconds": 0.3296797309885733
+      },
+      {
+        "sources": 802816,
+        "elapsed_seconds": 327.9262152699521,
+        "last_1024_seconds": 0.39062716299667954
+      },
+      {
+        "sources": 803840,
+        "elapsed_seconds": 328.2881113039912,
+        "last_1024_seconds": 0.3618960340390913
+      },
+      {
+        "sources": 804864,
+        "elapsed_seconds": 328.60303679696517,
+        "last_1024_seconds": 0.3149254929739982
+      },
+      {
+        "sources": 805888,
+        "elapsed_seconds": 328.9209020929993,
+        "last_1024_seconds": 0.3178652960341424
+      },
+      {
+        "sources": 806912,
+        "elapsed_seconds": 329.27743318496505,
+        "last_1024_seconds": 0.35653109196573496
+      },
+      {
+        "sources": 807936,
+        "elapsed_seconds": 329.6086580239935,
+        "last_1024_seconds": 0.3312248390284367
+      },
+      {
+        "sources": 808960,
+        "elapsed_seconds": 329.94694757199613,
+        "last_1024_seconds": 0.3382895480026491
+      },
+      {
+        "sources": 809984,
+        "elapsed_seconds": 330.27769361494575,
+        "last_1024_seconds": 0.3307460429496132
+      },
+      {
+        "sources": 811008,
+        "elapsed_seconds": 330.5954168639728,
+        "last_1024_seconds": 0.31772324902703986
+      },
+      {
+        "sources": 812032,
+        "elapsed_seconds": 330.91670003096806,
+        "last_1024_seconds": 0.32128316699527204
+      },
+      {
+        "sources": 813056,
+        "elapsed_seconds": 331.2320641299593,
+        "last_1024_seconds": 0.3153640989912674
+      },
+      {
+        "sources": 814080,
+        "elapsed_seconds": 331.5626154309721,
+        "last_1024_seconds": 0.330551301012747
+      },
+      {
+        "sources": 815104,
+        "elapsed_seconds": 331.88514913700055,
+        "last_1024_seconds": 0.3225337060284801
+      },
+      {
+        "sources": 816128,
+        "elapsed_seconds": 332.2092417839449,
+        "last_1024_seconds": 0.3240926469443366
+      },
+      {
+        "sources": 817152,
+        "elapsed_seconds": 332.53079089696985,
+        "last_1024_seconds": 0.3215491130249575
+      },
+      {
+        "sources": 818176,
+        "elapsed_seconds": 332.85276167996926,
+        "last_1024_seconds": 0.32197078299941495
+      },
+      {
+        "sources": 819200,
+        "elapsed_seconds": 333.1690918940003,
+        "last_1024_seconds": 0.31633021403104067
+      },
+      {
+        "sources": 820224,
+        "elapsed_seconds": 333.48604421300115,
+        "last_1024_seconds": 0.31695231900084764
+      },
+      {
+        "sources": 821248,
+        "elapsed_seconds": 333.8059961599647,
+        "last_1024_seconds": 0.3199519469635561
+      },
+      {
+        "sources": 822272,
+        "elapsed_seconds": 334.1481365909567,
+        "last_1024_seconds": 0.34214043099200353
+      },
+      {
+        "sources": 823296,
+        "elapsed_seconds": 334.47714964399347,
+        "last_1024_seconds": 0.32901305303676054
+      },
+      {
+        "sources": 824320,
+        "elapsed_seconds": 334.83157113799825,
+        "last_1024_seconds": 0.3544214940047823
+      },
+      {
+        "sources": 825344,
+        "elapsed_seconds": 335.2056331089698,
+        "last_1024_seconds": 0.3740619709715247
+      },
+      {
+        "sources": 826368,
+        "elapsed_seconds": 335.5274459619541,
+        "last_1024_seconds": 0.3218128529842943
+      },
+      {
+        "sources": 827392,
+        "elapsed_seconds": 335.85677772195777,
+        "last_1024_seconds": 0.3293317600036971
+      },
+      {
+        "sources": 828416,
+        "elapsed_seconds": 336.1941882550018,
+        "last_1024_seconds": 0.3374105330440216
+      },
+      {
+        "sources": 829440,
+        "elapsed_seconds": 336.53573028498795,
+        "last_1024_seconds": 0.341542029986158
+      },
+      {
+        "sources": 830464,
+        "elapsed_seconds": 336.8763951379806,
+        "last_1024_seconds": 0.3406648529926315
+      },
+      {
+        "sources": 831488,
+        "elapsed_seconds": 337.2201800959883,
+        "last_1024_seconds": 0.34378495800774544
+      },
+      {
+        "sources": 832512,
+        "elapsed_seconds": 337.5676665129722,
+        "last_1024_seconds": 0.34748641698388383
+      },
+      {
+        "sources": 833536,
+        "elapsed_seconds": 337.89526476396713,
+        "last_1024_seconds": 0.32759825099492446
+      },
+      {
+        "sources": 834560,
+        "elapsed_seconds": 338.23629089299357,
+        "last_1024_seconds": 0.3410261290264316
+      },
+      {
+        "sources": 835584,
+        "elapsed_seconds": 338.55687050597044,
+        "last_1024_seconds": 0.32057961297687143
+      },
+      {
+        "sources": 836608,
+        "elapsed_seconds": 338.87245672295103,
+        "last_1024_seconds": 0.3155862169805914
+      },
+      {
+        "sources": 837632,
+        "elapsed_seconds": 339.20297885895707,
+        "last_1024_seconds": 0.33052213600603864
+      },
+      {
+        "sources": 838656,
+        "elapsed_seconds": 339.5318460519775,
+        "last_1024_seconds": 0.32886719302041456
+      },
+      {
+        "sources": 839680,
+        "elapsed_seconds": 339.8543486199924,
+        "last_1024_seconds": 0.3225025680148974
+      },
+      {
+        "sources": 840704,
+        "elapsed_seconds": 340.17692724597873,
+        "last_1024_seconds": 0.32257862598635256
+      },
+      {
+        "sources": 841728,
+        "elapsed_seconds": 340.5201511569903,
+        "last_1024_seconds": 0.34322391101159155
+      },
+      {
+        "sources": 842752,
+        "elapsed_seconds": 340.90503500396153,
+        "last_1024_seconds": 0.38488384697120637
+      },
+      {
+        "sources": 843776,
+        "elapsed_seconds": 341.26742384396493,
+        "last_1024_seconds": 0.36238884000340477
+      },
+      {
+        "sources": 844800,
+        "elapsed_seconds": 341.58920462295646,
+        "last_1024_seconds": 0.32178077899152413
+      },
+      {
+        "sources": 845824,
+        "elapsed_seconds": 341.9162779119797,
+        "last_1024_seconds": 0.3270732890232466
+      },
+      {
+        "sources": 846848,
+        "elapsed_seconds": 342.23830247297883,
+        "last_1024_seconds": 0.32202456099912524
+      },
+      {
+        "sources": 847872,
+        "elapsed_seconds": 342.61597653699573,
+        "last_1024_seconds": 0.37767406401690096
+      },
+      {
+        "sources": 848896,
+        "elapsed_seconds": 342.9667446159874,
+        "last_1024_seconds": 0.3507680789916776
+      },
+      {
+        "sources": 849920,
+        "elapsed_seconds": 343.3451595939696,
+        "last_1024_seconds": 0.3784149779821746
+      },
+      {
+        "sources": 850944,
+        "elapsed_seconds": 343.67796001699753,
+        "last_1024_seconds": 0.33280042302794755
+      },
+      {
+        "sources": 851968,
+        "elapsed_seconds": 344.0034283189452,
+        "last_1024_seconds": 0.32546830194769427
+      },
+      {
+        "sources": 852992,
+        "elapsed_seconds": 344.3317994099925,
+        "last_1024_seconds": 0.3283710910473019
+      },
+      {
+        "sources": 854016,
+        "elapsed_seconds": 344.6461126380018,
+        "last_1024_seconds": 0.31431322800926864
+      },
+      {
+        "sources": 855040,
+        "elapsed_seconds": 344.97332905995427,
+        "last_1024_seconds": 0.32721642195247114
+      },
+      {
+        "sources": 856064,
+        "elapsed_seconds": 345.29681502695894,
+        "last_1024_seconds": 0.3234859670046717
+      },
+      {
+        "sources": 857088,
+        "elapsed_seconds": 345.62632777396357,
+        "last_1024_seconds": 0.3295127470046282
+      },
+      {
+        "sources": 858112,
+        "elapsed_seconds": 345.9527300869813,
+        "last_1024_seconds": 0.326402313017752
+      },
+      {
+        "sources": 859136,
+        "elapsed_seconds": 346.3508885089541,
+        "last_1024_seconds": 0.3981584219727665
+      },
+      {
+        "sources": 860160,
+        "elapsed_seconds": 346.73506438499317,
+        "last_1024_seconds": 0.3841758760390803
+      },
+      {
+        "sources": 861184,
+        "elapsed_seconds": 347.0614051349694,
+        "last_1024_seconds": 0.3263407499762252
+      },
+      {
+        "sources": 862208,
+        "elapsed_seconds": 347.3834512749454,
+        "last_1024_seconds": 0.3220461399760097
+      },
+      {
+        "sources": 863232,
+        "elapsed_seconds": 347.7144339879742,
+        "last_1024_seconds": 0.33098271302878857
+      },
+      {
+        "sources": 864256,
+        "elapsed_seconds": 348.0317163639702,
+        "last_1024_seconds": 0.31728237599600106
+      },
+      {
+        "sources": 865280,
+        "elapsed_seconds": 348.3640849409858,
+        "last_1024_seconds": 0.3323685770155862
+      },
+      {
+        "sources": 866304,
+        "elapsed_seconds": 348.6871817659703,
+        "last_1024_seconds": 0.32309682498453185
+      },
+      {
+        "sources": 867328,
+        "elapsed_seconds": 349.00419087399496,
+        "last_1024_seconds": 0.3170091080246493
+      },
+      {
+        "sources": 868352,
+        "elapsed_seconds": 349.3213614229462,
+        "last_1024_seconds": 0.3171705489512533
+      },
+      {
+        "sources": 869376,
+        "elapsed_seconds": 349.64339832699625,
+        "last_1024_seconds": 0.32203690405003726
+      },
+      {
+        "sources": 870400,
+        "elapsed_seconds": 349.96192948997486,
+        "last_1024_seconds": 0.3185311629786156
+      },
+      {
+        "sources": 871424,
+        "elapsed_seconds": 350.2781036789529,
+        "last_1024_seconds": 0.31617418897803873
+      },
+      {
+        "sources": 872448,
+        "elapsed_seconds": 350.6771074470016,
+        "last_1024_seconds": 0.39900376804871485
+      },
+      {
+        "sources": 873472,
+        "elapsed_seconds": 351.0069778949837,
+        "last_1024_seconds": 0.32987044798210263
+      },
+      {
+        "sources": 874496,
+        "elapsed_seconds": 351.3266279959935,
+        "last_1024_seconds": 0.3196501010097563
+      },
+      {
+        "sources": 875520,
+        "elapsed_seconds": 351.6513600309845,
+        "last_1024_seconds": 0.32473203499102965
+      },
+      {
+        "sources": 876544,
+        "elapsed_seconds": 351.9732303379569,
+        "last_1024_seconds": 0.32187030697241426
+      },
+      {
+        "sources": 877568,
+        "elapsed_seconds": 352.2986561669968,
+        "last_1024_seconds": 0.3254258290398866
+      },
+      {
+        "sources": 878592,
+        "elapsed_seconds": 352.61541922495235,
+        "last_1024_seconds": 0.3167630579555407
+      },
+      {
+        "sources": 879616,
+        "elapsed_seconds": 352.9349167839973,
+        "last_1024_seconds": 0.3194975590449758
+      },
+      {
+        "sources": 880640,
+        "elapsed_seconds": 353.26320273894817,
+        "last_1024_seconds": 0.328285954950843
+      },
+      {
+        "sources": 881664,
+        "elapsed_seconds": 353.58853246294893,
+        "last_1024_seconds": 0.3253297240007669
+      },
+      {
+        "sources": 882688,
+        "elapsed_seconds": 353.91408901294926,
+        "last_1024_seconds": 0.32555655000032857
+      },
+      {
+        "sources": 883712,
+        "elapsed_seconds": 354.23580686195055,
+        "last_1024_seconds": 0.3217178490012884
+      },
+      {
+        "sources": 884736,
+        "elapsed_seconds": 354.5860375929624,
+        "last_1024_seconds": 0.350230731011834
+      },
+      {
+        "sources": 885760,
+        "elapsed_seconds": 354.9123448570026,
+        "last_1024_seconds": 0.32630726404022425
+      },
+      {
+        "sources": 886784,
+        "elapsed_seconds": 355.238952004991,
+        "last_1024_seconds": 0.32660714798839763
+      },
+      {
+        "sources": 887808,
+        "elapsed_seconds": 355.5618292579893,
+        "last_1024_seconds": 0.32287725299829617
+      },
+      {
+        "sources": 888832,
+        "elapsed_seconds": 355.88930857897503,
+        "last_1024_seconds": 0.32747932098573074
+      },
+      {
+        "sources": 889856,
+        "elapsed_seconds": 356.214431239001,
+        "last_1024_seconds": 0.32512266002595425
+      },
+      {
+        "sources": 890880,
+        "elapsed_seconds": 356.5360840909998,
+        "last_1024_seconds": 0.321652851998806
+      },
+      {
+        "sources": 891904,
+        "elapsed_seconds": 356.89027787098894,
+        "last_1024_seconds": 0.3541937799891457
+      },
+      {
+        "sources": 892928,
+        "elapsed_seconds": 357.2223375099711,
+        "last_1024_seconds": 0.33205963898217306
+      },
+      {
+        "sources": 893952,
+        "elapsed_seconds": 357.536899505998,
+        "last_1024_seconds": 0.31456199602689594
+      },
+      {
+        "sources": 894976,
+        "elapsed_seconds": 357.86243226594524,
+        "last_1024_seconds": 0.3255327599472366
+      },
+      {
+        "sources": 896000,
+        "elapsed_seconds": 358.1831037859665,
+        "last_1024_seconds": 0.3206715200212784
+      },
+      {
+        "sources": 897024,
+        "elapsed_seconds": 358.5054895450012,
+        "last_1024_seconds": 0.3223857590346597
+      },
+      {
+        "sources": 898048,
+        "elapsed_seconds": 358.82177515199874,
+        "last_1024_seconds": 0.31628560699755326
+      },
+      {
+        "sources": 899072,
+        "elapsed_seconds": 359.1675555689726,
+        "last_1024_seconds": 0.3457804169738665
+      },
+      {
+        "sources": 900096,
+        "elapsed_seconds": 359.49151069199434,
+        "last_1024_seconds": 0.323955123021733
+      },
+      {
+        "sources": 901120,
+        "elapsed_seconds": 359.8262399889645,
+        "last_1024_seconds": 0.33472929697018117
+      },
+      {
+        "sources": 902144,
+        "elapsed_seconds": 360.16135338594904,
+        "last_1024_seconds": 0.335113396984525
+      },
+      {
+        "sources": 903168,
+        "elapsed_seconds": 360.49728306394536,
+        "last_1024_seconds": 0.3359296779963188
+      },
+      {
+        "sources": 904192,
+        "elapsed_seconds": 360.8241338519729,
+        "last_1024_seconds": 0.3268507880275138
+      },
+      {
+        "sources": 905216,
+        "elapsed_seconds": 361.1502977219643,
+        "last_1024_seconds": 0.3261638699914329
+      },
+      {
+        "sources": 906240,
+        "elapsed_seconds": 361.48124011495383,
+        "last_1024_seconds": 0.33094239298952743
+      },
+      {
+        "sources": 907264,
+        "elapsed_seconds": 361.83747983298963,
+        "last_1024_seconds": 0.3562397180357948
+      },
+      {
+        "sources": 908288,
+        "elapsed_seconds": 362.18495660996996,
+        "last_1024_seconds": 0.3474767769803293
+      },
+      {
+        "sources": 909312,
+        "elapsed_seconds": 362.5191812669509,
+        "last_1024_seconds": 0.3342246569809504
+      },
+      {
+        "sources": 910336,
+        "elapsed_seconds": 362.8489951539668,
+        "last_1024_seconds": 0.3298138870159164
+      },
+      {
+        "sources": 911360,
+        "elapsed_seconds": 363.17158931097947,
+        "last_1024_seconds": 0.32259415701264516
+      },
+      {
+        "sources": 912384,
+        "elapsed_seconds": 363.48973411298357,
+        "last_1024_seconds": 0.3181448020040989
+      },
+      {
+        "sources": 913408,
+        "elapsed_seconds": 363.81104137696093,
+        "last_1024_seconds": 0.32130726397736
+      },
+      {
+        "sources": 914432,
+        "elapsed_seconds": 364.12482085096417,
+        "last_1024_seconds": 0.31377947400324047
+      },
+      {
+        "sources": 915456,
+        "elapsed_seconds": 364.4707816459704,
+        "last_1024_seconds": 0.3459607950062491
+      },
+      {
+        "sources": 916480,
+        "elapsed_seconds": 364.7961644579773,
+        "last_1024_seconds": 0.3253828120068647
+      },
+      {
+        "sources": 917504,
+        "elapsed_seconds": 365.12895605899394,
+        "last_1024_seconds": 0.33279160101665184
+      },
+      {
+        "sources": 918528,
+        "elapsed_seconds": 365.45498413196765,
+        "last_1024_seconds": 0.3260280729737133
+      },
+      {
+        "sources": 919552,
+        "elapsed_seconds": 365.77678840595763,
+        "last_1024_seconds": 0.3218042739899829
+      },
+      {
+        "sources": 920576,
+        "elapsed_seconds": 366.0898354079691,
+        "last_1024_seconds": 0.3130470020114444
+      },
+      {
+        "sources": 921600,
+        "elapsed_seconds": 366.4225987929967,
+        "last_1024_seconds": 0.332763385027647
+      },
+      {
+        "sources": 922624,
+        "elapsed_seconds": 366.7417655939935,
+        "last_1024_seconds": 0.3191668009967543
+      },
+      {
+        "sources": 923648,
+        "elapsed_seconds": 367.06268968695076,
+        "last_1024_seconds": 0.3209240929572843
+      },
+      {
+        "sources": 924672,
+        "elapsed_seconds": 367.4111077359994,
+        "last_1024_seconds": 0.3484180490486324
+      },
+      {
+        "sources": 925696,
+        "elapsed_seconds": 367.7600956319948,
+        "last_1024_seconds": 0.3489878959953785
+      },
+      {
+        "sources": 926720,
+        "elapsed_seconds": 368.10231004899833,
+        "last_1024_seconds": 0.3422144170035608
+      },
+      {
+        "sources": 927744,
+        "elapsed_seconds": 368.4508709459915,
+        "last_1024_seconds": 0.34856089699314907
+      },
+      {
+        "sources": 928768,
+        "elapsed_seconds": 368.7668565439526,
+        "last_1024_seconds": 0.3159855979611166
+      },
+      {
+        "sources": 929792,
+        "elapsed_seconds": 369.0885781819816,
+        "last_1024_seconds": 0.3217216380289756
+      },
+      {
+        "sources": 930816,
+        "elapsed_seconds": 369.403862467967,
+        "last_1024_seconds": 0.31528428598539904
+      },
+      {
+        "sources": 931840,
+        "elapsed_seconds": 369.71973683097167,
+        "last_1024_seconds": 0.3158743630046956
+      },
+      {
+        "sources": 932864,
+        "elapsed_seconds": 370.05663065297995,
+        "last_1024_seconds": 0.3368938220082782
+      },
+      {
+        "sources": 933888,
+        "elapsed_seconds": 370.37130665796576,
+        "last_1024_seconds": 0.31467600498581305
+      },
+      {
+        "sources": 934912,
+        "elapsed_seconds": 370.70132676296635,
+        "last_1024_seconds": 0.3300201050005853
+      },
+      {
+        "sources": 935936,
+        "elapsed_seconds": 371.03426449996186,
+        "last_1024_seconds": 0.3329377369955182
+      },
+      {
+        "sources": 936960,
+        "elapsed_seconds": 371.3824917959864,
+        "last_1024_seconds": 0.34822729602456093
+      },
+      {
+        "sources": 937984,
+        "elapsed_seconds": 371.7099796059774,
+        "last_1024_seconds": 0.32748780999099836
+      },
+      {
+        "sources": 939008,
+        "elapsed_seconds": 372.04946339695016,
+        "last_1024_seconds": 0.33948379097273573
+      },
+      {
+        "sources": 940032,
+        "elapsed_seconds": 372.3639307409758,
+        "last_1024_seconds": 0.3144673440256156
+      },
+      {
+        "sources": 941056,
+        "elapsed_seconds": 372.71117408998543,
+        "last_1024_seconds": 0.34724334900965914
+      },
+      {
+        "sources": 942080,
+        "elapsed_seconds": 373.03450482996413,
+        "last_1024_seconds": 0.3233307399787009
+      },
+      {
+        "sources": 943104,
+        "elapsed_seconds": 373.3688765830011,
+        "last_1024_seconds": 0.33437175303697586
+      },
+      {
+        "sources": 944128,
+        "elapsed_seconds": 373.7091438740026,
+        "last_1024_seconds": 0.3402672910015099
+      },
+      {
+        "sources": 945152,
+        "elapsed_seconds": 374.03332230297383,
+        "last_1024_seconds": 0.32417842897120863
+      },
+      {
+        "sources": 946176,
+        "elapsed_seconds": 374.3638741449686,
+        "last_1024_seconds": 0.3305518419947475
+      },
+      {
+        "sources": 947200,
+        "elapsed_seconds": 374.6807805089629,
+        "last_1024_seconds": 0.3169063639943488
+      },
+      {
+        "sources": 948224,
+        "elapsed_seconds": 374.9897458559717,
+        "last_1024_seconds": 0.30896534700877964
+      },
+      {
+        "sources": 949248,
+        "elapsed_seconds": 375.3124090159545,
+        "last_1024_seconds": 0.32266315998276696
+      },
+      {
+        "sources": 950272,
+        "elapsed_seconds": 375.6367627849686,
+        "last_1024_seconds": 0.3243537690141238
+      },
+      {
+        "sources": 951296,
+        "elapsed_seconds": 375.9641056190012,
+        "last_1024_seconds": 0.32734283403260633
+      },
+      {
+        "sources": 952320,
+        "elapsed_seconds": 376.2989637089777,
+        "last_1024_seconds": 0.33485808997647837
+      },
+      {
+        "sources": 953344,
+        "elapsed_seconds": 376.65009876695694,
+        "last_1024_seconds": 0.35113505797926337
+      },
+      {
+        "sources": 954368,
+        "elapsed_seconds": 376.96716615295736,
+        "last_1024_seconds": 0.3170673860004172
+      },
+      {
+        "sources": 955392,
+        "elapsed_seconds": 377.27687501197215,
+        "last_1024_seconds": 0.3097088590147905
+      },
+      {
+        "sources": 956416,
+        "elapsed_seconds": 377.59079678094713,
+        "last_1024_seconds": 0.3139217689749785
+      },
+      {
+        "sources": 957440,
+        "elapsed_seconds": 377.92878630995983,
+        "last_1024_seconds": 0.3379895290127024
+      },
+      {
+        "sources": 958464,
+        "elapsed_seconds": 378.231435390946,
+        "last_1024_seconds": 0.30264908098615706
+      },
+      {
+        "sources": 959488,
+        "elapsed_seconds": 378.5417819659924,
+        "last_1024_seconds": 0.3103465750464238
+      },
+      {
+        "sources": 960512,
+        "elapsed_seconds": 378.85314432898303,
+        "last_1024_seconds": 0.3113623629906215
+      },
+      {
+        "sources": 961536,
+        "elapsed_seconds": 379.18103972799145,
+        "last_1024_seconds": 0.3278953990084119
+      },
+      {
+        "sources": 962560,
+        "elapsed_seconds": 379.4919283859781,
+        "last_1024_seconds": 0.3108886579866521
+      },
+      {
+        "sources": 963584,
+        "elapsed_seconds": 379.8121992079541,
+        "last_1024_seconds": 0.32027082197600976
+      },
+      {
+        "sources": 964608,
+        "elapsed_seconds": 380.1305853399681,
+        "last_1024_seconds": 0.318386132013984
+      },
+      {
+        "sources": 965632,
+        "elapsed_seconds": 380.4480436699814,
+        "last_1024_seconds": 0.3174583300133236
+      },
+      {
+        "sources": 966656,
+        "elapsed_seconds": 380.76672969397623,
+        "last_1024_seconds": 0.3186860239948146
+      },
+      {
+        "sources": 967680,
+        "elapsed_seconds": 381.093297623971,
+        "last_1024_seconds": 0.32656792999478057
+      },
+      {
+        "sources": 968704,
+        "elapsed_seconds": 381.4111203039647,
+        "last_1024_seconds": 0.3178226799936965
+      },
+      {
+        "sources": 969728,
+        "elapsed_seconds": 381.7229182109586,
+        "last_1024_seconds": 0.3117979069938883
+      },
+      {
+        "sources": 970752,
+        "elapsed_seconds": 382.03191856795456,
+        "last_1024_seconds": 0.3090003569959663
+      },
+      {
+        "sources": 971776,
+        "elapsed_seconds": 382.3385403829743,
+        "last_1024_seconds": 0.30662181501975283
+      },
+      {
+        "sources": 972800,
+        "elapsed_seconds": 382.6532963019563,
+        "last_1024_seconds": 0.3147559189819731
+      },
+      {
+        "sources": 973824,
+        "elapsed_seconds": 382.96171736100223,
+        "last_1024_seconds": 0.30842105904594064
+      },
+      {
+        "sources": 974848,
+        "elapsed_seconds": 383.270833743969,
+        "last_1024_seconds": 0.30911638296674937
+      },
+      {
+        "sources": 975872,
+        "elapsed_seconds": 383.57799313397845,
+        "last_1024_seconds": 0.307159390009474
+      },
+      {
+        "sources": 976896,
+        "elapsed_seconds": 383.88365478196647,
+        "last_1024_seconds": 0.30566164798801765
+      },
+      {
+        "sources": 977920,
+        "elapsed_seconds": 384.20891574095003,
+        "last_1024_seconds": 0.3252609589835629
+      },
+      {
+        "sources": 978944,
+        "elapsed_seconds": 384.51519248395925,
+        "last_1024_seconds": 0.3062767430092208
+      },
+      {
+        "sources": 979968,
+        "elapsed_seconds": 384.8340698819957,
+        "last_1024_seconds": 0.31887739803642035
+      },
+      {
+        "sources": 980992,
+        "elapsed_seconds": 385.13674947596155,
+        "last_1024_seconds": 0.30267959396587685
+      },
+      {
+        "sources": 982016,
+        "elapsed_seconds": 385.44495078898035,
+        "last_1024_seconds": 0.30820131301879883
+      },
+      {
+        "sources": 983040,
+        "elapsed_seconds": 385.7444687469979,
+        "last_1024_seconds": 0.2995179580175318
+      },
+      {
+        "sources": 984064,
+        "elapsed_seconds": 386.0454174509505,
+        "last_1024_seconds": 0.3009487039525993
+      },
+      {
+        "sources": 985088,
+        "elapsed_seconds": 386.35534534294857,
+        "last_1024_seconds": 0.3099278919980861
+      },
+      {
+        "sources": 986112,
+        "elapsed_seconds": 386.6691091929679,
+        "last_1024_seconds": 0.3137638500193134
+      },
+      {
+        "sources": 987136,
+        "elapsed_seconds": 386.9737329289783,
+        "last_1024_seconds": 0.3046237360103987
+      },
+      {
+        "sources": 988160,
+        "elapsed_seconds": 387.2769693939481,
+        "last_1024_seconds": 0.3032364649698138
+      },
+      {
+        "sources": 989184,
+        "elapsed_seconds": 387.57396240899106,
+        "last_1024_seconds": 0.2969930150429718
+      },
+      {
+        "sources": 990208,
+        "elapsed_seconds": 387.8776846389519,
+        "last_1024_seconds": 0.3037222299608402
+      },
+      {
+        "sources": 991232,
+        "elapsed_seconds": 388.1732258189586,
+        "last_1024_seconds": 0.29554118000669405
+      },
+      {
+        "sources": 992256,
+        "elapsed_seconds": 388.47264696395723,
+        "last_1024_seconds": 0.29942114499863237
+      },
+      {
+        "sources": 993280,
+        "elapsed_seconds": 388.7633829729748,
+        "last_1024_seconds": 0.29073600901756436
+      },
+      {
+        "sources": 994304,
+        "elapsed_seconds": 389.08216080098646,
+        "last_1024_seconds": 0.31877782801166177
+      },
+      {
+        "sources": 995328,
+        "elapsed_seconds": 389.3736532299663,
+        "last_1024_seconds": 0.2914924289798364
+      },
+      {
+        "sources": 996352,
+        "elapsed_seconds": 389.6626770749572,
+        "last_1024_seconds": 0.2890238449908793
+      },
+      {
+        "sources": 997376,
+        "elapsed_seconds": 389.9527253029519,
+        "last_1024_seconds": 0.29004822799470276
+      },
+      {
+        "sources": 998400,
+        "elapsed_seconds": 390.25910646800185,
+        "last_1024_seconds": 0.30638116504997015
+      },
+      {
+        "sources": 999424,
+        "elapsed_seconds": 390.53786940994905,
+        "last_1024_seconds": 0.27876294194720685
+      }
+    ],
+    "setup_seconds": 0.01214215299114585,
+    "round_seconds": 390.68885363894515,
+    "scan_seconds": 66.21813067694893,
+    "compact_seconds": 198.5465447975439,
+    "transfer_seconds": 71.31394223537063,
+    "queue_seconds": 52.678025615168735,
+    "improvements": 1038033875,
+    "device_pool_peak_or_reserved_bytes": 45435904,
+    "device_memory_in_use_bytes_including_context": 1318649856,
+    "host_process_peak_rss_bytes": 591040512
+  },
+  "bbht": [
+    {
+      "growth": "6/5",
+      "phase_calls": 91633915895.74329,
+      "candidate_checks": 7322016333.958082,
+      "phase_plus_checks": 98955932229.70137,
+      "empty_phase_fraction": 0.7050773653884774,
+      "premature_failure_union_bound": 7.706492021635624e-28
+    },
+    {
+      "growth": "8/7",
+      "phase_calls": 93754032650.87775,
+      "candidate_checks": 7736905865.223484,
+      "phase_plus_checks": 101490938516.10123,
+      "empty_phase_fraction": 0.6985406189819704,
+      "premature_failure_union_bound": 9.637989848941036e-29
+    }
+  ],
+  "trace_columns": [
+    "source",
+    "improvements"
+  ],
+  "quantum_circuits_executed": false
+}

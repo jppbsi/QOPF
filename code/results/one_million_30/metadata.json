@@ -1,0 +1,41 @@
+{
+  "configuration": {
+    "n": 1000000,
+    "families": [
+      "separated",
+      "overlapping",
+      "elongated"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "failure_probability": 0.001,
+    "numpy": "2.5.4",
+    "source_sha256": {
+      "experiments/run_million_profile.py": "7725d714b54aa36e728a7f4f79bc64b2dde5a0fa7b14d5202e49af69d4f54e84",
+      "experiments/gpu_profile_feasibility.py": "5b98bd134ff5c2192c2b464597e556eec65c7740080d02c3602aa331b025b62a",
+      "experiments/opf_gpu_queue.cpp": "4cab86e48a581af4de206cd03a58c0a92969b00b0ce6e3ec2539562423cae9fc",
+      "experiments/opf_profile.py": "3446c7b718a8388703ee63e2f9fe744e47088e503343ff416f1560b876f76f5a",
+      "experiments/million_expectations.py": "37a8c27b0571dab3f9840a60334cd34597b1ab0349f82bce767b04f1c260b33f"
+    }
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cupy": "14.2.0",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "cuda_driver_version": 13030,
+  "cuda_runtime_version": 13020,
+  "distance": "float64 squared Euclidean, FMA disabled",
+  "prototypes": "one supplied prototype per class; no MST",
+  "quantum_circuits_executed": false,
+  "resume": "completed runs only; interrupted run starts over"
+}

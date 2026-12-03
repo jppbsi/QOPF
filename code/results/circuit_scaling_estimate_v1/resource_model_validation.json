@@ -1,0 +1,16 @@
+[
+  {
+    "dataset": "iris",
+    "actual_query_mean": 36753.3,
+    "resource_model_mean": 36848.8,
+    "relative_difference": 0.002598406129517672,
+    "note": "Distribution-equivalent resource simulation, not seed-identical sampling."
+  },
+  {
+    "dataset": "wine",
+    "actual_query_mean": 44159.3,
+    "resource_model_mean": 44099.9,
+    "relative_difference": -0.001345130017912477,
+    "note": "Distribution-equivalent resource simulation, not seed-identical sampling."
+  }
+]

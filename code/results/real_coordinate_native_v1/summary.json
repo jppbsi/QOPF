@@ -1,0 +1,148 @@
+{
+  "iris": {
+    "aggregate": {
+      "accuracy": {
+        "mean": 0.9488888888888889,
+        "std": 0.03151414427582615
+      },
+      "balanced_accuracy": {
+        "mean": 0.9488888888888889,
+        "std": 0.031514144275826175
+      },
+      "precision_macro": {
+        "mean": 0.949781746031746,
+        "std": 0.031744991440185784
+      },
+      "recall_macro": {
+        "mean": 0.9488888888888889,
+        "std": 0.031514144275826175
+      },
+      "f1_macro": {
+        "mean": 0.9488518106538129,
+        "std": 0.031538370377458345
+      },
+      "f1_weighted": {
+        "mean": 0.9488518106538131,
+        "std": 0.03153837037745832
+      }
+    },
+    "resources": {
+      "logical_qubits": {
+        "min": 78,
+        "max": 78,
+        "mean": 78.0
+      },
+      "q": {
+        "min": 7,
+        "max": 7,
+        "mean": 7.0
+      },
+      "d": {
+        "min": 4,
+        "max": 4,
+        "mean": 4.0
+      },
+      "b": {
+        "min": 7,
+        "max": 7,
+        "mean": 7.0
+      },
+      "p": {
+        "min": 13,
+        "max": 13,
+        "mean": 13.0
+      },
+      "fit_total_seconds": {
+        "min": 25.74611306100269,
+        "max": 26.32826145000581,
+        "mean": 26.15835489190213
+      },
+      "phase_oracle_calls": {
+        "min": 36240,
+        "max": 37014,
+        "mean": 36753.3
+      },
+      "distance_gate_applications": {
+        "min": 98334720,
+        "max": 100439542,
+        "mean": 99564681.4
+      }
+    },
+    "all_ten_forests_and_predictions_match": true,
+    "training_size": 105,
+    "test_size": 45
+  },
+  "wine": {
+    "aggregate": {
+      "accuracy": {
+        "mean": 0.9433962264150942,
+        "std": 0.030811191733121728
+      },
+      "balanced_accuracy": {
+        "mean": 0.9523809523809523,
+        "std": 0.02592052637865799
+      },
+      "precision_macro": {
+        "mean": 0.9483826578963879,
+        "std": 0.026088782941401132
+      },
+      "recall_macro": {
+        "mean": 0.9523809523809523,
+        "std": 0.02592052637865799
+      },
+      "f1_macro": {
+        "mean": 0.9462290360592782,
+        "std": 0.029325923861298536
+      },
+      "f1_weighted": {
+        "mean": 0.9425681026952824,
+        "std": 0.031687488280666684
+      }
+    },
+    "resources": {
+      "logical_qubits": {
+        "min": 134,
+        "max": 150,
+        "mean": 140.8
+      },
+      "q": {
+        "min": 7,
+        "max": 7,
+        "mean": 7.0
+      },
+      "d": {
+        "min": 13,
+        "max": 13,
+        "mean": 13.0
+      },
+      "b": {
+        "min": 6,
+        "max": 7,
+        "mean": 6.5
+      },
+      "p": {
+        "min": 15,
+        "max": 16,
+        "mean": 15.1
+      },
+      "fit_total_seconds": {
+        "min": 50.05178430999513,
+        "max": 53.45916888301144,
+        "mean": 51.44739817619993
+      },
+      "phase_oracle_calls": {
+        "min": 43826,
+        "max": 44367,
+        "mean": 44159.3
+      },
+      "distance_gate_applications": {
+        "min": 498509630,
+        "max": 656181148,
+        "mean": 541231492.2
+      }
+    },
+    "all_ten_forests_and_predictions_match": true,
+    "training_size": 125,
+    "test_size": 53
+  }
+}

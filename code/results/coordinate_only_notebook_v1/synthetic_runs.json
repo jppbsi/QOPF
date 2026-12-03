@@ -1,0 +1,110 @@
+[
+  {
+    "samples": 30,
+    "features": 4,
+    "split_seed": 0,
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "logical_qubits": 45,
+    "fit_seconds": 0.4679971010191366,
+    "phase_oracle_calls": 2532,
+    "distance_gate_applications": 1313426,
+    "classical_equal": true
+  },
+  {
+    "samples": 30,
+    "features": 4,
+    "split_seed": 1,
+    "accuracy": 0.7,
+    "f1_macro": 0.64,
+    "logical_qubits": 45,
+    "fit_seconds": 0.47139432301628403,
+    "phase_oracle_calls": 2555,
+    "distance_gate_applications": 1312426,
+    "classical_equal": true
+  },
+  {
+    "samples": 30,
+    "features": 4,
+    "split_seed": 2,
+    "accuracy": 0.9,
+    "f1_macro": 0.8933333333333333,
+    "logical_qubits": 45,
+    "fit_seconds": 0.4676096269977279,
+    "phase_oracle_calls": 2552,
+    "distance_gate_applications": 1326124,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 4,
+    "split_seed": 0,
+    "accuracy": 0.65,
+    "f1_macro": 0.572121212121212,
+    "logical_qubits": 46,
+    "fit_seconds": 1.4604375880153384,
+    "phase_oracle_calls": 7743,
+    "distance_gate_applications": 3842894,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 4,
+    "split_seed": 1,
+    "accuracy": 0.75,
+    "f1_macro": 0.748095238095238,
+    "logical_qubits": 46,
+    "fit_seconds": 1.4506136770069133,
+    "phase_oracle_calls": 7664,
+    "distance_gate_applications": 3806676,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 4,
+    "split_seed": 2,
+    "accuracy": 0.95,
+    "f1_macro": 0.9492063492063492,
+    "logical_qubits": 46,
+    "fit_seconds": 1.4117435469815973,
+    "phase_oracle_calls": 7596,
+    "distance_gate_applications": 3904514,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 6,
+    "split_seed": 0,
+    "accuracy": 0.95,
+    "f1_macro": 0.9492063492063492,
+    "logical_qubits": 55,
+    "fit_seconds": 1.6780501389876008,
+    "phase_oracle_calls": 7624,
+    "distance_gate_applications": 7372054,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 6,
+    "split_seed": 1,
+    "accuracy": 0.8,
+    "f1_macro": 0.7925396825396825,
+    "logical_qubits": 55,
+    "fit_seconds": 1.6745090860058554,
+    "phase_oracle_calls": 7763,
+    "distance_gate_applications": 7524698,
+    "classical_equal": true
+  },
+  {
+    "samples": 60,
+    "features": 6,
+    "split_seed": 2,
+    "accuracy": 0.95,
+    "f1_macro": 0.9492063492063492,
+    "logical_qubits": 55,
+    "fit_seconds": 1.6518618389964104,
+    "phase_oracle_calls": 7647,
+    "distance_gate_applications": 7489276,
+    "classical_equal": true
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "data_seed": 2026,
+  "classes": 5,
+  "bits_requested": 7,
+  "full_large_qopf_training_executed": false,
+  "native_backend": true,
+  "hardware_qram": false,
+  "gpu_used": false,
+  "resource_model": "actual BBHT controller, analytic ideal Grover success probabilities, classical update-count profiles"
+}

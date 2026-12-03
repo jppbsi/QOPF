@@ -1,0 +1,625 @@
+{
+  "conquest": "sparse_qram",
+  "decimals": 1,
+  "encoding_offset": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "max_training_rounding_error": 0.0,
+  "fit_total_seconds": 25.661650700028986,
+  "engine": {
+    "backend": "sparse_joint_registers_ideal_qram",
+    "n": 105,
+    "dimension": 4,
+    "logical_qubits": 78,
+    "index_qubits": 7,
+    "coordinate_bits": 7,
+    "value_bits": 13,
+    "stored_basis_slots": 128,
+    "dense_statevector_bytes_avoided": 4835703278458516698824704,
+    "compact_basis_and_amplitudes_bytes": null,
+    "compact_memory_note": "24 bytes per slot only for uint64 labels; arbitrary-precision Python labels have additional size-dependent storage; excludes inputs and temporaries",
+    "basis_storage": "Python arbitrary-precision integers",
+    "weight_matrix_entries": 0,
+    "weight_matrix_bytes": 0,
+    "weight_precompute_seconds": 0.0,
+    "input_feature_bytes": 3360,
+    "ideal_memory_initial_input_values": 420,
+    "ideal_memory_initial_cost_values": 105,
+    "qram_storage_and_routing_included_in_qubit_count": false,
+    "training_simulation_seconds": 25.658026368007995,
+    "sources_processed": 105,
+    "prototype_selection": {
+      "method": "mst_boundary",
+      "prototype_count": 9,
+      "prototypes": [
+        7,
+        10,
+        25,
+        38,
+        48,
+        73,
+        74,
+        90,
+        97
+      ],
+      "mst_edges": [
+        [
+          0,
+          48,
+          10.0
+        ],
+        [
+          48,
+          55,
+          0.0
+        ],
+        [
+          48,
+          102,
+          7.0
+        ],
+        [
+          48,
+          54,
+          11.0
+        ],
+        [
+          54,
+          25,
+          8.0
+        ],
+        [
+          25,
+          95,
+          2.0
+        ],
+        [
+          48,
+          97,
+          13.0
+        ],
+        [
+          97,
+          7,
+          18.0
+        ],
+        [
+          7,
+          73,
+          17.0
+        ],
+        [
+          73,
+          65,
+          14.0
+        ],
+        [
+          65,
+          8,
+          15.0
+        ],
+        [
+          8,
+          33,
+          6.0
+        ],
+        [
+          33,
+          77,
+          2.0
+        ],
+        [
+          8,
+          9,
+          18.0
+        ],
+        [
+          33,
+          51,
+          18.0
+        ],
+        [
+          51,
+          30,
+          3.0
+        ],
+        [
+          51,
+          78,
+          12.0
+        ],
+        [
+          78,
+          35,
+          6.0
+        ],
+        [
+          35,
+          20,
+          10.0
+        ],
+        [
+          20,
+          22,
+          10.0
+        ],
+        [
+          30,
+          11,
+          13.0
+        ],
+        [
+          11,
+          49,
+          6.0
+        ],
+        [
+          49,
+          100,
+          14.0
+        ],
+        [
+          100,
+          44,
+          9.0
+        ],
+        [
+          20,
+          13,
+          17.0
+        ],
+        [
+          7,
+          38,
+          19.0
+        ],
+        [
+          13,
+          17,
+          21.0
+        ],
+        [
+          25,
+          90,
+          21.0
+        ],
+        [
+          90,
+          27,
+          14.0
+        ],
+        [
+          90,
+          1,
+          21.0
+        ],
+        [
+          1,
+          40,
+          8.0
+        ],
+        [
+          40,
+          5,
+          7.0
+        ],
+        [
+          1,
+          42,
+          10.0
+        ],
+        [
+          42,
+          43,
+          6.0
+        ],
+        [
+          43,
+          80,
+          2.0
+        ],
+        [
+          42,
+          71,
+          6.0
+        ],
+        [
+          43,
+          83,
+          7.0
+        ],
+        [
+          83,
+          76,
+          4.0
+        ],
+        [
+          42,
+          26,
+          10.0
+        ],
+        [
+          76,
+          45,
+          11.0
+        ],
+        [
+          45,
+          56,
+          12.0
+        ],
+        [
+          56,
+          3,
+          2.0
+        ],
+        [
+          3,
+          81,
+          6.0
+        ],
+        [
+          3,
+          53,
+          7.0
+        ],
+        [
+          53,
+          2,
+          3.0
+        ],
+        [
+          2,
+          93,
+          2.0
+        ],
+        [
+          3,
+          84,
+          7.0
+        ],
+        [
+          84,
+          87,
+          2.0
+        ],
+        [
+          87,
+          82,
+          2.0
+        ],
+        [
+          84,
+          92,
+          3.0
+        ],
+        [
+          87,
+          64,
+          9.0
+        ],
+        [
+          2,
+          89,
+          9.0
+        ],
+        [
+          56,
+          72,
+          18.0
+        ],
+        [
+          76,
+          37,
+          19.0
+        ],
+        [
+          3,
+          68,
+          24.0
+        ],
+        [
+          35,
+          79,
+          25.0
+        ],
+        [
+          92,
+          12,
+          26.0
+        ],
+        [
+          17,
+          24,
+          26.0
+        ],
+        [
+          7,
+          75,
+          26.0
+        ],
+        [
+          75,
+          85,
+          7.0
+        ],
+        [
+          8,
+          15,
+          29.0
+        ],
+        [
+          8,
+          23,
+          36.0
+        ],
+        [
+          17,
+          91,
+          37.0
+        ],
+        [
+          91,
+          19,
+          7.0
+        ],
+        [
+          19,
+          18,
+          17.0
+        ],
+        [
+          20,
+          86,
+          40.0
+        ],
+        [
+          93,
+          50,
+          42.0
+        ],
+        [
+          50,
+          74,
+          15.0
+        ],
+        [
+          91,
+          69,
+          67.0
+        ],
+        [
+          74,
+          10,
+          303.0
+        ],
+        [
+          10,
+          6,
+          4.0
+        ],
+        [
+          6,
+          32,
+          3.0
+        ],
+        [
+          32,
+          52,
+          2.0
+        ],
+        [
+          6,
+          96,
+          3.0
+        ],
+        [
+          96,
+          16,
+          4.0
+        ],
+        [
+          6,
+          94,
+          7.0
+        ],
+        [
+          94,
+          29,
+          2.0
+        ],
+        [
+          29,
+          39,
+          1.0
+        ],
+        [
+          39,
+          58,
+          2.0
+        ],
+        [
+          39,
+          62,
+          2.0
+        ],
+        [
+          62,
+          31,
+          1.0
+        ],
+        [
+          31,
+          66,
+          2.0
+        ],
+        [
+          39,
+          103,
+          2.0
+        ],
+        [
+          94,
+          88,
+          5.0
+        ],
+        [
+          58,
+          104,
+          5.0
+        ],
+        [
+          104,
+          36,
+          6.0
+        ],
+        [
+          36,
+          70,
+          2.0
+        ],
+        [
+          36,
+          98,
+          2.0
+        ],
+        [
+          62,
+          67,
+          6.0
+        ],
+        [
+          58,
+          60,
+          9.0
+        ],
+        [
+          70,
+          4,
+          10.0
+        ],
+        [
+          52,
+          63,
+          10.0
+        ],
+        [
+          63,
+          14,
+          10.0
+        ],
+        [
+          14,
+          57,
+          4.0
+        ],
+        [
+          57,
+          46,
+          2.0
+        ],
+        [
+          57,
+          99,
+          6.0
+        ],
+        [
+          98,
+          41,
+          12.0
+        ],
+        [
+          41,
+          61,
+          12.0
+        ],
+        [
+          98,
+          21,
+          13.0
+        ],
+        [
+          61,
+          47,
+          13.0
+        ],
+        [
+          104,
+          59,
+          13.0
+        ],
+        [
+          104,
+          101,
+          13.0
+        ],
+        [
+          61,
+          34,
+          17.0
+        ],
+        [
+          46,
+          28,
+          39.0
+        ]
+      ],
+      "boundary_edges": [
+        [
+          48,
+          97,
+          13.0
+        ],
+        [
+          7,
+          73,
+          17.0
+        ],
+        [
+          7,
+          38,
+          19.0
+        ],
+        [
+          25,
+          90,
+          21.0
+        ],
+        [
+          74,
+          10,
+          303.0
+        ]
+      ],
+      "mst_total_weight": 1498.0,
+      "distance_evaluations": 5460,
+      "weight_reads": 0,
+      "seconds": 0.0018872779910452664,
+      "single_class_fallback": false,
+      "ties": "lowest vertex, then lowest parent; zero-weight edges preserved"
+    },
+    "total_improvements": 575,
+    "query_proxy": 2263.532776980095,
+    "qram_read_calls": 73538,
+    "simulator_qram_branch_reads": 9412864,
+    "qram_cost_updates": 575,
+    "qram_found_flag_writes_including_reset": 1150,
+    "oracle_cleanup_checks": 36769,
+    "distance_gate_applications": 99922938,
+    "precomputed_marked_entries": 0,
+    "configured_failure_probability": 0.001,
+    "resource_model": "QRAM calls abstract; classical simulation costs are reported, not quantum runtime",
+    "phase_oracle_calls": 36769,
+    "candidate_predicate_checks": 8962,
+    "state_preparations": 8962,
+    "measurements": 8962,
+    "diffusion_steps": 36769,
+    "found_flag_writes": 575,
+    "searches": 680,
+    "termination_returns": 105,
+    "capped_window_failures": 5991
+  }
+}

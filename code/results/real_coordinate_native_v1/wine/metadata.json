@@ -1,0 +1,43 @@
+{
+  "dataset": "wine",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "search_seed": 0,
+  "test_size": 0.3,
+  "decimals": 1,
+  "failure_probability": 0.001,
+  "distance_mode": "circuit",
+  "preprocessing": "training-only mean/population-std standardization",
+  "distance_simulation_backend": "native bit-sliced X/MCX interpreter",
+  "native_backend_replaces_distance_formula": false,
+  "hardware_qram": false,
+  "gpu_used": false,
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "input_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+  "source_sha256": {
+    "qopf/classification.py": "2f553b8d78bce0543e38d57687b5a1b1abb52cb920c0feee8008c4a825ec51e6",
+    "qopf/sparse_qram.py": "f49239803c41f6df67847297f9305846654483d89fffbc2478fbf0824e90bf4f",
+    "qopf/feature_arithmetic.py": "7f8b2e28467fca13c0c991b348a4e593d99a8d485174da3c91feb17a2f543041",
+    "qopf/reversible.py": "449ef62b67ae5d29e7aa3dc7bff4b8bd411ddc44aa8cfecc8d387226435716f4",
+    "qopf/grover.py": "5fd14a71cc70b9c9a2f5713815a7e4a744df9f56aef33624645d0abb46d19b33",
+    "qopf/native_distance.py": "87d467bce35c91c4bf33a9fbf38c8143b3fde00712acad4de5ca0b4a0224cb20",
+    "qopf/native_distance.cpp": "3dcc744a9a05304bfebcfb08a6da3981c5351e02be6d4c1460c444733e5c3ac9",
+    "experiments/evaluate_real_coordinate.py": "9899a5f2cf85ed4b8b14540ae31dfaefa4f52e63b9cc273aed96d6f059e5c3df"
+  },
+  "source_runs": [
+    "results/wine_coordinate_native_v1",
+    "results/wine_coordinate_native_remaining_v1"
+  ],
+  "timing_note": "Two independent single-process dataset jobs ran concurrently; host CPU times are not QPU runtimes."
+}

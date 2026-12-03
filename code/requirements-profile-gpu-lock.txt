@@ -1,0 +1,7 @@
+# Experimental classical trajectory profiler, measured on RTX 5070 / WSL.
+# Optional; not required by the QOPF classifier or its CPU simulator.
+cupy-cuda13x==14.2.0
+cuda-pathfinder==1.9.1
+nvidia-cuda-nvrtc==13.5.37
+nvidia-cuda-runtime==13.5.37
+numpy==2.5.4

@@ -1,0 +1,225 @@
+{
+  "averaging_identity_max_absolute_error": 6.661338147750939e-16,
+  "controller_monte_carlo": [
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 0,
+      "metric": "phase_calls",
+      "expected": 67.5,
+      "sample_mean": 67.784,
+      "standard_error": 0.17022238345739069,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 0,
+      "metric": "attempts",
+      "expected": 47.0,
+      "sample_mean": 47.0,
+      "standard_error": 0.0,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 1,
+      "metric": "phase_calls",
+      "expected": 69.54414985301963,
+      "sample_mean": 69.47,
+      "standard_error": 0.17128257021492208,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 1,
+      "metric": "attempts",
+      "expected": 50.21664840461725,
+      "sample_mean": 50.2275,
+      "standard_error": 0.03094916477710182,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 9,
+      "metric": "phase_calls",
+      "expected": 77.92292104238419,
+      "sample_mean": 78.3455,
+      "standard_error": 0.2056044782482567,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 16,
+      "k": 9,
+      "metric": "attempts",
+      "expected": 68.08521070791761,
+      "sample_mean": 68.1795,
+      "standard_error": 0.09878015303853886,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 128,
+      "k": 1,
+      "metric": "phase_calls",
+      "expected": 346.47818287265005,
+      "sample_mean": 346.1195,
+      "standard_error": 0.6182792609308908,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 128,
+      "k": 1,
+      "metric": "attempts",
+      "expected": 73.03670801377903,
+      "sample_mean": 72.9965,
+      "standard_error": 0.049542619132977576,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 128,
+      "k": 9,
+      "metric": "phase_calls",
+      "expected": 372.7775491867535,
+      "sample_mean": 373.4335,
+      "standard_error": 0.6489120374065699,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "integer",
+      "n": 128,
+      "k": 9,
+      "metric": "attempts",
+      "expected": 103.08610504193562,
+      "sample_mean": 103.2855,
+      "standard_error": 0.11090601853584743,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 0,
+      "metric": "phase_calls",
+      "expected": 74.5,
+      "sample_mean": 74.741,
+      "standard_error": 0.17487924655440884,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 0,
+      "metric": "attempts",
+      "expected": 55.0,
+      "sample_mean": 55.0,
+      "standard_error": 0.0,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 1,
+      "metric": "phase_calls",
+      "expected": 76.30472380011521,
+      "sample_mean": 76.165,
+      "standard_error": 0.18116787352949637,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 1,
+      "metric": "attempts",
+      "expected": 59.164372598497515,
+      "sample_mean": 59.183,
+      "standard_error": 0.053527451779876695,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 9,
+      "metric": "phase_calls",
+      "expected": 81.24980836161129,
+      "sample_mean": 81.445,
+      "standard_error": 0.1855901650268067,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 16,
+      "k": 9,
+      "metric": "attempts",
+      "expected": 76.8100926908034,
+      "sample_mean": 76.869,
+      "standard_error": 0.09847978794817318,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 128,
+      "k": 1,
+      "metric": "phase_calls",
+      "expected": 364.58197926398714,
+      "sample_mean": 364.2605,
+      "standard_error": 0.6428276857695193,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 128,
+      "k": 1,
+      "metric": "attempts",
+      "expected": 87.4936298782415,
+      "sample_mean": 87.3065,
+      "standard_error": 0.09559732370286093,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 128,
+      "k": 9,
+      "metric": "phase_calls",
+      "expected": 388.63273810959055,
+      "sample_mean": 388.4885,
+      "standard_error": 0.656868458643723,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    },
+    {
+      "policy": "real",
+      "n": 128,
+      "k": 9,
+      "metric": "attempts",
+      "expected": 130.9704877469324,
+      "sample_mean": 130.7515,
+      "standard_error": 0.20610825840342023,
+      "trials": 2000,
+      "incomplete_enumerations": 0
+    }
+  ]
+}
