@@ -1,0 +1,10 @@
+{
+  "organized_code_regression_tests": 41,
+  "all_passed": true,
+  "qram_example_executed": true,
+  "latex_figures_resolve": true,
+  "regenerated_tex_identical": true,
+  "report_generators_executed": true,
+  "reports_have_no_python_sources": true,
+  "metrics_explanation_updated_and_reports_recompiled": true
+}

@@ -1,0 +1,994 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,xcolor,colortbl,microtype}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\UrlFont}{\fontfamily{lmr}\selectfont}
+\definecolor{quantum}{RGB}{230,239,250}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\Large\bfseries QOPF: technical project delivery}\\[6pt]
+{\large Implementation, mathematical foundations and validation results}\\[5pt]
+1 December 2026
+\end{center}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\section{Project outcome and delivered scope}\label{sec:1}
+The project delivers a Python Optimum-Path Forest implementation with Grover-based quantum search during conquest. MST prototype selection and prediction remain classical. For each source, ideal QRAM supplies coordinates and current costs; reversible gates compute distances, compare costs, mark phases, and uncompute. Adaptive search retrieves improving targets, whose classical updates follow the reference order.
+
+\heading{Delivered result and motivation}
+The complete classifier ran with gate-computed distances on ten Iris and ten Wine splits. Every split matched classical OPF prototypes, costs, predecessors, labels, trajectories and predictions. Accuracy was $94.89\pm3.15\%$ on Iris and $94.34\pm3.08\%$ on Wine. Processing required 78 qubits for Iris and 134--150 for Wine. Sparse simulation and a compiled interpreter of the same X/MCX list make these examples practical; they are not QPU executions.
+
+Classical profiles up to 1,000,000 nodes support calculating $Q_\phi$, the expected number of phase-oracle calls made by the implemented controller. Including successful and unsuccessful attempts, window growth and stopping repetitions, fits on the three synthetic families have exponents between 1.628 and 1.634. These results suggest potential subquadratic conquest-query growth compared with the $N^2$ positions examined by the classical scan. Translating query savings into runtime advantage requires efficient coherent data access (QRAM) and affordable quantum operators. The exponents are empirical fits, not universal bounds or hardware runtime measurements.
+
+\heading{Current implementation scope}
+QOPF reads sample features and executes reversible arithmetic inside every oracle. The package includes encoding, persistent ideal memory, unknown-count enumeration, sorted updates, persistence and metrics, together with synthetic examples using five classes and up to six features.
+
+Memory is simulated as an abstract coherent XOR read: each address becomes correlated with stored data without being measured. Ideal QRAM access is therefore an assumption of the adopted computational model. This dependency limits the practical realization of the projected advantage, but not the algorithm's definition or its analysis within that model. Advances in QPUs and the implementation of efficient coherent memory are distinct technological requirements. Circuit construction and tests validate the algorithm under this ideal interface; measured runtimes characterize classical simulation work.
+
+The following sections introduce OPF and search, then explain registers and gate construction. A complete worked round follows. Evaluation, thousand-node projections and hardware requirements distinguish ideal query savings from physical execution and classical simulation.
+
+\clearpage
+\section{Running and inspecting the implementation}\label{sec:2}
+The entry point is \emph{OPFClassifier}: supply features and labels, fit, then predict. Quantum conquest executes reversible distance gates; the classical reference computes ordinary distances on demand. Neither builds a quadratic training-distance table.
+
+Run commands from the repository root with Python 3.10 or later and NumPy. Python gate interpretation is the default. The \emph{--native-distance} flag selects compiled execution of the same gate list, requiring g++ on Linux/WSL. No QPU is needed. Always choose a new results directory.
+
+\subsection{Complete Iris and Wine commands}
+The local Iris input is \emph{results/\allowbreak{}iris\_\allowbreak{}qram\_\allowbreak{}resources\_\allowbreak{}v1/\allowbreak{}bezdekIris.data}. Despite its extension, it is headerless CSV: four measurements and a label. Its historical results folder contains an input file, not a training output. The program does not download Iris from scikit-learn at runtime. Selecting \emph{--dataset iris} already supplies this path:
+\begin{quote}\small\raggedright
+{\fontfamily{lmr}\selectfont .venv/bin/python -m experiments.evaluate\_real\_coordinate} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-dataset iris -{}-native-distance -{}-seeds 0 1 2 3 4 5 6 7 8 9} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-output results/my\_iris\_coordinate}
+\end{quote}
+
+The protocol retains original feature scales, one-decimal encoding and stratified 70/30 splits. Search seed is zero and the ideal global error target is $10^{-3}$. Prototype selection uses training data only.
+
+Wine uses \emph{data/\allowbreak{}wine/\allowbreak{}wine.data}, whose first column is class and remaining columns are 13 features. The specialized command fits column means and population standard deviations on training data only, applies them to test data, and keeps one decimal place in standardized coordinates:
+\begin{quote}\small\raggedright
+{\fontfamily{lmr}\selectfont .venv/bin/python -m experiments.evaluate\_real\_coordinate} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-dataset wine -{}-native-distance -{}-seeds 0 1 2 3 4 5 6 7 8 9} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-output results/my\_wine\_coordinate}
+\end{quote}
+
+Preprocessing differs by protocol choice. Wine's different chemical scales can dominate Euclidean distance by magnitude; standardization changes relative feature weights. Retaining original Iris scales is not a technical defect or a claim that standardizing Iris would be incorrect. Within each experiment, both classifiers receive identical transformed inputs.
+
+For a short first run, replace the seed list with \emph{--seeds 0}. Complete examples use ten splits. Host times vary; native execution speeds up classical simulation, without changing the quantum algorithm.
+
+\subsection{Custom CSV: reader and path are separate options}
+The \emph{--dataset csv} option chooses the loader; \emph{--csv data/\allowbreak{}my\_\allowbreak{}dataset.csv} supplies the file. Paths may be absolute or relative to the working directory:
+\begin{quote}\small\raggedright
+{\fontfamily{lmr}\selectfont .venv/bin/python -m experiments.evaluate\_classifier} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-dataset csv -{}-csv data/my\_dataset.csv -{}-skip-header 1} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-native-distance -{}-seeds 0 -{}-output results/my\_csv}
+\end{quote}
+
+Rows contain numeric features and one label, defaulting to the last column. For example:
+\begin{quote}\small feature1,feature2,class\\1.2,2.4,A\\1.5,2.1,A\\4.0,5.2,B\\4.3,5.0,B\end{quote}
+Use \emph{--skip-header 1} for a header, \emph{--label-column 0} for labels in the first column, and \emph{--delimiter ";"} for a different separator. At least two rows per class are required for class support in training and test. Prepare missing values and categories beforehand. The generic loader does not automatically standardize features; learned transformations must use training data only.
+
+\emph{decimals} controls resolution, not normalization. Encoded values and distances must fit implementation limits. Above 4,096 training nodes, explicitly raise \emph{SearchConfig.max\_\allowbreak{}index\_\allowbreak{}qubits} through the API; this is a simulator guard, not a universal hardware limit.
+
+\subsection{Notebook and Python API}
+The executable example is \emph{notebooks/\allowbreak{}qopf\_\allowbreak{}coordinate.ipynb}. It loads Iris and Wine, explicitly creates \emph{X\_\allowbreak{}train}, \emph{y\_\allowbreak{}train}, \emph{X\_\allowbreak{}test}, and \emph{y\_\allowbreak{}test}, fits, and checks classical OPF. For practicality, its default performs one new split per dataset. A clearly identified cell reads the previously recorded ten-split evidence from disk. The synthetic section runs five classes at $30\times4$, $60\times4$, and $60\times6$.
+\begin{quote}\small\raggedright
+{\fontfamily{lmr}\selectfont .venv/bin/python -m pip install -e '.[notebooks]'}
+\end{quote}
+\begin{quote}\small\raggedright
+{\fontfamily{lmr}\selectfont .venv/bin/python -m experiments.execute\_notebook} \textbackslash{}\\
+{\fontfamily{lmr}\selectfont -{}-results results/my\_coordinate\_notebook}
+\end{quote}
+
+Select the project Python kernel in Jupyter or VS Code. A Linux/WSL virtual environment is not a Windows executable: use the WSL window or create a separate Windows environment. The supplied native executor uses g++ and a Linux library; the original Python interpreter remains available with the same semantics and potentially much longer runtimes.
+
+The notebook uses \emph{native\_\allowbreak{}distance\_\allowbreak{}backend}; inside that context, \emph{OPFClassifier(...).fit(X\_\allowbreak{}train,\allowbreak{}y\_\allowbreak{}train)} uses compiled interpretation. Exiting restores the Python default. Use \emph{predict(X\_\allowbreak{}test)}, \emph{score(X\_\allowbreak{}test,\allowbreak{}y\_\allowbreak{}test)}, and \emph{save}/\emph{load}. Wine's external standardization parameters must be saved separately from the model.
+
+\subsection{Artifacts and interpretation}
+Outputs include NPZ models, indices, external transformations, trajectories, predictions and metrics. The generic CSV evaluator also exports MST edges, prototypes, confusion matrices and aggregate tables. Prediction computes one distance vector per query without storing all query distances together.
+
+Interpreting the results requires separating the predicted cost on an ideal quantum computer from the work performed by the computer that simulates it. We report four measures below; later sections explain the search and circuits in detail.
+\begin{itemize}
+\item[$\bullet$] \textbf{Theoretical query indicator (query\_\allowbreak{}proxy).} In each round, a node $s$ attempts to improve the costs of other nodes. If $k_s$ nodes admit an improvement, we compute $\sqrt{N(k_s+1)}$ and sum over all rounds. This indicates the expected scale of quantum search, omitting constants and error-control factors; it is not an exact count of executed calls. The $+1$ accounts for searching even when there are no improvements, including the final search for any remaining target.
+\item[$\bullet$] \textbf{Executed phase-oracle calls.} We count how often the simulation performs the operation that changes the sign of amplitudes associated with improving candidates. Search may repeat attempts, and this count depends on random choices and error control.
+\item[$\bullet$] \textbf{Gate applications.} One oracle call contains several operations, including distance arithmetic and comparisons. Counting calls therefore differs from counting gates. The \emph{distance\_\allowbreak{}gate\_\allowbreak{}applications} field specifically counts distance-arithmetic gates and their uncomputation.
+\item[$\bullet$] \textbf{Classical work for simulated memory reads.} To reproduce a QRAM read, the simulator processes the states represented in computer memory. If one read involves 128 represented states, we record one ideal QRAM read and 128 accesses to those states during simulation. The latter are not quantum queries.
+\end{itemize}
+For the complete-graph classical OPF reference, conquest examines $N$ positions in each of $N$ rounds, giving $N^2$ examined positions. The number of computed distances can be smaller because some positions are rejected before distance evaluation. The reference computes distances as needed rather than building a full matrix. All reported timings for the reference and simulator are CPU measurements; they are not QPU execution times.
+\begin{center}\includegraphics[width=\linewidth]{figures/pipeline_en.pdf}\end{center}
+{\small\textbf{Delivered flow.} Features and costs feed search; the oracle computes distance by gates. Measurements drive classical updates and the trained forest supports classical prediction.}
+
+\clearpage
+\section{Classical OPF: algorithm and complexity}\label{sec:3}
+Before following the circuit, it helps to understand the problem it solves. In supervised OPF, some training samples serve as starting points, called prototypes. Other samples inherit a prototype label through paths in the graph. Conquest describes this propagation: discovering a better path to a sample places it in the tree rooted at the prototype that originated that path. The algorithm compares path costs rather than estimating a class probability.
+
+Imagine two groups of samples belonging to different classes. We want propagation to follow short connections within a group and avoid crossing a very long connection to reach the other. The minimax criterion formalizes this idea by evaluating a path through its worst connection. We first define that cost, then locate the scan that quantum search replaces.
+
+Let $N$ denote the number of training samples, $x_t\in\mathbb R^d$ their feature vectors, and $S$ the prototypes. The implementation uses squared Euclidean weights,
+\begin{equation}
+w(s,t)=\sum_{j=1}^{d}(x_{sj}-x_{tj})^2.
+\end{equation}
+Squaring Euclidean distance preserves edge ordering and minimax comparisons, so no square-root circuit is needed. A path costs its largest edge weight; OPF minimizes this bottleneck cost~\cite{opf}.
+
+Prototypes are the endpoints of MST edges connecting different training labels. The current implementation uses classical Prim; quantum MST approaches could also be considered~\cite{heiligman,dcmst}, subject to their respective limitations. Prim retains zero-weight edges, resolves ties deterministically, and uses training data only. A single-class dataset uses node zero. The subsequent conquest is shown below. $C(t)$ is the current path cost, $P(t)$ the predecessor, $L(t)$ the assigned label, and $Q$ a minimum-priority queue.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}r X@{}}
+\toprule
+\multicolumn{2}{l}{\textbf{Classical OPF conquest; highlighted scan is the target of acceleration}}\\
+\midrule
+1 & For each non-prototype $t$, set $C(t)\gets+\infty$.\\
+2 & For each prototype $s$:\\
+3 & \quad Set $C(s)\gets0$, $P(s)\gets\mathrm{nil}$, $L(s)\gets y_s$; insert $s$ into $Q$.\\
+4 & While $Q$ is not empty:\\
+5 & \quad Remove a node $s$ of minimum cost from $Q$.\\
+\rowcolor{quantum}6 & \quad For each $t\ne s$ such that $C(t)>C(s)$:\\
+\rowcolor{quantum}7 & \qquad Compute $c\gets\max\{C(s),w(s,t)\}$.\\
+\rowcolor{quantum}8 & \qquad If $c<C(t)$:\\
+9 & \qquad\quad If $t$ is already in $Q$, remove its previous entry.\\
+10 & \qquad\quad Set $P(t)\gets s$, $L(t)\gets L(s)$ and $C(t)\gets c$.\\
+11 & \qquad\quad Insert $t$ into $Q$ with its new cost.\\
+\bottomrule
+\end{tabularx}\end{center}
+
+
+\heading{Reading the path cost numerically}
+For a path $\pi=(v_0,\ldots,v_m)$ from a prototype, $f_{\max}(\pi)=\max_{1\le j\le m}w(v_{j-1},v_j)$; OPF seeks the smallest such value among paths from prototypes. With coordinates 0,1,2, the direct edge $0\rightarrow2$ costs 4, while $0\rightarrow1\rightarrow2$ has weights 1 and 1 and costs only 1. A longer path can therefore be better. The node inherits the winning prototype's label through its predecessor; its path cost is neither a class probability nor ordinary total path length.
+
+\heading{What happens when one node tries to conquer another?}
+Suppose the known path to $s$ has cost $C(s)=2$, and reaching $t$ from $s$ adds an edge with weight $w(s,t)=5$. The new path costs $\max\{2,5\}=5$. If $t$ currently costs 7, this improves its path: its cost becomes 5, its predecessor becomes $s$, and its label becomes the label of $s$. If $t$ already costs 4, nothing changes.
+
+The queue $Q$ decides which node may conquer next. Removing the minimum-cost node selects one source $s$; the inner scan tests possible targets $t$. It is this second task that we seek to accelerate: many targets may be tested while only a few improve.
+
+\heading{What costs quadratic work?}
+On a complete graph, a straightforward conquest scans $N$ positions in each of $N$ source rounds: $N^2$ positions. The current-cost filter can reject a target before computing a distance. Distinguish positions, distance evaluations and successful updates: they are different counters. On-demand squared distances cost $O(d)$ arithmetic per evaluated pair; a materialized matrix costs $O(N^2d)$ preparation and $O(N^2)$ storage.
+
+The reference Prim MST evaluates $N(N-1)/2$ pairs with on-demand distances; it also has quadratic work at fixed dimension, even without storing a matrix. Queue operations can add $O((N+U)\log N)$ work for $U$ successful improvements in a conventional heap implementation. Thus ``quadratic'' describes the dense scanning/distance component, with additional data-structure factors to be charged separately, not a claim that every full implementation has exactly $N^2$ elementary instructions.
+
+Prediction attaches a query to the trained node minimizing $\max\{C(s),w(s,x)\}$, using processing order for ties. It remains classical, costing $O(Nd)$ per query in this implementation. The present quantum proposal specifically targets the conquest scan; a full training speedup additionally requires efficient prototype selection.
+\clearpage
+\section{Grover search: from phases to a measured target}\label{sec:4}
+The classical algorithm asks one target at a time whether conquest would improve its cost. Grover reorganizes that search when the same question can be implemented as a reversible quantum operation. To understand it, separate three actions: prepare a superposition, mark the targets that satisfy the condition, and turn that mark into a higher probability of finding them.
+
+\heading{Addresses in superposition and amplitudes}
+Two qubits have four address states: $\ket{00},\ket{01},\ket{10},\ket{11}$. A search state is a linear combination of these states. Each coefficient is an amplitude; its squared magnitude gives the probability of observing that address. Applying H to each initially zero qubit gives
+\[
+H^{\otimes2}\ket{00}=\frac12(\ket{00}+\ket{01}+\ket{10}+\ket{11}).
+\]
+Each address has probability $|1/2|^2=1/4$. Measurement returns one address, not a list of all terms in the superposition.
+
+\heading{Why does changing a phase help?}
+Suppose only address $2=10_2$ satisfies the condition. The oracle $O_f$ recognizes this condition and multiplies the corresponding amplitude by $-1$:
+\[
+\frac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})
+\xrightarrow{O_f}\frac12(\ket{00}+\ket{01}-\ket{10}+\ket{11}).
+\]
+All probabilities are still $1/4$, since $|-1/2|^2=1/4$. A second operation, diffusion, makes the amplitudes interfere. For real amplitudes, it replaces each $a_t$ by $2\bar a-a_t$, where $\bar a$ is their mean. After marking, $\bar a=(1/2+1/2-1/2+1/2)/4=1/4$. Each unmarked amplitude becomes $2(1/4)-1/2=0$; the marked one becomes $2(1/4)-(-1/2)=1$. The resulting state is $\ket{10}$, so measurement returns 2 with certainty in this ideal example.
+
+\heading{The rule for a general number of targets}
+A search oracle answers a yes/no condition for an address $t$: $f(t)=1$ if it is marked. Let $q=\max\{1,\lceil\log_2N\rceil\}$ and $L=2^q$. Hadamards prepare $\ket u=L^{-1/2}\sum_{t=0}^{L-1}\ket t$. Padded addresses $t\ge N$ are never marked. A phase oracle changes relative signs: $O_f\ket t=(-1)^{f(t)}\ket t$. A measured uniform state still gives a mark with probability only $k/L$; phase marking alone does not change address probabilities.
+
+Grover~\cite{grover} combines marking with diffusion:
+\begin{equation}D=2\ket u\langle u|-I,\quad G=DO_f,\quad\ket{\psi_j}=G^j\ket u.\end{equation}
+For real amplitudes, diffusion sends $a_t$ to $2\bar a-a_t$, where $\bar a$ is their mean. Marked amplitudes reinforce by interference. With $k>0$ marks and $\sin^2\theta=k/L$, the success probability after $j$ iterations is $\sin^2((2j+1)\theta)$. A suitable number is on the scale $\sqrt{L/k}$. In particular a unique mark can be found with $O(\sqrt N)$ oracle queries rather than a classical unstructured $O(N)$ search.
+
+For four addresses with only target 2 marked, amplitudes evolve as
+\[ (1/2,1/2,1/2,1/2)\xrightarrow{O_f}(1/2,1/2,-1/2,1/2)\xrightarrow D(0,0,1,0).\]
+Measurement now returns target 2 with unit ideal probability. This example illustrates amplification; the later full round shows the actual gates and cleanup. If $k$ is unknown, the controller cannot simply assume this favorable iteration count. More iterations can overshoot and reduce success.
+
+A query is one invocation of the entire phase oracle, not one elementary gate. Reversible arithmetic, memory access, diffusion, preparation and repetitions have costs. A reduction in queries becomes a runtime improvement only when these costs are also favorable.
+\heading{Why work registers must be cleared}
+The actual oracle reads costs and may calculate a distance before deciding the phase. We therefore use $\ket t\ket{0}_{\rm work}$, with several initially zero work qubits in the second factor. After marking, these calculations are reversed, leaving $(-1)^{f(t)}\ket t\ket{0}_{\rm work}$. The work registers no longer distinguish the targets, allowing diffusion to act on addresses alone. Information is not discarded by measurement: the circuit applies its own inverse operations.
+
+\clearpage
+\section{Unknown-count search and enumeration: BBHT}\label{sec:5}
+In the previous example we knew that exactly one target existed and one iteration sufficed. During conquest we do not know how many targets improve. Finding that count with a classical scan first would defeat the purpose of replacing the scan. Always choosing many iterations also fails: Grover is a rotation, and continuing beyond the appropriate point can reduce success probability again.
+
+The adopted solution varies the length of each attempt. A window is simply the range of iteration counts from which we draw. A size-4 window allows 0, 1, 2, or 3 iterations; each attempt starts again from the uniform state. Increasing the window allows the appropriate scale to be reached without knowing the solution count. This is the principle of the procedure below.
+
+\heading{BBHT-style randomized iteration windows, step by step}
+BBHT stands for Boyer, Brassard, H{\o}yer and Tapp~\cite{bbht}. It searches for a solution without knowing the number of solutions beforehand. Our implementation uses an integer-window variant and repeats the search to enumerate targets whose costs can improve.
+
+Let $L=2^q$ be the address-register search space, including padding. The growth factor is $\lambda=8/7$ and the maximum window is $M=\lceil\sqrt L\rceil$:
+\begin{enumerate}
+\item Initialize $m=1$ and draw an integer $j$ uniformly from $\{0,\ldots,m-1\}$.
+\item Prepare a fresh uniform state, apply $j$ Grover iterations, measure an address and classically verify that candidate.
+\item On success, record the address and exclude it from further marking in this conquest round. Restart the search for another target with $m=1$.
+\item On failure, set $m\leftarrow\min\{\lceil\lambda m\rceil,M\}$ and try again, subject to the capped-window failure limit described below.
+\end{enumerate}
+For $m=4$, the possible iteration counts are 0, 1, 2 and 3. Randomness selects the classical circuit length; every attempt starts from a fresh uniform state and ends in measurement. Increasing the window explores longer circuits without first counting the solutions.
+
+Original BBHT returns after finding one solution. QOPF adds repeated search with exclusion to recover every improving target. A failed attempt does not establish that no solutions remain, so we also bound failed trials at the maximum window to control premature termination.
+
+\heading{Why keep an integer window?}
+In the original algorithm, $m$ may be real: update $m\leftarrow\min\{\lambda m,\sqrt L\}$ and draw an integer $0\le j<m$, giving $\lceil m\rceil$ choices. Keeping $m$ integer directly represents the number of choices used by the random sampler. Rounding after each update also changes the schedule, so it is an implementation variant, not a requirement of Grover search. The paper illustrates $\lambda=6/5$ and allows $1<\lambda<4/3$; our default $8/7$ lies in that interval.
+
+With the same $\lambda=8/7$ and error budget, comparison on the 210 scaling traces favored integer windows: expected phase calls decreased by 1.11--4.31\% per trace, with 2.44--2.73\% reductions at $N=100000$. This supports the choice for this protocol, without establishing superiority for every individual search. Testing $\lambda=6/5$ reduced counts further; $8/7$ is not claimed to be optimal. The scaling section explains how expectations were calculated.
+
+\heading{When is it safe to stop?}
+At the capped window, ideal nonempty searches have success probability at least $1/4$. Therefore $n_{\rm rep}$ consecutive failed trials have probability at most $(3/4)^{n_{\rm rep}}$ if a mark still exists. For global error target $\delta$, the implemented stopping budget is
+\begin{equation}
+n_{\rm rep}=\left\lceil\frac{\log(N(N+1)/\delta)}{\log(4/3)}\right\rceil.
+\end{equation}
+It follows from requiring $(3/4)^{n_{\rm rep}}\le\delta/[N(N+1)]$ and a union bound over at most $N(N+1)$ search episodes. This budget is conservative: there are at most $N$ source rounds, each allowing up to $N$ successful searches followed by one final search to establish that no targets remain. This gives $N(N+1)$ episodes. Since a source cannot conquer itself, the tighter bound $N^2$ would suffice; we retain $N(N+1)$ as a conservative margin. Each episode can involve several state preparations, Grover attempts and measurements. Consecutive failures are counted only once $m=M$. This is a classical counter, not the distance register. For $N=4$ and $\delta=10^{-3}$, $M=2$ and $n_{\rm rep}=35$. The number is conservative and accounts only for premature stopping under ideal operations, not noise or encoding error. The controller never receives the true mark count.
+
+
+\heading{Finding one item versus enumerating all of them}
+BBHT supplies the unknown-count search primitive. To enumerate, verify and exclude each measured item, then restart. If $k$ items exist, the remaining counts are $k,k-1,\ldots,1$. Ideal search work sums as
+\[\sum_{r=1}^k O(\sqrt{N/r})=O(\sqrt{Nk}).\]
+This is an expected asymptotic query scale for the search strategy, not a deterministic cap on every random execution. The sum follows from $\sum_{r=1}^k r^{-1/2}=O(\sqrt k)$. Empty-set detection costs additional work; global reliability adds logarithmic factors. Thus recovering all outputs is not a single $O(\sqrt N)$ search and is not a simultaneous write to all memory cells. Output verification and $k$ writes must also be counted.
+
+The measured candidate is checked classically for success or failure. As shown in Section~\ref{sec:7}, including these checks in the experimental operation counts preserves the observed empirical subquadratic trend.
+
+\clearpage
+\section{Classical OPF and the quantum replacement}\label{sec:6}
+We can now connect search to OPF. The classical queue still selects the source $s$. Only then do we prepare the superposition of possible targets $t$. Thus $s$ is a fixed circuit parameter for that round, while $t$ is the quantum address searched by Grover. Marking answers the question: ``would reaching this target through $s$ improve its cost?'' The answer is true or false, written as 1 or 0 in the equations.
+
+Take $C(s)=2$ and a target with $C(t)=7$. If the distance is 5, both $2<7$ and $5<7$ hold, so the target is marked. If the distance is 8, the second comparison fails. We need not first construct the maximum in another register: $\max\{a,b\}<c$ holds precisely when $a<c$ and $b<c$. After retrieving the address, the classical update computes and writes its new cost.
+
+For a fixed source $s$, quantum search identifies the targets satisfying
+\begin{equation}
+f_s(t)=1\quad\Longleftrightarrow\quad
+ t\ne s,\quad C(t)>C(s),\quad w(s,t)<C(t).
+\label{eq:test}
+\end{equation}
+The last two inequalities are equivalent to $\max\{C(s),w(s,t)\}<C(t)$. The Boolean function $f_s$ simply returns one when a target improves and zero otherwise. 
+
+Costs remain fixed during one source's enumeration. The measured targets are sorted by index, then updated classically in the reference scan order. This preserves FIFO order among equal-cost queue entries, conditional on complete enumeration, matching the classical OPF tie policy. A heap with stale entries implements queue replacement. The oracle includes the decision in line 8; predecessor, label, cost and queue writes remain classical.
+
+Prediction is also classical: a new sample $x$ receives the label of a training node minimizing the attachment cost:
+\[\max\{C(s),w(s,x)\}.\] Ties follow the training processing order. QOPF aims to reduce training search work, not improve the accuracy of an otherwise identical forest.
+\heading{Expected advantage per round and over the whole conquest}
+Let $k_s$ be the number of improvements in source round $s$. The classical scan examines $N$ positions to identify these improvements. In the quantum strategy, we search for one target at a time and exclude each returned address from subsequent marking. While targets remain, enumeration has an expected cost of $O(\sqrt{Nk_s})$ phase-oracle calls, already including attempts whose measurements do not return a solution.
+
+Since the controller does not know $k_s$, it must also decide when to stop searching. Once the window reaches its maximum $M=\lceil\sqrt{L}\rceil$, each attempt samples $j$ uniformly from $\{0,\ldots,M-1\}$ and executes $j$ Grover iterations. It therefore uses $(M-1)/2=O(\sqrt{N})$ phase-oracle calls on average, since the number of addresses satisfies $L=\Theta(N)$. Once no targets remain, all attempts fail and the controller ends the episode after $n_{\rm rep}$ consecutive failures at the maximum window. This procedure adds an expected cost of $O(\sqrt{N}\,n_{\rm rep})$, which also absorbs window growth in the final search.
+
+Thus, for a fixed improvement profile and under ideal operations, the expected number of phase-oracle calls per round satisfies
+\begin{equation}
+Q_{\phi,s}=O\!\left(\sqrt{Nk_s}+\sqrt{N}\,n_{\rm rep}\right).
+\end{equation}
+The first term corresponds to target retrieval; the second makes explicit the cost of ending enumeration without knowing the target count. This second term remains even when $k_s=0$.
+
+To locate conquest complexity, we analyze both its lower and upper bounds. Here we consider the fixed improvement profile used in the experimental analysis, with $N$ rounds and complete enumerations. Each round ends with a search with no targets remaining. In this final search, the controller executes $n_{\rm rep}$ unsuccessful attempts at the maximum window, each using $(M-1)/2=\Theta(\sqrt{N})$ expected phase-oracle calls. Terminating the $N$ enumerations alone therefore requires
+\begin{equation}
+Q_\phi=\Omega\!\left(N^{3/2}n_{\rm rep}\right).
+\end{equation}
+
+To obtain the upper bound, we add the work of finding targets to the termination work:
+\begin{equation}
+Q_\phi=O\!\left(\sqrt{N}\sum_s\sqrt{k_s}+N^{3/2}n_{\rm rep}\right).
+\end{equation}
+Defining $U=\sum_s k_s$, Cauchy--Schwarz gives
+\[
+\left(\sum_s\sqrt{k_s}\right)^2
+\le\left(\sum_s1^2\right)\left(\sum_s k_s\right)=NU.
+\]
+Hence,
+\begin{equation}
+Q_\phi=O\!\left(N\sqrt{U}+N^{3/2}n_{\rm rep}\right).
+\end{equation}
+Together, these results show that there are positive constants $c$ and $C$, independent of $N$, such that, for sufficiently large $N$,
+\begin{equation}
+c\,N^{3/2}n_{\rm rep}\le Q_\phi\le C\!\left(N\sqrt{U}+N^{3/2}n_{\rm rep}\right).
+\end{equation}
+
+For fixed global error target $\delta$, $n_{\rm rep}=\Theta(\log N)$. Thus the minimum cost imposed by enumeration termination is $\Theta(N^{3/2}\log N)$. If $U=O(N^{2-\epsilon})$ for some $\epsilon>0$, we obtain
+\[
+Q_\phi=O\!\left(N^{2-\epsilon/2}+N^{3/2}\log N\right),
+\]
+which is subquadratic. The strategy can therefore exhibit growth between the $N^{3/2}$ scale, up to logarithmic factors, and the quadratic scale, depending on the improvement pattern. If a constant fraction of rounds improves $\Theta(N)$ targets, enumeration retains quadratic scaling.
+
+These bounds characterize the expected number of phase-oracle calls in the ideal enumeration model. The scaling experiment investigates where the tested profiles lie within this interval, also accounting for unsuccessful attempts and stopping repetitions.
+
+\clearpage
+\section{Empirical conquest scaling up to 1,000,000 nodes}\label{sec:7}
+The experiment evaluates how conquest work grows with the number of nodes. We considered three synthetic two-dimensional families, each with three classes: separated, overlapping and elongated groups. Eight dataset sizes were used: $128$, $256$, $512$, $1024$, $2048$, $10000$, $100000$ and $1000000$ nodes. Each size and family has ten runs with distinct random seeds. Thus each size contributes 30 complete conquest runs, for a total of 240 runs.
+
+To isolate conquest, each run receives one randomly selected prototype per class. Automatic MST prototype selection is not part of this experiment. We execute classical conquest and record the number of improvements $k_s$ for each source $s$, together with the total number of updates $U=\sum_s k_s$. These records support expected quantum-controller call counts on the same improvement profiles, without executing quantum circuits at these sizes.
+
+Million-node runs used a \emph{float64} GPU scan and a CPU indexed priority queue. Strict comparisons, ascending target indices and FIFO ties were preserved. Validation of saved results checked source order, update totals, predecessor/label consistency and the cost identity for every nonprototype node: $C(t)=\max\{C(P(t)),w(P(t),t)\}$. These are consistency checks; each million-node training was not independently repeated using another CPU implementation.
+
+\heading{Compared measures}
+The main quantum measure is $Q_\phi$, the expected number of phase-oracle calls made by the implemented controller. Its calculation includes random choices of Grover iteration counts, successful and unsuccessful attempts, window growth and stopping repetitions, using $\lambda=8/7$ and $\delta=10^{-3}$. The classical reference examines $N^2$ positions during conquest. Some positions are discarded before distance evaluation, so this reference does not imply $N^2$ computed distances. The comparison characterizes the growth of these measures without equating the physical cost of a phase-oracle call with that of examining one classical position.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/scaling.pdf}\end{center}
+{\small\textbf{Figure 1.} Means over ten seeds per size and family. Left: positions examined by the classical reference, $N^2$, and expected phase-oracle calls, $Q_\phi$, including unsuccessful attempts and stopping repetitions, with $\lambda=8/7$ and $\delta=10^{-3}$. Right: mean improvements per source, $U/N$. Results describe counts in the ideal model, not QPU runtimes or quantum-circuit executions with up to one million nodes.}\par
+
+\newpage
+\heading{How are expectations computed without executing billions of circuits?}
+With $r$ marked targets among $L$ addresses, define $\theta=\arcsin\sqrt{r/L}$. For an integer window $m$, we sample $j\in\{0,\ldots,m-1\}$. The mean success probability of an ideal attempt is
+\begin{equation}
+p_m(r)=\frac1m\sum_{j=0}^{m-1}\sin^2((2j+1)\theta)
+=\frac12-\frac{\sin(4m\theta)}{4m\sin(2\theta)}.
+\end{equation}
+The cases $r=0$ and $r=L$ are handled separately. Each attempt costs $(m-1)/2$ phase-oracle calls on average, plus one state preparation, measurement and classical verification. Each window's cost is weighted by its probability of being reached. At the maximum window, we use a geometric series truncated at the same $n_{\rm rep}$ as the code.
+
+Let $S(k)$ be the expected cost of a search episode with $k$ remaining targets and $f(k)$ its probability of terminating without a target. The enumeration expectation satisfies
+\[
+F(0)=S(0),\qquad F(k)=S(k)+(1-f(k))F(k-1).
+\]
+The initial condition includes the final empty search. For each recorded run we calculate $Q_\phi=\sum_s F(k_s)$. The values of $k_s$ serve only this resource analysis; they are not supplied to the classifier's oracle or controller. The recurrence also represents possible premature termination within an episode. It analyzes fixed classical profiles, without simulating alternative training trajectories following a search error.
+
+Expectations integrate over controller randomness instead of relying on a few search seeds. The probability identity was checked by direct summation and expected costs were validated using 20000 probabilistic enumerations on smaller cases. These checks use ideal Grover probabilities without executing gates in those trials.
+
+\heading{Results including all attempts and stopping repetitions}
+The table shows selected sizes; the figure and fits use all eight sizes. The ratio $N^2/Q_\phi$ compares counts: values below 1 mean more phase calls than classical positions, while values above 1 mean fewer calls. This ratio is not a runtime speedup.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Family & $N$ & $U/N$ & $Q_\phi$ & $N^2/Q_\phi$\\\midrule
+Separated & 128 & 6.69 & $4.59\times10^{4}$ & 0.36\\
+Separated & 2048 & 30.71 & $4.39\times10^{6}$ & 0.96\\
+Separated & 10000 & 75.56 & $7.43\times10^{7}$ & 1.35\\
+Separated & 100000 & 264.33 & $2.71\times10^{9}$ & 3.69\\
+Separated & 1000000 & 868.03 & $9.53\times10^{10}$ & 10.49\\
+Overlapping & 128 & 8.18 & $4.65\times10^{4}$ & 0.35\\
+Overlapping & 2048 & 33.20 & $4.40\times10^{6}$ & 0.95\\
+Overlapping & 10000 & 84.19 & $7.40\times10^{7}$ & 1.35\\
+Overlapping & 100000 & 275.72 & $2.66\times10^{9}$ & 3.76\\
+Overlapping & 1000000 & 845.94 & $9.08\times10^{10}$ & 11.02\\
+Elongated & 128 & 9.35 & $4.67\times10^{4}$ & 0.35\\
+Elongated & 2048 & 45.83 & $4.46\times10^{6}$ & 0.94\\
+Elongated & 10000 & 103.60 & $7.53\times10^{7}$ & 1.33\\
+Elongated & 100000 & 387.79 & $2.72\times10^{9}$ & 3.68\\
+Elongated & 1000000 & 1211.81 & $9.41\times10^{10}$ & 10.63\\
+\bottomrule\end{tabular}\end{center}
+
+Log--log fits of the eight means per family give the following descriptive exponents. The additional column counts one unit per classical verification of a measured candidate; it is an auxiliary count, not a conversion to physical runtime.
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Family & $Q_\phi$ exponent & Phase + checks\\\midrule
+Separated & 1.634 & 1.619\\
+Overlapping & 1.628 & 1.611\\
+Elongated & 1.631 & 1.615\\
+\bottomrule\end{tabular}\end{center}
+
+
+The fitted $Q_\phi$ exponents, between 1.628 and 1.634, indicate subquadratic growth in expected phase-oracle calls for the families and sizes studied, even after including unsuccessful attempts and stopping repetitions. As the number of nodes increases, these counts become smaller than the $N^2$ positions examined by classical conquest. Including $V$, the expected number of classical checks of measured candidates, preserves this behavior: at the largest sizes studied, adding $V$ increases counts by approximately 7--10\%, producing a small displacement of the curves on the figure's logarithmic scale. The fitted $Q_\phi+V$ exponents range from 1.611 to 1.619, retaining the evidence of subquadratic growth. This sum counts one unit per phase call and per verification without assuming equal physical costs. This behavior supports the potential of the quantum formulation to reduce the growth of search work on large datasets, where a difference in scaling may overcome the quantum procedure's additional costs. This is empirical evidence in the ideal query model, rather than a guarantee for every input; translating it into a runtime advantage depends on coherent memory access and oracle implementation costs.
+
+\heading{The contribution of final searches without targets}
+An empty search occurs when no marked targets remain, including after several improvements have been recovered. For $N=1000000$, $M=1024$ and $n_{\rm rep}=121$. Summed over $N$ complete rounds, the empty capped-window attempts alone cost an average of
+\[
+Nn_{\rm rep}(M-1)/2=6.18915\times10^{10}
+\]
+phase calls. Including earlier windows of the final search gives approximately $6.54910\times10^{10}$, or 69--72\% of the full count. Error control adds a logarithmic factor for fixed $\delta$, but its numerical cost remains substantial. This component's $N^{3/2}\log N$ scale also influences the fitted exponent of the sum; a finite fit therefore does not isolate the scaling of target retrieval alone.
+
+At one million nodes, $U/N$ ranges from 845.94 to 1211.81 improvements per source, approximately 0.085--0.121\% of addresses. Improvements thus grow in absolute number while remaining a small fraction of examined candidates. Taken together, the results provide evidence of subquadratic growth in expected calls on the tested families and sizes, even after counting failures and stopping. They establish neither this behavior for every input nor physical advantage without the memory and processing assumptions discussed later.
+
+Experiment code, per-run counts, means and fits for all eight sizes are included in the deliverables under \emph{code/experiments/} and \emph{code/results/\allowbreak{}scaling\_\allowbreak{}to\_\allowbreak{}1000000/}.
+
+\clearpage
+\section{Registers, encoding and coherent memory}\label{sec:8}
+For $N$ training nodes let $q=\max\{1,\lceil\log_2N\rceil\}$. The address register $T$ has $q$ qubits and spans $L=2^q$ addresses; extra addresses are padded and marked invalid. The source $s$, its coordinates and cost $C_s$ are classical constants during each search. Only the target address is searched in superposition.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+\toprule
+Register & Width & Contents or purpose\\
+\midrule
+$T$ & $q$ & Target address $t$.\\
+$X$ & $db$ & Target coordinates.\\
+$C$ & $p$ & Current target path cost $C_t$.\\
+$R$ & $p$ & Edge weight $w(s,t)$, read or computed.\\
+$E$ & $p$ & Temporary equality bits used by comparisons.\\
+$V,F$ & 1 each & Valid-address and previously-found flags.\\
+$A,B$ & 1 each & Flags $[C_s<C_t]$ and $[w(s,t)<C_t]$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Coordinates are nonnegative integers represented with $b$ binary digits; costs and distances use $p$ digits. The wrapper rounds at a fixed decimal resolution, then applies a training-only translation. The largest $p$-bit value, $2^p-1$, represents infinity; finite distances must be smaller. Squared Euclidean weights preserve minimax ordering and avoid a square-root operation. Rounding arbitrary real-valued data can change the forest; the one-decimal Iris data are encoded exactly by multiplying by ten.
+
+A coherent memory read is a reversible XOR operation,
+\begin{equation}
+U_M\ket t\ket z=\ket t\ket{z\oplus M_s[t]}.
+\label{eq:memory}
+\end{equation}
+where $M_s[t]$ is the QRAM content at address $t$.
+For zero payload registers, it correlates each address with its own record, without measuring that address. We read $M_s[t]=(x_t,C_t,V_t,F_t)$. Invalid addresses load zero payload. Coordinates remain fixed, costs remain frozen throughout one enumeration, and only found flags change between separate search attempts.
+
+Because XOR is self-inverse, $U_M^\dagger=U_M$ for unchanged contents. This permits a second read to clear the loaded registers. It does not erase the data stored in memory. Initialization loads input coordinates and current costs, initially zero at prototypes and infinity elsewhere; it does not require the final OPF solution. Initialization requires $O(Nd)$ input values and $O(N)$ costs.
+
+\heading{Correspondence with the code}
+\emph{SparseLayout} assigns little-endian register offsets. \emph{IdealMemory.read} performs Eq.~\eqref{eq:memory} on complete basis labels; amplitudes are unchanged by the read. Costs and seen flags are persistent host arrays implementing this ideal operation. This specifies how a quantum memory would be used; it does not model physical memory cells or a routing network.
+
+
+The found flag records an index already measured and verified during this source's enumeration. An address occurring as a branch in the superposition is not yet a returned result. The next worked round follows all four branches, including their reading and cleanup.
+\clearpage
+\section{Oracle with reversible distance computation}\label{sec:9}
+The coherent feature and cost read is
+\begin{equation}
+U_M^{(X)}:\ \ket t\ket0_X\ket0_C\ket0_R\ket0_E\ket{0000}
+\longmapsto
+\ket t\ket{x_t}\ket{C_t}\ket0_R\ket0_E\ket{V_t,F_t,0,0}.
+\end{equation}
+For the classical source coordinates $x_s$, the distance operator is a modular addition:
+\begin{equation}
+U_{\Delta,s}\ket{x_t}\ket r_R
+=\ket{x_t}\ket{r+w(s,t)\bmod 2^p}_R.
+\label{eq:dist}
+\end{equation}
+The register starts at $r=0$. The inverse subtracts the same value, so the operation is reversible even though distance itself is not an invertible function of coordinates. Retaining $x_t$ is essential.
+
+The complete oracle is
+\begin{equation}
+O_s^{(X)}=(U_M^{(X)})^\dagger U_{\Delta,s}^\dagger
+ U_{\rm cmp}^\dagger\Phi U_{\rm cmp}U_{\Delta,s}U_M^{(X)}.
+\label{eq:ox}
+\end{equation}
+Here $U_{\rm cmp}$ is the reversible comparison operator implementing Eq.~\eqref{eq:test}: $C_s<C_t$ and $R<C_t$, with a valid, unseen address. R is computed from coordinates.
+\clearpage
+\section{From binary numbers to oracle gates: a step-by-step construction}\label{sec:10}
+
+So far, transformations such as $\ket x\ket0\mapsto\ket x\ket{(x-a)^2}$ have specified the desired result, without explaining how to obtain it. We now open those blocks: represent numbers in qubits, build addition, use additions to calculate distance, then construct comparisons and phase marking. Small examples let us follow each gate. The same rules generate the gate lists executed by the code.
+
+\subsection{How a register represents a number}
+A register is a group of qubits used together. Four qubits encode integers from 0 to 15 in binary:
+\[
+\ket r=\ket{r_3r_2r_1r_0},\qquad r=8r_3+4r_2+2r_1+r_0,\quad r_i\in\{0,1\}.
+\]
+For example, $\ket{0111}$ represents $0\cdot8+1\cdot4+1\cdot2+1=7$. The least significant bit $r_0$ has weight one; the most significant bit $r_3$ has weight eight. We call this a four-bit word. This term simply specifies how many qubits encode a number.
+
+Code tuples list qubits in increasing weight order, $(r_0,r_1,r_2,r_3)$. Equations and bit strings display the most significant bit on the left, $r_3r_2r_1r_0$. Thus tuple position zero corresponds to the rightmost bit of $\ket{0111}$. Keeping this convention prevents reading the same string as a different integer.
+
+\heading{Binary addition and carries}
+In base two, $0+1=1$ and $1+1=10_2$. The latter writes zero at the current position and carries one to the next. Consequently $0111+0001=1000$: the three trailing ones become zeros and the carry reaches the weight-eight bit. We implement this behavior without measurement or erasure.
+
+\heading{What does modulo 16 mean?}
+Four qubits have only 16 possible bit strings. Addition modulo $2^4=16$ keeps the four least significant bits:
+\[
+7+1\equiv8\pmod{16},\quad15+1\equiv0\pmod{16},\quad2-5\equiv13\pmod{16}.
+\]
+This behaves like a counter returning to zero after 15. Constant addition is
+\[
+\mathrm{ADD}_{\kappa}\ket r=\ket{(r+\kappa)\bmod16}.
+\]
+It permutes the 16 strings without merging inputs: subtracting the same constant recovers the input. This reversibility allows implementation by unitary gates. For $p$ qubits, replace 16 by $2^p$.
+
+For a final distance, however, we must not confuse 17 with 1. We choose $p$ large enough to hold every valid distance. In this project, $2^p-1$ is reserved for infinite costs; finite values remain below it. Intermediate calculations may wrap around the modular counter as long as the true final value fits. Reducing after every addition gives the same residue as reducing the final sum once.
+
+\subsection{The elementary gates used here}
+X exchanges 0 and 1. Writing $\oplus$ for addition modulo two (XOR), $X\ket z=\ket{z\oplus1}$. CNOT applies X to its target only when its control is 1:
+\[
+\mathrm{CNOT}(u\!\to\!v)\ket{u,v}=\ket{u,v\oplus u}.
+\]
+Toffoli, also called CCX, has two controls. MCX extends this to any number:
+\[
+\mathrm{MCX}(u_1,\ldots,u_m\!\to\!v)\ket{u_1,\ldots,u_m,v}
+=\ket{u_1,\ldots,u_m,v\oplus\textstyle\prod_{j=1}^m u_j}.
+\]
+MCX toggles its target only when all controls are 1. With one control it is CNOT; with two it is Toffoli. Calling it one gate is a logical description convention: many-control MCX operations require decomposition into processor-supported gates, with additional cost.
+
+To control on $u=0$, apply $X(u)$ before and after a block controlled on $u$. The original zero becomes one during the block, and the second X restores it. In chronological order,
+\[
+X(u)\ \longrightarrow\ \mathrm{CNOT}(u\!\to\!v)\ \longrightarrow\ X(u).
+\]
+This toggles $v$ if the original $u$ was zero. The same X pairs implement zero controls inside an MCX.
+
+\subsection{Building modular addition with X, CNOT, and MCX}
+\heading{Adding one to four qubits}
+Adding one always changes $r_0$. Bit $r_1$ changes if the original $r_0$ was 1; $r_2$ changes if $r_1r_0=11$; $r_3$ changes if $r_2r_1r_0=111$. These conditions must be read before those lower bits change. We therefore execute gates from the most significant bit down:
+\begin{align*}
+&\mathrm{MCX}(r_0,r_1,r_2\to r_3),\\
+&\mathrm{CCX}(r_0,r_1\to r_2),\\
+&\mathrm{CNOT}(r_0\to r_1),\\
+&X(r_0).
+\end{align*}
+For the state seven, written as 0111 in binary, we can follow each action:
+\begin{center}\begin{tabular}{lll}\toprule
+Previous state & Gate & Next state\\\midrule
+$\ket{0111}$ & $\mathrm{MCX}(r_0,r_1,r_2\to r_3)$ & $\ket{1111}$\\
+$\ket{1111}$ & $\mathrm{CCX}(r_0,r_1\to r_2)$ & $\ket{1011}$\\
+$\ket{1011}$ & $\mathrm{CNOT}(r_0\to r_1)$ & $\ket{1001}$\\
+$\ket{1001}$ & $X(r_0)$ & $\ket{1000}$\\\bottomrule
+\end{tabular}\end{center}
+Intermediate states 15, 11, and 9 are reversible circuit steps, not measured partial answers. The whole block gives $7+1=8$. Starting instead at $\ket{1111}$, the same sequence finishes at $\ket{0000}$, implementing modular wraparound.
+
+\begin{center}\includegraphics[width=.86\linewidth]{figures/increment_en.pdf}\end{center}
+{\small Each horizontal line is a qubit. Filled dots are controls requiring 1; a circle with a plus sign is a controlled-X target. Read gates from left to right, with no intermediate measurement.}
+
+\heading{Adding a power of two}
+Adding 4, or $2^2$, leaves $r_0$ and $r_1$ unchanged. A carry can only propagate from $r_2$ to $r_3$:
+\[
+\mathrm{ADD}_4:\quad\mathrm{CNOT}(r_2\to r_3)\ \longrightarrow\ X(r_2).
+\]
+For example, $\ket{0011}\to\ket{0011}\to\ket{0111}$: control $r_2=0$ prevents the first gate acting; the second adds four. To add $2^h$ in $p$ bits, apply, in decreasing order from $\ell=p-1$ to $h+1$,
+\[
+\mathrm{MCX}(r_h,\ldots,r_{\ell-1}\to r_\ell),\qquad\mbox{then }X(r_h).
+\]
+A single control means CNOT. The function \emph{add\_\allowbreak{}constant} implements this carry rule. It is defined in the module \emph{qopf/\allowbreak{}feature\_\allowbreak{}arithmetic.py}.
+
+\heading{Arbitrary constants and controlled addition}
+Decompose a constant into powers of two: $5=1+4$, so addition by five executes $\mathrm{ADD}_1$ then $\mathrm{ADD}_4$. Negative constants are first reduced modulo 16: adding $-5$ means adding 11, or $1+2+8$. No separate signed-number register stores $-5$.
+
+To add only when qubit $x$ is 1, append $x$ to the controls of every gate in the block. Controlled $\mathrm{ADD}_1$ becomes
+\begin{align*}
+&\mathrm{MCX}(x,r_0,r_1,r_2\to r_3),\\
+&\mathrm{MCX}(x,r_0,r_1\to r_2),\\
+&\mathrm{CCX}(x,r_0\to r_1),\\
+&\mathrm{CNOT}(x\to r_0).
+\end{align*}
+If $x=0$, none of these gates changes R. If $x=1$, they add one. To control on $x_0x_1=1$, append both controls to every gate. Neither control is measured or changed. On a superposition, linearity gives
+\[
+\frac{\ket0+\ket1}{\sqrt2}\ket{0111}
+\longmapsto\frac{\ket0\ket{0111}+\ket1\ket{1000}}{\sqrt2}.
+\]
+Each branch thus receives the appropriate addition without the circuit classically discovering which branch is present.
+
+\subsection{Operator 1: calculating distance using these additions}
+\heading{Start with one small coordinate}
+Let a two-bit coordinate be $x=2x_1+x_0$, and let the source coordinate be the classical constant $a=3$. We calculate $(x-3)^2$ in an initially zero four-bit accumulator R. Expanding and using $x_i^2=x_i$ for bits gives
+\[
+(2x_1+x_0-3)^2=9-8x_1-5x_0+4x_0x_1.
+\]
+The square has become four simple additions. No table of target distances is constructed: coordinate bits control the additions themselves. The code uses the following block order:
+\begin{center}\begin{tabular}{lll}\toprule
+Block & Condition & Added value modulo 16\\\midrule
+$\mathrm{ADD}_9$ & always & 9\\
+$\mathrm{C}_{x_0}\mathrm{ADD}_{11}$ & $x_0=1$ & $-5\equiv11$\\
+$\mathrm{C}_{x_0,x_1}\mathrm{ADD}_{4}$ & $x_0=x_1=1$ & 4\\
+$\mathrm{C}_{x_1}\mathrm{ADD}_{8}$ & $x_1=1$ & $-8\equiv8$\\\bottomrule
+\end{tabular}\end{center}
+The prefix $\mathrm C$ appends those controls to every addition gate, as constructed above. The third block, for example, is explicitly
+\[
+\mathrm{MCX}(x_0,x_1,r_2\to r_3)\ \longrightarrow\ \mathrm{CCX}(x_0,x_1\to r_2).
+\]
+The final block is just $\mathrm{CNOT}(x_1\to r_3)$: adding eight in four bits only toggles the weight-eight bit. The first is $\mathrm{ADD}_1$ followed by $X(r_3)$, since $9=1+8$. The second decomposes into controlled additions of 1, 2, and 8. All these blocks are therefore specified in X, CNOT, and MCX gates.
+
+For $x=2=10_2$, $x_0=0$ and $x_1=1$. The accumulator follows
+\[
+\ket{0000}\xrightarrow{+9}\ket{1001}
+\xrightarrow{\mbox{control }x_0=0}\ket{1001}
+\xrightarrow{\mbox{control }x_0x_1=0}\ket{1001}
+\xrightarrow{+8}\ket{0001}.
+\]
+The last step computes $9+8=17\equiv1\pmod{16}$. This residue is exactly the true distance $(2-3)^2=1$. The coordinate stays $\ket{10}$; only R changes. For all four inputs the same circuit gives
+\[
+x=0,1,2,3\quad\longmapsto\quad(x-3)^2=9,4,1,0.
+\]
+These four values check the circuit; they are not used to construct a lookup table.
+
+\heading{From one coordinate to several dimensions}
+For a general coordinate $x=\sum_{i=0}^{b-1}2^ix_i$ and constant $a$, the same expansion yields
+\begin{equation}
+(x-a)^2=a^2+\sum_i(2^{2i}-2a2^i)x_i+\sum_{i<j}2^{i+j+1}x_ix_j.
+\end{equation}
+Each term has a form already constructed: unconditional addition, addition controlled by one bit, or addition controlled by two bits. For $d$ attributes, repeat for each coordinate and accumulate in the same R. For $x_s=(3,3)$ and $x_t=(2,2)$, the accumulator follows $0\to1\to2$, since each coordinate contributes one. Loaded coordinates remain available to reverse the calculation after marking.
+
+The complete operator is
+\[
+U_{\Delta,s}\ket{x_t}\ket r_R=\ket{x_t}\ket{(r+w(s,t))\bmod2^p}_R.
+\]
+Each X and MCX is self-inverse. Executing the gate list backward therefore subtracts the distance. Starting from $\ket{x_t}\ket{w(s,t)}$ recovers $\ket{x_t}\ket0$. No per-target classical distance or multiplication generates this block: the compiler uses the constant source coordinates, register widths, and the algebraic rule above.
+
+\subsection{Operator 2: comparing numbers without destroying them}
+We need two flags: A indicates $C_s<C_t$, and B indicates $R<C_t$. A flag is a single qubit recording whether a condition holds. Its answer is written by XOR:
+\[
+U_A\ket C\ket a=\ket C\ket{a\oplus[C_s<C]},\qquad
+U_B\ket R\ket C\ket b=\ket R\ket C\ket{b\oplus[R<C]}.
+\]
+Brackets mean 1 if the inequality holds and 0 otherwise. Starting from zero, A and B receive the answers. Reapplying the same logical comparison toggles the answer again, returning the flag to zero. Compared numbers remain unchanged.
+
+\heading{Why inspect the highest differing bit?}
+Compare $R=0011_2=3$ and $C=0101_2=5$. Their weight-eight bits match. At weight four, the first difference has R equal to 0 and C equal to 1. This guarantees $R<C$ regardless of lower bits, whose total weight is only $2+1=3$. The comparator implements exactly this rule: find a position with $r_i=0,c_i=1$, requiring every higher bit to match.
+
+\heading{Preparing the auxiliary E register}
+A work qubit $e_j$ records equality at each position. Starting at $e_j=0$, apply
+\[
+X(e_j)\ \longrightarrow\ \mathrm{CNOT}(r_j\to e_j)\ \longrightarrow\ \mathrm{CNOT}(c_j\to e_j).
+\]
+This gives $e_j=1\oplus r_j\oplus c_j$: equal bits give 1 and differing bits give 0. This is the XNOR function, the negation of XOR. E stores neither a new distance nor a subtraction borrow. It temporarily stores bitwise equality to control subsequent gates.
+
+For $R=0011$ and $C=0101$, E becomes 1001: positions 3 and 0 match. Starting from $B=0$, apply these four tests; arrows within each line give chronological order:
+\begin{align*}
+i=3:&\quad X(r_3)\to\mathrm{CCX}(r_3,c_3\to B)\to X(r_3),\\
+i=2:&\quad X(r_2)\to\mathrm{MCX}(r_2,c_2,e_3\to B)\to X(r_2),\\
+i=1:&\quad X(r_1)\to\mathrm{MCX}(r_1,c_1,e_2,e_3\to B)\to X(r_1),\\
+i=0:&\quad X(r_0)\to\mathrm{MCX}(r_0,c_0,e_1,e_2,e_3\to B)\to X(r_0).
+\end{align*}
+Keeping $C=0101$ and $E=1001$ fixed, we show only registers $\ket R\ket B$ below. The values above each controlled gate give its controls at that instant:
+
+\begin{align*}
+i=3:\quad &\ket{0011}\ket0\xrightarrow{X(r_3)}\ket{1011}\ket0
+ \xrightarrow{\mathrm{CCX}:(1,0)}\ket{1011}\ket0
+ \xrightarrow{X(r_3)}\ket{0011}\ket0,\\
+i=2:\quad &\ket{0011}\ket0\xrightarrow{X(r_2)}\ket{0111}\ket0
+ \xrightarrow{\mathrm{MCX}:(1,1,1)}\ket{0111}\ket1
+ \xrightarrow{X(r_2)}\ket{0011}\ket1,\\
+i=1:\quad &\ket{0011}\ket1\xrightarrow{X(r_1)}\ket{0001}\ket1
+ \xrightarrow{\mathrm{MCX}:(0,0,0,1)}\ket{0001}\ket1
+ \xrightarrow{X(r_1)}\ket{0011}\ket1,\\
+i=0:\quad &\ket{0011}\ket1\xrightarrow{X(r_0)}\ket{0010}\ket1
+ \xrightarrow{\mathrm{MCX}:(0,1,0,0,1)}\ket{0010}\ket1
+ \xrightarrow{X(r_0)}\ket{0011}\ket1.
+\end{align*}
+
+The X pairs require the original $r_i$ to be zero. Only line $i=2$ fires: $r_2=0$, $c_2=1$, and $e_3=1$. B changes from 0 to 1. Line $i=3$ is blocked by $c_3=0$; lower lines fail their bit or higher-equality conditions. For any pair of numbers, at most one line fires, since only one position can be the first difference. XORing these conditions into B therefore cannot accidentally cancel two true tests.
+
+The four lines may also run in reverse order; the code visits $i$ in increasing order. In general,
+\[
+[R<C]=\bigoplus_{i=0}^{p-1}(1-r_i)c_i\prod_{j=i+1}^{p-1}e_j.
+\]
+After the tests, reverse E preparation: CNOT from $c_j$ to $e_j$, CNOT from $r_j$ to $e_j$, then X on $e_j$. E returns to zero, B keeps the answer, and R and C keep their values.
+
+\heading{Comparing against the classical source cost}
+Since $s$ is fixed during a round, $C_s$ is a classical constant and A can use a simpler comparator. For $C_s=3=0011_2$, $3<C$ holds if $c_3=1$, or if $c_3=0$ and $c_2=1$. The gates are
+\[
+\mathrm{CNOT}(c_3\to A),\qquad
+X(c_3)\to\mathrm{CCX}(c_3,c_2\to A)\to X(c_3).
+\]
+The cases are mutually exclusive. For $C=0101$, only the second toggles A; for $C=1000$, only the first; for $C=0011$, neither does. Code may execute case $i=2$ before case $i=3$ with the same effect.
+
+For any constant $a=C_s$,
+\[
+[a<C]=\bigoplus_{i:a_i=0}c_i\prod_{j=i+1}^{p-1}[c_j=a_j].
+\]
+Require higher-bit equality using positive controls where $a_j=1$ and X pairs where $a_j=0$. Positions with $a_i=1$ generate no test: a first difference there cannot make the constant smaller. This rule is implemented by \emph{constant\_\allowbreak{}less\_\allowbreak{}register}; the E-based comparator is \emph{register\_\allowbreak{}less\_\allowbreak{}register}, in \emph{qopf/\allowbreak{}reversible.py}.
+
+\heading{Where is the maximum candidate cost?}
+OPF accepts $c=\max\{C_s,R\}$ when $c<C_t$. This is equivalent to requiring A and B both equal to 1. For $C_s=3$, $R=3$, $C_t=5$, both flags are 1: the maximum is three and improves five. If $R=6$, B is zero and the target is not marked. The oracle thus decides improvement without storing the maximum explicitly. The updated value is written later by the classical update of retrieved addresses.
+
+\subsection{Operator 3: converting flags into a phase}
+Memory reading also prepares V for valid addresses and F for targets already found during the round. We reverse the sign only for $V=1,F=0,A=1,B=1$:
+\[
+\Phi\ket{v,f,a,b}=(-1)^{v(1-f)ab}\ket{v,f,a,b}.
+\]
+We can implement this formula without another output qubit. First, $X(F)$ converts the desired zero control into a one control. B then becomes the target of a phase operation controlled by V, F, and A. The entire sequence is
+\[
+X(F)\to H(B)\to\mathrm{MCX}(V,F,A\to B)\to H(B)\to X(F).
+\]
+\begin{center}\includegraphics[width=.86\linewidth]{figures/phase_en.pdf}\end{center}
+
+H is Hadamard. Here its role follows from $HXH=Z$, where $Z\ket0=\ket0$ and $Z\ket1=-\ket1$. With all three controls active, the central block applies $HXH=Z$ to B; otherwise it applies $HIH=I$. If B is also 1, the sign changes while its final binary value remains 1. H converts a controlled bit flip into a controlled phase flip; it does not start another search.
+
+For $\ket{V,F,A,B}=\ket{1011}$, the first X gives $\ket{1111}$. All controls are active, so the central block produces $-\ket{1111}$. The last X restores $-\ket{1011}$. If the initial state is $\ket{1111}$ instead, the first X disables the F control and there is no negative phase: an already found target is excluded.
+
+\heading{Clearing calculations while preserving marking}
+Let $U_{\rm prep}$ comprise memory reading, distance computation, and comparison. The oracle is
+\[
+O_s=U_{\rm prep}^{\dagger}\Phi U_{\rm prep}.
+\]
+Rightmost operators act first. If $U_{\rm prep}\ket t\ket0=\ket t\ket{\mathrm{data}_t}$, marking gives $(-1)^{f_s(t)}\ket t\ket{\mathrm{data}_t}$. The inverse then clears the data, leaving $(-1)^{f_s(t)}\ket t\ket0$. Linearity gives the same behavior on a superposition of addresses. This preserves useful information in the phase while returning work qubits to zero before diffusion.
+
+QRAM reading remains an ideal-memory interface; the construction above opens the processing blocks after it. The implementation and gate counts follow these explicit rules; alternative reversible arithmetic and distance-oracle designs are discussed in the literature~\cite{cuccaro,neighbours,prototypes_arithmetic}. The complete example next applies these blocks within an actual conquest round.
+\begin{center}\includegraphics[width=\linewidth]{figures/oracle_en.pdf}\end{center}
+{\small\textbf{Oracle sequence.} Read data, compute the necessary quantities, and mark phase. Then reverse the computation to clear work registers. Distance calculation and its inverse are executed on every query.}
+
+\clearpage
+\section{A complete conquest round: gates, states and classical updates}\label{sec:11}
+We now follow a complete round: remove the source from the queue, search for targets whose costs can improve, and update the forest. We use the operators constructed in Section~\ref{sec:10}; the focus here is their effect on the data and quantum states, without repeating their gate decompositions. This round uses coordinates, so the circuit calculates distances.
+
+\subsection{Forest state before the search}
+Consider four samples with coordinates $x=(0,1,2,3)$ and supplied prototypes 0 and 3, labeled $\mathrm A$ and $\mathrm B$. Supplying roots isolates conquest in this example; the complete classifier selects prototypes automatically using a classical MST. Initial costs are $(0,15,15,0)$, reserving 15 for infinity. Roots enter the queue in order 0, then 3, with FIFO tie breaking.
+
+Root 0 is processed first. It assigns costs 1 and 4 to nodes 1 and 2, both with predecessor 0 and label $\mathrm A$. Before processing 3, we therefore have:
+\begin{center}\small
+\begin{tabular}{crrrll}\toprule
+Node & Address & Coordinate & Cost & Predecessor & Label\\\midrule
+0 & 00 & 0 & 0 & nil & $\mathrm A$\\
+1 & 01 & 1 & 1 & 0 & $\mathrm A$\\
+2 & 10 & 2 & 4 & 0 & $\mathrm A$\\
+3 & 11 & 3 & 0 & nil & $\mathrm B$\\\bottomrule
+\end{tabular}\end{center}
+The logical queue, expressed as (index,cost) pairs, is $[(3,0),(1,1),(2,4)]$. We remove $s=3$: its coordinate, cost and label remain fixed at $x_s=3$, $C_s=0$ and $\mathrm B$. The remaining queue is $[(1,1),(2,4)]$. We search all four addresses; neither the source itself nor node 0 satisfies the oracle's strict improvement condition. We include all addresses because the complete uniform superposition is simpler to prepare: here it requires only two Hadamard gates.
+
+\subsection{Preparation, memory reading and improvement tests}
+We use $q=2$ address bits, $b=2$ per coordinate and $p=4$ for costs and distances. Registers $T,X,C,R,E,V,F,A,B$ occupy 20 processing qubits, excluding physical QRAM memory. The source is a classical parameter, rather than another address in superposition. Two Hadamards prepare
+\[
+\ket{\Psi_0}=\frac12\sum_{t=0}^3\ket t_T\ket{00}_X\ket{0000}_C
+\ket{0000}_R\ket{0000}_E\ket{0000}_{VFAB}.
+\]
+Coherent reading associates each address with its coordinate and cost from the previous table. All addresses are valid ($V=1$), and none has been found in this round ($F=0$). Each branch still has amplitude $+1/2$; reading memory does not measure the address.
+
+The distance operator from Section~\ref{sec:10} calculates $w(s,t)=(3-x_t)^2$. The same controlled-addition blocks act on all branches, producing $R=(9,4,1,0)$. Comparators then calculate $A=[0<C_t]$ and $B=[R<C_t]$. After these operations, the branches contain:
+\begin{center}\small
+\begin{tabular}{crrrrrrr}\toprule
+$t$ & $T$ & $X$ & $C$ & $R$ & $A$ & $B$ & $VFAB$\\\midrule
+0 & 00 & 00 & 0000 & 1001 & 0 & 0 & 1000\\
+1 & 01 & 01 & 0001 & 0100 & 1 & 0 & 1010\\
+2 & 10 & 10 & 0100 & 0001 & 1 & 1 & 1011\\
+3 & 11 & 11 & 0000 & 0000 & 0 & 0 & 1000\\\bottomrule
+\end{tabular}\end{center}
+E finishes at 0000 in every branch. For $t=2$, for example, it temporarily holds 1010 while comparing $R=0001$ with $C=0100$; the comparison block then clears it. Distance and cost remain available until phase marking.
+
+The table explains the decision: node 1 has cost 1 and would receive candidate cost 4, so it cannot improve. Node 2 has cost 4 and would receive cost 1, so it can improve. Nodes 0 and 3 have zero cost and admit no strict improvement. Only $t=2$ simultaneously satisfies $V=1$, $F=0$ and $A=B=1$.
+
+\subsection{Marking, clearing work registers and diffusion}
+Operator $\Phi$ from Section~\ref{sec:10} changes only the phase of branch $t=2$:
+\[
+\ket{\chi_2}=\ket{10}_T\ket{10}_X\ket{0100}_C\ket{0001}_R\ket{0000}_E\ket{1011}_{VFAB},
+\qquad \Phi\ket{\chi_2}=-\ket{\chi_2}.
+\]
+No cost has been updated yet. We reverse the preparation operations while retaining this negative phase. For the marked branch, clearing proceeds as follows:
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Stage & $X$ & $C$ & $R$ & $E$ & $VFAB$\\\midrule
+After phase marking & 10 & 0100 & 0001 & 0000 & 1011\\
+Undo comparisons & 10 & 0100 & 0001 & 0000 & 1000\\
+Undo distance & 10 & 0100 & 0000 & 0000 & 1000\\
+Inverse coherent read & 00 & 0000 & 0000 & 0000 & 0000\\\bottomrule
+\end{tabular}\end{center}
+The address remains 10. Inverse reading removes data from the registers while preserving memory contents. With work registers cleared in every branch, the oracle yields
+\[
+\frac12\bigl(\ket{00}+\ket{01}-\ket{10}+\ket{11}\bigr)_T\ket0_{\rm aux}.
+\]
+Diffusion from Section~\ref{sec:4} now acts only on T. Amplitudes are $(1/2,1/2,-1/2,1/2)$, with mean $1/4$. Applying $a_t\gets2\bar a-a_t$ gives $(0,0,1,0)$: one iteration concentrates all probability on $\ket{10}$.
+
+For these two qubits, a diffusion gate sequence, in chronological order, is
+\[
+H^{\otimes2}\ \to\ X^{\otimes2}\ \to\ \mathrm{CZ}\ \to\ X^{\otimes2}\ \to\ H^{\otimes2},
+\]
+with a global factor $-1$ to obtain exactly $D=2\ket u\langle u|-I$. This factor does not affect measurement. CZ can be implemented as $H(t_1)$, $\mathrm{CX}(t_0\to t_1)$, $H(t_1)$. This attempt therefore measures index 2 with probability one. The controller, however, does not know there was only one solution and does not choose one iteration in advance using that information.
+
+\subsection{Enumeration: checking the target and searching for the rest}
+The host classically checks whether the returned index satisfies the required condition, rejecting a possible invalid measurement result: $\max\{0,(3-2)^2\}=1<4$. It adds 2 to the improvement list and sets its persistent found flag to $F=1$, excluding this address from subsequent phase markings. Costs remain frozen during enumeration, as in the code. In the next search, node 2's $VFAB$ word becomes 1111.
+
+No other node satisfies improvement. The oracle becomes the identity on addresses with cleared work registers. Each new attempt starts again in a uniform superposition, measures any index with probability $1/4$, and rejects every result, including the already found index 2. This explains why an unsuccessful attempt may still measure a known address: it was excluded from marking, rather than from the superposition.
+
+The stopping rule is that of Section~\ref{sec:5}. For $N=L=4$, the maximum window is $M=2$; with $\delta=10^{-3}$, we require 35 failures at that window. These repetitions consume queries even after all improvements have been recovered.
+
+\heading{A trajectory reproduced by the code}
+Script \emph{verify\_\allowbreak{}complete\_\allowbreak{}round.py} processes source 0 and then 3 using the same enumerator, with search seed zero. The first attempts for $s=3$ are:
+\begin{center}\small
+\begin{tabular}{crrl}\toprule
+Attempt & Iterations & Measured index & Outcome\\\midrule
+1 & 0 & 1 & Rejected: distance 4 does not improve cost 1\\
+2 & 0 & 3 & Rejected: the source itself\\
+3 & 1 & 2 & Verified; record and exclude\\
+4 & 0 & 1 & Rejected in the remaining search\\
+5 & 0 & 0 & Rejected in the remaining search\\
+6 & 1 & 2 & Rejected: already found\\\bottomrule
+\end{tabular}\end{center}
+Zero iterations means that neither the phase oracle nor diffusion is applied in that attempt: we only prepare the uniform superposition, measure an address and check that candidate classically. Initially BBHT has $m=1$, so $j=0$ is mandatory; larger windows can also sample zero.
+
+The round totals 39 attempts: three to retrieve 2 and 36 to terminate the next search, comprising one failure at the initial window and 35 at the maximum. It uses 20 phase calls and 20 diffusion steps, plus 39 measurements and checks, for one improvement. The successful attempt illustrated above uses one iteration; the complete round also includes controller work and termination checks.
+
+\subsection{Updating the forest and queue}
+After enumeration finishes, we sort the returned indices, here $[2]$, and apply $C_2\gets1$, $P_2\gets3$ and $L_2\gets\mathrm B$. The logical queue changes from $[(1,1),(2,4)]$ to $[(1,1),(2,1)]$. FIFO tie breaking keeps 1 ahead of 2. In the heap implementation, node 2's new entry has cost 1; its old cost-4 entry will be discarded when popped.
+
+Finally, we clear the found flag that was written. The round ends with
+\[
+C=(0,1,1,0),\qquad P=(\mathrm{nil},0,3,\mathrm{nil}),\qquad
+L=(\mathrm A,\mathrm A,\mathrm B,\mathrm B).
+\]
+Source 3 is finalized. Quantum search identified the improvement; cost, predecessor and label writes and queue maintenance were performed by the classical controller. Subsequent sources begin new rounds.
+
+\clearpage
+\section{From operators to the sparse running simulator}\label{sec:12}
+\heading{The structure that makes many-qubit simulation feasible}
+At block boundaries the state has the form
+\begin{equation}\ket\psi=\sum_{t=0}^{L-1}\alpha_t\ket t_T\ket{g_s(t)}_{\rm aux},\qquad L=2^q.\end{equation}
+Here $g_s(t)$ contains data and work values determined by the address. XOR reads and X/MCX gates permute basis labels rather than populate independent combinations of every workspace bit per address. Phase marking changes signs and uncomputation clears work before diffusion. Thus \emph{SparseQRAMKernel} stores one amplitude and complete basis label per address, rather than $2^{Q_{\rm proc}}$ arbitrary-state amplitudes.
+
+Address qubits differ from total processing qubits. The 105 Iris and 125 Wine training nodes use $q=7$, hence 128 stored branches, although processing requires 78 or up to 150 qubits. With 10,000 nodes, $q=14$ and $L=16,384$: 16-byte complex amplitudes alone occupy 256 KiB, plus labels, inputs, temporaries and Python objects. 
+
+\heading{Compiled interpretation does not change the algorithm}
+The Python interpreter simulates each gate acting on the computational basis states stored in the sparse representation. To accelerate Iris and Wine experiments, we added modules \emph{native\_\allowbreak{}distance.py} and \emph{native\_\allowbreak{}distance.cpp}, which execute the same sequence of X and MCX gates in C++. This implementation packs the values of one qubit across up to 64 states into a 64-bit integer. It can therefore simulate a gate acting on those states simultaneously using CPU bitwise operations: AND identifies states where all MCX controls are 1, and XOR flips the target bit in those states. Complex amplitudes are stored separately. Gate order, including inverse execution, remains unchanged. This optimization accelerates classical circuit simulation; it does not replace the circuit with the classical distance formula, a distance table or previously computed improvement decisions.
+
+The \emph{native\_\allowbreak{}distance\_\allowbreak{}backend} context changes only distance execution, restores the original method on exit, and must not overlap across threads in one process. Reads, comparisons, phase, diffusion, sampling and updates are unchanged. Python interpretation remains the API default; compiled interpretation is explicitly selected, requires g++ on Linux/WSL and preserves results. Random gate programs, inverses, complete classifiers and 18 joint-state comparisons on Iris/Wine checked equivalence.
+
+\heading{Simulating Grover is not physically executing its queries}
+A logical query counts an oracle application. A QPU acts on superposed registers; the simulator computes the effect on represented branches. CPU vectorization, GPU execution and bit planes can parallelize that work while still processing an explicit classical representation. The simulator's query counter records represented quantum operations, not a single classical data lookup per operation.
+
+Classical simulability does not exclude polynomial advantage: both $N^2$ and $N^{1.7}$ are polynomial. A specialized simulator can classically test targets once and reproduce Grover's distribution without reapplying every gate; it has already paid for candidate inspection.
+
+\heading{Responsibilities and circuit export}
+\emph{OPFClassifier.fit} encodes training inputs and selects MST prototypes. The enumerator requests attempts, measures and verifies one candidate without knowing $k_s$. Found targets are excluded; updates are sorted and applied classically after enumeration. Prediction remains classical.
+
+\emph{to\_\allowbreak{}qiskit} exports explicit distance, comparison, phase and diffusion gates. \emph{IDEAL\_\allowbreak{}QRAM\_\allowbreak{}XOR\_\allowbreak{}READ} is an interface without hardware decomposition; generic Aer or QPU execution requires a concrete backend. QROM is a possible future gate implementation with a cost to assess, not the backend of these experiments. No QPU was used.
+
+\clearpage
+\section{Processing resources and physical requirements}\label{sec:13}
+Recall that $q$ counts address qubits, $d$ attributes, $b$ bits per coordinate, and $p$ bits per cost/distance including infinity. Processing requires
+\begin{equation}Q_{\rm proc}=q+db+3p+4.\end{equation}
+This includes the address, coordinates, cost, accumulator, temporary equality register and four flags. It excludes QRAM cells and routing, native-decomposition ancillas and error correction. These are ideal logical registers, not a count of available physical qubits.
+
+\heading{Iris and Wine}
+For Iris splits, $q=7$, $d=4$, $b=7$ and $p=13$, giving $Q_{\rm proc}=78$. Training on all 150 rows would require $q=8$ and 79 qubits. One decimal place represents the original measurements as integers; encoding reserves $2^p-1$ for infinity.
+
+For Wine splits, $q=7$, $d=13$, $b=6$ or 7 and $p=15$ or 16, depending on ranges after training-only standardization. Completed tests used 134--150 qubits. This variation follows encoding and training ranges, rather than different numbers of attributes. None of these counts implies a dense statevector: both datasets use 128 probability amplitudes.
+
+Each QRAM entry stores a sample's attributes, current cost and flags for validity and whether it has already been found in the round. There are $db$ attribute bits, $p$ cost bits and two flag bits, totaling $N(db+p+2)$ useful data bits for $N$ samples. In this implementation these data reside in the simulator's classical memory, which represents coherent access through an ideal QRAM abstraction. Consequently, the physical resources required for this memory and its addressing and routing are neither implemented nor included in processing-qubit counts. Those resources would depend on the architecture: the calculated data capacity does not automatically correspond to the same number of additional qubits, but does not imply negligible physical QRAM cost either.
+
+\heading{Gate counts and execution requirements}
+An audit of the initial Iris source counted 1433 gates for forward distance calculation and 286 for forward comparisons. These calculations precede phase marking and are then reversed, giving
+\[
+2\times(1433+286)+3=3441,
+\]
+when phase marking uses two X gates and one multi-controlled Z. Implementing marking as X--H--MCX--H--X uses five operations, increasing the total to 3443.
+
+These counts exclude QRAM access, state preparation and diffusion. Different sources and training splits change the constants used to construct the circuit and hence gate counts. Moreover, these are high-level operation counts: decomposing MCX and multi-controlled Z into processor-native gates can substantially increase count, depth and ancillary-qubit requirements.
+
+In the adopted construction, reversible distance calculation requires at most $O(db^2p^2)$ high-level controlled gates. This bound follows from expanding the squared difference into $O(b^2)$ terms per attribute, each implemented by a controlled addition using up to $O(p^2)$ gates. It is an upper bound for this construction, rather than an exact count or a necessarily optimal implementation.
+
+With dimension and precision fixed, the arithmetic block's gate count does not grow with the number $N$ of samples. The circuit calculates distance from coordinates in the registers, including superposed coordinates, without a separate block for every target. This observation concerns distance calculation alone: QRAM access, addressing and the number of oracle calls must also be included in total algorithm cost. In the classical simulator, each gate's effect must instead be computed on explicitly stored states, so simulation work grows with their number.
+
+Physical execution would also require accurate operations throughout the search. Distance calculation and its inverse recur on every oracle call, and a search can involve many calls. Correct execution of one isolated distance circuit is therefore insufficient: accumulated errors can compromise probability amplification and search outcomes. Our simulation uses ideal operations and does not model such error accumulation.
+
+\clearpage
+\section{Complete-classifier evaluation}\label{sec:14}
+Replacing the classical scan with quantum search changes how improvements are identified during conquest while preserving the OPF update rule. This evaluation therefore checks whether that replacement, integrated with the remaining classifier stages, preserves predictive behavior. Quantum search is not expected to increase accuracy or other classification metrics: the intended advantage concerns the work required to locate nodes whose costs can improve. Matching metrics provides evidence of protocol correctness in the evaluated cases, even though the implementation uses classical simulation.
+
+Iris and Wine allow this integration to be evaluated on real problems with different numbers of attributes and class distributions. Experiments exercise the complete sequence of classical MST prototype selection, quantum-search conquest, forest updates and classification of new samples. Both methods use the same training/test splits and data-representation conventions, allowing preservation of classification metrics to be assessed.
+
+Although every measured candidate is checked classically, that check only rejects invalid candidates; it does not establish that enumeration recovered every improvement. Agreement with the classical reference therefore provides an experimental check of the implementation and its integration with OPF. These results complement operator examples and scaling experiments: the former check internal calculations, Iris and Wine evaluate the complete classifier, and scaling experiments investigate query growth.
+
+\heading{Real-data protocol with gate-computed distances}
+Both datasets ran ten stratified 70/30 splits, seeds 0--9, search seed zero and ideal global error target $10^{-3}$. Iris uses 105 training and 45 test rows, original scales and one decimal place. Wine uses 125 and 53, training-only means/population standard deviations and one decimal in standardized coordinates. Runs use compiled interpretation of the same gate sequence.
+
+All twenty splits matched the on-demand classical OPF reference in prototypes, costs, predecessors, labels, update counts, processing order, improvement lists and predictions. Saved models were reloaded and predictions/metrics verified. Tables give mean $\pm$ sample standard deviation on a percentage scale; deviations are percentage points.
+\heading{Iris}
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Metric & Classical OPF & Circuit QOPF\\\midrule
+Accuracy & $94.89\pm3.15$ & $94.89\pm3.15$\\
+Balanced accuracy & $94.89\pm3.15$ & $94.89\pm3.15$\\
+Macro precision & $94.98\pm3.17$ & $94.98\pm3.17$\\
+Macro recall & $94.89\pm3.15$ & $94.89\pm3.15$\\
+Macro F1 & $94.89\pm3.15$ & $94.89\pm3.15$\\
+Weighted F1 & $94.89\pm3.15$ & $94.89\pm3.15$\\
+\bottomrule\end{tabular}\end{center}
+\heading{Wine}
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Metric & Classical OPF & Circuit QOPF\\\midrule
+Accuracy & $94.34\pm3.08$ & $94.34\pm3.08$\\
+Balanced accuracy & $95.24\pm2.59$ & $95.24\pm2.59$\\
+Macro precision & $94.84\pm2.61$ & $94.84\pm2.61$\\
+Macro recall & $95.24\pm2.59$ & $95.24\pm2.59$\\
+Macro F1 & $94.62\pm2.93$ & $94.62\pm2.93$\\
+Weighted F1 & $94.26\pm3.17$ & $94.26\pm3.17$\\
+\bottomrule\end{tabular}\end{center}
+Mean fit times were 26.16 s for Iris and 51.45 s for Wine, ranging 25.75--26.33 s and 50.05--53.46 s, on an Intel Core i7-14700K with 28 visible logical processors and approximately 15~GiB of RAM available to Linux. Two independent dataset processes ran concurrently on the host. These are compiled-interpreter CPU times, not QPU times or directly comparable with old Python-interpreter times as algorithmic speedups. Predictive comparison remains valid because gate programs and OPF rules are unchanged.
+
+Iris uses 78 qubits and Wine 134--150, with 128 probability amplitudes per split. No training distance table is stored. Complete evidence is under \emph{results/\allowbreak{}real\_\allowbreak{}coordinate\_\allowbreak{}native\_\allowbreak{}v1/\allowbreak{}}: models, trajectories, external transformations, indices, predictions and hashes of executed sources. The current notebook performs new short examples and separately identifies recorded evidence read from disk.
+
+\heading{Five classes and up to six features}
+The synthetic centers are \[\begin{gathered}(1,1,1,1,1,1),\ (1,5,5,1,5,1),\ (5,1,5,1,1,5),\\(5,5,1,1,5,5),\ (3,3,3,5,3,3).\end{gathered}\] We generate 12 points per class with seed 2026 and independent normal noise of standard deviation 1.2, then round and clip to $[0,7]$. The 30-point case is a balanced subset; four-feature cases use the first four coordinates. There is no additional standardization and \emph{decimals=0}. Each case uses three splits, seeds 0--2.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Case & Train/test & Qubits & Accuracy & Macro F1\\\midrule
+$30\times4$ & 20/10 & 45 & $86.67\pm15.28$ & $84.44\pm18.49$\\
+$60\times4$ & 40/20 & 46 & $78.33\pm15.28$ & $75.65\pm18.87$\\
+$60\times6$ & 40/20 & 55 & $90.00\pm8.66$ & $89.70\pm9.05$\\
+\bottomrule\end{tabular}\end{center}
+All nine combinations matched classical forests and predictions. For $60\times6$, $q=6$, $b=3$, $p=9$ and $d=6$ give 55 qubits and 64 probability amplitudes, corresponding to the 6 address qubits. Sources use 302--571 forward distance gates and 843--1,471 compute/compare/phase/uncompute gates, excluding QRAM and diffusion. Distance-gate applications average approximately 7.46 million per fit, including inverse operations.
+
+The historical 15.76 s for this case refers to Python interpretation; it should not be directly compared with compiled Iris/Wine timings. The current notebook repeats the test with an explicitly selected backend and records new times. The eight-point, two-feature, two-class example remains useful for gate checks: its holdouts use six training and two test points and 26 qubits.
+
+Datasets are small and holdouts overlap. Deviations are not confidence intervals. Changing synthetic configurations also changes test cases; accuracy changes shared by both methods are not a quantum-search penalty. These evaluations validate construction and classifier equivalence, not physical advantage or real-data asymptotic exponents.
+
+\clearpage
+\section{Practical simulator scaling on a personal computer}\label{sec:15}
+This evaluation investigates which problem sizes can feasibly be run with the developed simulator on a personal computer. Although sparse representation supports many registers without storing a dense statevector, each quantum operation must still be reproduced through classical processing. Characterizing simulation cost therefore provides a reference for planning further experiments.
+
+\heading{Problems and measurement procedure}
+We considered synthetic datasets with 1,000, 5,000 and 10,000 training nodes, 20 attributes and five classes. The generator uses seed 2026, attribute centers between 15\% and 85\% of the range, and Gaussian noise with standard deviation 10\% of the range. Values are rounded and clipped to integers from $0$ to $127$, requiring up to seven bits per coordinate.
+
+We did not execute complete QOPF training at these three sizes. Instead, we measured actual simulator operations and combined their timing with an estimate of the iterations required for training. Measurements use the compiled CPU interpreter on the computer described in Section~\ref{sec:14}; the GPU is not used in these measurements.
+
+To estimate iteration time, we used three test sources at indices $0$, $\lfloor(N-1)/2\rfloor$ and $N-1$. This selection provides three configurations for timing the simulator; it is not one representative per class and does not restrict classes in the classical training profile. Because selection is not class-stratified and includes only three nodes, it provides a limited reference for iteration costs throughout training.
+
+For each test source, we first executed one untimed iteration to prepare the compiled program and reduce the influence of initial execution costs. We then timed five executions of a fixed block of three Grover iterations, dividing each duration by three. The median of these five values represents iteration time for that source; we then average the three medians. Three-iteration blocks are defined solely for timing, independently of BBHT and its stopping rule.
+
+\heading{From operation timing to a projection}
+We also need to estimate how often these operations would execute during complete training. Classical profiles of the same datasets supply each round's improvement count $k_s$ to a diagnostic model. This model reproduces the BBHT controller and samples attempt success using analytic Grover probabilities, including failures and stopping repetitions.
+
+The controller still does not receive the true solution count: $k_s$ is used by the model reproducing search probabilities. This procedure serves resource estimation only, rather than construction of the classifier's oracle.
+
+For Iris and Wine, the model's mean query counts differed from recorded means by less than 0.3\%. This checks consistency on those cases but does not replace complete execution on larger problems.
+
+Since each Grover iteration contains one phase-oracle call, the projection uses
+\[
+T_{\rm projected}=\overline{t}_{\rm iteration}\,\overline{Q}_{\phi},
+\]
+where $\overline{t}_{\rm iteration}$ is the representative measured time and $\overline{Q}_{\phi}$ is the mean phase-call count estimated using three controller seeds.
+
+\heading{Results and execution feasibility}
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$N$ & Qubits & Iteration (ms) & Calls (millions) & Projected simulation\\\midrule
+1000 & 208 & 9.76 & 1.27 & 3.43 h\\
+5000 & 214 & 62.91 & 21.21 & 15.44 days\\
+10000 & 215 & 129.59 & 63.71 & 95.55 days\\\bottomrule
+\end{tabular}\end{center}
+
+The qubit column gives the logical width of processing registers represented by the simulator. It does not mean that the computer stores all $2^{208}$ to $2^{215}$ amplitudes of an arbitrary state, nor does it include physical QRAM implementation. Sparse representation exploits the structure of states produced by this algorithm, as explained earlier.
+
+Cost increases for two reasons: each iteration must process more amplitudes of the simulated superposition, and training requires more oracle calls. Under this 20-attribute protocol, the projection for 1,000 nodes is on the order of hours, whereas 5,000 and 10,000 nodes would require days or months. Processing time thus limits experiments in the current implementation before the nominal qubit count alone determines feasibility.
+
+These are partial projections. They do not fully include additional preparations and measurements, compilation, classical control, forest updates or input/output. Three sources also do not necessarily represent timing variation throughout training. Results depend on data contents, precision, software and the computer used.
+
+\heading{Interpretation and potential improvements}
+As a reference, complete classical OPF took approximately 0.08~s, 1.35~s and 5.00~s on the same datasets. These timings reinforce the simulator's role as a tool for quantum-algorithm development and validation, rather than a faster alternative to the classical classifier.
+
+In this experiment, enumeration termination repetitions account for approximately 95--96\% of projected queries. A less costly stopping policy, with comparable global error control, could reduce simulation work. Accelerating gate interpretation, exploiting parallelism and developing a GPU backend are further implementation possibilities whose benefits would need measurement. In the two-dimensional campaign of Section~\ref{sec:7}, final empty searches still contribute substantially, but including them did not prevent empirical subquadratic growth in expected oracle calls, including at hundreds of thousands and one million nodes.
+
+These improvements may expand feasible experiments on classical computers, but do not amount to running the algorithm on quantum hardware. Likewise, results here do not extrapolate empirical exponents from two-dimensional families to 20-attribute datasets: their purpose is to guide practical simulator use in the described computing environment.
+
+\clearpage
+\section{Path to advantage and quantum prototype selection}\label{sec:16}
+\heading{Empirical case for quantum conquest}
+Across the three tested families, the full expectation $Q_\phi$, including unsuccessful attempts and stopping repetitions, had fitted exponents between 1.628 and 1.634. At one million nodes, 90.76--95.34 billion phase calls compare with $10^{12}$ classical positions. These results motivate investigating subquadratic query growth. The classifier and oracle tests validate the computational path whose scaling is being studied.
+
+To connect queries to execution, let $V$ be the expected number of classical checks of measured candidates. A conditional cost model is
+\begin{equation}
+T_{\rm conquest}=O(Nd)+\softO\!\left(Q_\phi[A(d,b,p)+L_M(N)]+V A_{\rm cl}(d,b,p)+U\right).
+\end{equation}
+The first term loads coordinates and initializes costs. $A$ represents reversible arithmetic and comparison work per phase call; $L_M$ is coherent read cost; $A_{\rm cl}$ is the classical cost of checking a candidate; and $U$ counts applied updates. Zero-iteration attempts do not contribute to $Q_\phi$, but still require preparation, measurement and verification. The term $V$ also accounts for these attempts. Address handling, preparation, measurement, sorting, queue operations and writes must satisfy the efficient-cost assumptions of the model.
+
+With bounded dimension and precision, efficient coherent memory and polylogarithmic per-address writes, these costs may preserve the observed subquadratic growth. The scaling table also reports the fit of $Q_\phi+V$, and $U$ is measured separately. We do not assume that one oracle call costs the same as examining a classical position. This projection is conditional on the families, tested range and resource model; dense improvement patterns can remain quadratic even with ideal devices.
+
+\heading{Why efficient QRAM is a meaningful, separate assumption}
+QRAM proposals such as bucket-brigade architectures motivate efficient routing~\cite{qram}. However, low access depth does not imply a polylogarithmic total memory size or total physical work. We explicitly assume coherent reads and classical per-address writes with polylogarithmic cost in the chosen execution model, after initial loading. Our writes occur at measured classical addresses between search circuits; coherent bulk updates are not required. A universal ideal QPU alone does not guarantee efficient lookup of an arbitrary table. Memory routing, synchronization and fault tolerance must support the access model independently.
+
+Large reliable, eventually error-corrected QPUs and efficient QRAM would make this projected advantage physically testable. The matrix baseline remains useful for real-data validation, but its $O(N^2d)$ preparation precludes the same single-training-run claim when that work is charged. Thus the coordinate mode, combined with a suitable prototype-selection stage, is the intended route toward broader subquadratic training.
+
+\newpage
+\heading{Classical MST in the present implementation}
+Prototype selection currently uses ordinary classical Prim MST. It examines $N(N-1)/2$ pairs, or reads that many supplied weights. Thus full training can remain quadratic even if conquest benefits. This is an implementation choice: prototype selection is modular and can in principle be replaced by a quantum MST routine providing the required tree or prototypes under a compatible edge-weight access model.
+
+Heiligman's \emph{Quantum Algorithms for Lowest Weight Paths and Spanning Trees in Complete Graphs}~\cite{heiligman} studies quantum-search adaptations of classical graph algorithms. The subsequent work of D\"urr and colleagues~\cite{mst} establishes $\Theta(N^{3/2})$ MST queries in the edge-weight oracle model. These results motivate a future quantum prototype-selection stage, without implying that its memory, error or output costs have already been integrated here.
+
+Quantum approaches also exist for constrained spanning trees. Carmo and colleagues' \emph{Quantum Approaches for Degree-Constrained Minimum Spanning Tree Computation}~\cite{dcmst} develops a QAOA formulation of the degree-constrained problem. It provides a related hybrid optimization direction. A degree constraint or approximate tree can change boundary edges and therefore OPF prototypes: this is not automatically an equivalent replacement for the unconstrained MST. Exact equivalence would require the same relevant tree/prototype behavior; using a different selection rule requires a new classifier evaluation.
+
+\heading{Research position}
+The code executes a simulated quantum search in place of the OPF target scan and validates the resulting forest. The coordinate oracle avoids pre-solving its improvement decisions and avoids a pairwise distance table for conquest. The empirical evidence supports further study of a potential query advantage. A physical speedup and broad subquadratic behavior remain goals to test, rather than properties conferred automatically by future hardware.
+\clearpage
+\section{Possible extensions and future experiments}\label{sec:17}
+The delivered implementation supports investigation of both search behavior during conquest and the resources needed for physical execution. The following extensions aim to broaden experimental validation and bring the algorithm's abstract components closer to concrete implementations.
+
+\begin{enumerate}
+\item[$\bullet$] \textbf{Expand scaling experiments.} Evaluate real data, higher-dimensional datasets and different improvement distributions using suitable hardware to keep experiments feasible.
+
+\item[$\bullet$] \textbf{Reduce enumeration cost.} Investigate alternatives to conservative stopping and BBHT window parameters while retaining comparable global error control.
+
+\item[$\bullet$] \textbf{Implement QROM access.} Replace ideal reading with explicit circuits for small demonstrations. Evaluate data-loading and update costs, which may compromise the complexity advantage.
+
+\item[$\bullet$] \textbf{Investigate QRAM architectures.} Study implementations such as the \emph{bucket-brigade} architecture~\cite{qram_experimental}, considering multi-bit records, repeated queries and updates between searches. Quantify the memory, latency and fidelity required by QOPF.
+
+\item[$\bullet$] \textbf{Extend the approach to other stages.} Investigate quantum MST for prototype selection and quantum minimum finding for prediction. Implementing the approach proposed by Heiligman~\cite{heiligman} may be a useful option. Assess combined cost before attributing subquadratic complexity to complete training.
+
+\item[$\bullet$] \textbf{Conduct QPU demonstrations.} Run small examples with complete processing and data-access circuits. Compare against ideal simulation and assess noise effects and the resources needed for fault-tolerant execution.
+\end{enumerate}
+
+\clearpage
+\section{Verification, artifacts and implementation map}\label{sec:18}
+\heading{Classifier and main modules}
+\emph{OPFClassifier} accepts original features, fits encoding to training data and selects prototypes using a classical MST. With \emph{conquest='sparse\_qram'}, it uses \emph{SparseQRAMQOPF}, which accepts encoded integers and performs conquest using ideal QRAM reading and reversible distance and comparison gates. Option \emph{conquest='classical'} supplies the classical reference with the same selection and encoding policy. Prediction is classical in both cases.
+
+The main modules are \emph{classification.py}, classifier flow and reference; \emph{prototypes.py}, MST selection; \emph{sparse\_\allowbreak{}qram.py}, registers, memory and kernel; \emph{feature\_\allowbreak{}arithmetic.py}, reversible distance; \emph{reversible.py}, gates and comparisons; \emph{grover.py}, BBHT controller and enumeration; and \emph{native\_\allowbreak{}distance.py} and \emph{native\_\allowbreak{}distance.cpp}, the optional compiled interpreter of the same gate sequence. This classifier does not accept a supplied training weight matrix; MST, candidate checks, updates and prediction use on-demand classical arithmetic.
+
+Auxiliary class \emph{QOPFClassifier}, in \emph{model.py}, and \emph{oracle.py} remain for early experiments and the \emph{python -m qopf} CLI: they calculate markings classically before simulating phase and diffusion on addresses. This flow was not used in the Iris and Wine evaluations. Commands \emph{python -m experiments.evaluate\_\allowbreak{}classifier} and \emph{python -m experiments.evaluate\_\allowbreak{}real\_\allowbreak{}coordinate} use the complete coordinate-based classifier documented here.
+
+\heading{Notebook and delivered evidence}
+Notebook \emph{code/notebooks/\allowbreak{}qopf\_\allowbreak{}coordinate.ipynb} can be rerun using \emph{python -m experiments.execute\_\allowbreak{}notebook} from \emph{code/}. It distinguishes new fits from historical results. The execution of 28 November 2026, with five code cells, two real-data fits and nine synthetic cases, is under \emph{code/results/\allowbreak{}distance\_\allowbreak{}option\_\allowbreak{}cleanup\_\allowbreak{}notebook\_\allowbreak{}20261128/}; it was not repeated in this revision.
+
+Complete Iris and Wine evaluations are under \emph{code/results/\allowbreak{}real\_\allowbreak{}coordinate\_\allowbreak{}native\_\allowbreak{}v1/}; an earlier notebook execution is under \emph{code/results/\allowbreak{}coordinate\_\allowbreak{}only\_\allowbreak{}notebook\_\allowbreak{}v1/}; measurements and projections from Section~\ref{sec:15} are under \emph{code/results/\allowbreak{}circuit\_\allowbreak{}scaling\_\allowbreak{}estimate\_\allowbreak{}v1/}. Saved coordinate-based models remain loadable; historical matrix-training formats are not supported by the current classifier.
+
+Scaling analysis through one million nodes is under \emph{code/results/\allowbreak{}scaling\_\allowbreak{}to\_\allowbreak{}1000000/}. The package also includes metadata, timings, summaries and histograms for the 30 million-node runs under \emph{code/results/\allowbreak{}one\_\allowbreak{}million\_\allowbreak{}30/}; large raw arrays remain in the development directory. These experiments run instrumented classical conquest and calculate controller expectations from observed profiles: they do not simulate complete quantum circuits at those sizes. Scripts \emph{compare\_\allowbreak{}bbht\_\allowbreak{}windows} and \emph{summarize\_\allowbreak{}bbht\_\allowbreak{}windows} analyze windows on earlier trajectories; \emph{million\_\allowbreak{}expectations} and \emph{analyze\_\allowbreak{}million\_\allowbreak{}scaling} support the extended analysis.
+
+\heading{Checks and traceability}
+Regression executed for this revision passed all 41 tests in \emph{python -m unittest discover -s tests -v}. They cover arithmetic, comparators, reversible reading, padded addresses, oracle cleanup, enumeration, trajectories and predictions, training-only encoding and MST selection, CLI, persistence, absence of supplied-weight training, and interpreter equivalence. Numerical report examples have additional checks under \emph{code/report\_\allowbreak{}tools/}.
+
+File \emph{validation/validation.json} records current commands, results and checks; \emph{validation/file\_\allowbreak{}manifest.json} records delivered file hashes. Historical evidence retains its own dates and protocols. Development directory \emph{archive/} preserves earlier versions. Overleaf ZIPs contain LaTeX and figures; the complete ZIP also includes code, compact results and validation. New backends must preserve reading, calculation, comparison, phase marking and uncomputation and be checked against the reference.
+\clearpage
+\begin{thebibliography}{99}\small
+\bibitem{opf} J. P. Papa, A. X. Falc\~ao and C. T. N. Suzuki. Supervised pattern classification based on optimum-path forest. \emph{International Journal of Imaging Systems and Technology}, 19:120--131, 2009. \href{https://doi.org/10.1002/ima.20188}{doi:10.1002/ima.20188}.
+\bibitem{bbht} M. Boyer, G. Brassard, P. H\o yer and A. Tapp. Tight bounds on quantum searching. \emph{Fortschritte der Physik}, 46:493--506, 1998. \url{https://arxiv.org/abs/quant-ph/9605034}.
+\bibitem{qram} V. Giovannetti, S. Lloyd and L. Maccone. Quantum random access memory. \emph{Physical Review Letters}, 100:160501, 2008. \url{https://arxiv.org/abs/0708.1879}.
+\bibitem{heiligman} M. Heiligman. Quantum algorithms for lowest weight paths and spanning trees in complete graphs. 2003. \url{https://arxiv.org/abs/quant-ph/0303131}.
+\bibitem{mst} C. D\"urr, M. Heiligman, P. H\o yer and M. Mhalla. Quantum query complexity of some graph problems. \emph{SIAM Journal on Computing}, 35:1310--1328, 2006. \url{https://arxiv.org/abs/quant-ph/0401091}.
+\bibitem{dcmst} R. Sim\~oes do Carmo, M. C. S. Santana, F. F. Fanchini, K. A. P. Costa, W. S. Rosalem and J. P. Papa. Quantum approaches for degree-constrained minimum spanning tree computation. \emph{IJCNN}, 2025. \href{https://doi.org/10.1109/IJCNN64981.2025.11228458}{doi:10.1109/IJCNN64981.2025.11228458}.
+
+\bibitem{cuccaro} S. A. Cuccaro, T. G. Draper, S. A. Kutin and D. P. Moulton. A new quantum ripple-carry addition circuit. 2004. \url{https://arxiv.org/abs/quant-ph/0410184}.
+\bibitem{neighbours} E. F. Combarro et al. Quantum algorithms to compute the neighbour list of N-body simulations. \emph{Quantum Information Processing}, 23:61, 2024. \href{https://doi.org/10.1007/s11128-023-04245-1}{doi:10.1007/s11128-023-04245-1}.
+\bibitem{prototypes_arithmetic} A. Engelsberger, M. P\v seni\v ckova and T. Villmann. Prototype-based classifiers and vector quantization on a quantum computer---implementing integer arithmetic oracles for nearest prototype search. \emph{Entropy}, 28:229, 2026. \href{https://doi.org/10.3390/e28020229}{doi:10.3390/e28020229}.
+\bibitem{grover} L. K. Grover. A fast quantum mechanical algorithm for database search. \emph{STOC}, 1996. \url{https://arxiv.org/abs/quant-ph/9605043}.
+\bibitem{wine} S. Aeberhard and M. Forina. Wine [Dataset]. UCI Machine Learning Repository, 1992. \href{https://doi.org/10.24432/C5PC7J}{doi:10.24432/C5PC7J}. \url{https://archive.ics.uci.edu/dataset/109/wine}. CC BY 4.0.
+\bibitem{qram_experimental} F. Shen et al. Experimental realization of the bucket-brigade quantum random access memory. 2025. \url{https://arxiv.org/abs/2506.16682}.
+\end{thebibliography}
+\end{document}

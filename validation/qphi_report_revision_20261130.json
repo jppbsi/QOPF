@@ -1,0 +1,30 @@
+{
+  "reference_pdf": "/home/rafael/.codex/attachments/fbef6d66-33c2-4f5a-870c-c3409ce300b3/QOPF_overleaf_pt__3_.pdf",
+  "changes": [
+    "Reconciled reference PDF changes in BBHT stopping budget and FIFO ties",
+    "Explicit per-round and total Q_phi bounds including n_rep",
+    "Rewrote section 7 with 240 classical runs and full expected phase-call counts",
+    "Removed B_Q from scaling plots and section 7 tables",
+    "Aligned introduction and path-to-advantage resource model with Q_phi",
+    "Restored advantage subsection to supplied PDF wording in Portuguese and corresponding English translation; section 7 and plots unchanged"
+  ],
+  "backup": "archive/qopf_before_qphi_revision_20261130.zip",
+  "checks": {
+    "pt": {
+      "pages": 44,
+      "compiled": true,
+      "overfull_boxes": false,
+      "section7_has_no_B_Q": true,
+      "figure_has_no_B_Q": true,
+      "pdf_sha256": "7f833505d189cb5bc187916dc683637e6487c141a438bd4fa2028e2ec223b0d0"
+    },
+    "en": {
+      "pages": 42,
+      "compiled": true,
+      "overfull_boxes": false,
+      "section7_has_no_B_Q": true,
+      "figure_has_no_B_Q": true,
+      "pdf_sha256": "6b5e7fcd47dc4b095acf102e91819fb195e630cfad4fe2102d0cae24c96a53e5"
+    }
+  }
+}

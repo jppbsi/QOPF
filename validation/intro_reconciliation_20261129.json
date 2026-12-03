@@ -1,0 +1,18 @@
+{
+  "changed_sections": [
+    1
+  ],
+  "languages": [
+    "pt",
+    "en"
+  ],
+  "preserved_other_sections": true,
+  "preserved_million_node_results": true,
+  "items": [
+    "Grover-based quantum search",
+    "attempt/iteration explanation",
+    "explicit QRAM in motivation",
+    "ideal-memory assumption and distinct QPU/QRAM requirements"
+  ],
+  "backup": "archive/before_intro_reconciliation_20261129.zip"
+}

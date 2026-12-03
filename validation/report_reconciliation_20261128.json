@@ -1,0 +1,15 @@
+{
+  "reference": "archive/user_report_reference_20261128.pdf",
+  "sha256": "9ab704506b0583760237b7af00db7193c9cf5887cc93e38b4136e063947468ee",
+  "preserved_author_edits": [
+    "explicit integer-window BBHT algorithm",
+    "early quantum MST remark in classical OPF",
+    "quantum X/MCX gate wording",
+    "removed unnecessary Iris standardization aside"
+  ],
+  "new_changes": [
+    "complete expected phase calls in scaling figure/table",
+    "integer versus real window justification",
+    "remove redundant distance option"
+  ]
+}

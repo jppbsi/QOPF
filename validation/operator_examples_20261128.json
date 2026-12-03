@@ -1,0 +1,364 @@
+{
+  "verify_tutorial": {
+    "increment_inputs": 16,
+    "controlled_increment_inputs": 32,
+    "controlled_superposition": true,
+    "distance_inputs_and_inverse": 64,
+    "distance_block_gate_lists_match_implementation": true,
+    "distance_gate_count": 16,
+    "distance_accumulator_trace": [
+      0,
+      9,
+      9,
+      9,
+      1
+    ],
+    "comparator_inputs_including_flag": 512,
+    "constant_3_comparisons": 16,
+    "phase_flag_words": 16
+  },
+  "verify_complete_round": {
+    "source": 3,
+    "seed": 0,
+    "predecessor_round_found": [
+      1,
+      2
+    ],
+    "found": [
+      2
+    ],
+    "attempts": [
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 0,
+        "candidate": 0
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 1,
+        "candidate": 0
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 0,
+        "candidate": 0
+      },
+      {
+        "iterations": 0,
+        "candidate": 2
+      },
+      {
+        "iterations": 1,
+        "candidate": 1
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 0,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 1
+      },
+      {
+        "iterations": 1,
+        "candidate": 1
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 0
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 0
+      },
+      {
+        "iterations": 1,
+        "candidate": 3
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 1
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 0,
+        "candidate": 3
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 1
+      },
+      {
+        "iterations": 0,
+        "candidate": 0
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      },
+      {
+        "iterations": 0,
+        "candidate": 0
+      },
+      {
+        "iterations": 1,
+        "candidate": 2
+      }
+    ],
+    "source_3_counters": {
+      "source": 3,
+      "search_space_size": 4,
+      "index_qubits": 2,
+      "returned_items": 1,
+      "capped_window_repetitions": 35,
+      "log_per_search_failure_budget": -9.903487552536127,
+      "phase_oracle_calls": 20,
+      "candidate_predicate_checks": 39,
+      "state_preparations": 39,
+      "measurements": 39,
+      "diffusion_steps": 20,
+      "found_flag_writes": 1,
+      "searches": 2,
+      "termination_returns": 1,
+      "capped_window_failures": 36
+    },
+    "new_costs": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "seen_flags_reset": true,
+    "costs_frozen_until_enumeration_complete": true,
+    "diffusion_states": {
+      "after_oracle": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "H_both": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "X_both": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "CZ": [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "X_both_again": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "H_both_again": [
+        0.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "global_minus": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "verify_walkthrough": {
+    "four_sample_register_snapshots": [
+      {
+        "stage": "initial",
+        "T": "10",
+        "X": "00",
+        "C": "0000",
+        "R": "0000",
+        "E": "0000",
+        "VFAB": "0000",
+        "amplitude_real": 1.0
+      },
+      {
+        "stage": "read",
+        "T": "10",
+        "X": "10",
+        "C": "0100",
+        "R": "0000",
+        "E": "0000",
+        "VFAB": "1000",
+        "amplitude_real": 1.0
+      },
+      {
+        "stage": "distance",
+        "T": "10",
+        "X": "10",
+        "C": "0100",
+        "R": "0001",
+        "E": "0000",
+        "VFAB": "1000",
+        "amplitude_real": 1.0
+      },
+      {
+        "stage": "compare",
+        "T": "10",
+        "X": "10",
+        "C": "0100",
+        "R": "0001",
+        "E": "0000",
+        "VFAB": "1011",
+        "amplitude_real": 1.0
+      },
+      {
+        "stage": "phase",
+        "T": "10",
+        "X": "10",
+        "C": "0100",
+        "R": "0001",
+        "E": "0000",
+        "VFAB": "1011",
+        "amplitude_real": -1.0
+      },
+      {
+        "stage": "clean",
+        "T": "10",
+        "X": "00",
+        "C": "0000",
+        "R": "0000",
+        "E": "0000",
+        "VFAB": "0000",
+        "amplitude_real": -1.0
+      }
+    ],
+    "all_four_distances_and_inverses_checked": true,
+    "grover_one_step_correct": true,
+    "eight_sample_full_conquest": {
+      "processing_qubits": 26,
+      "improvements": 11,
+      "costs": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "predictions_on_training": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "B"
+      ]
+    }
+  },
+  "validate_gate_examples": {
+    "increment_trace": [
+      "0111",
+      "1111",
+      "1011",
+      "1001",
+      "1000"
+    ],
+    "all_16_increments_checked": true,
+    "constant_comparisons_checked": [
+      0,
+      5,
+      9
+    ],
+    "four_distance_block_results_checked": true
+  }
+}

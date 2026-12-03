@@ -1,0 +1,46 @@
+test_complete_classifiers_and_persistence (test_classification.PipelineTests.test_complete_classifiers_and_persistence) ... ok
+test_generic_csv_cli (test_classification.PipelineTests.test_generic_csv_cli) ... ok
+test_metrics_known_confusion_and_opf_formula (test_classification.PipelineTests.test_metrics_known_confusion_and_opf_formula) ... ok
+test_stratification_is_disjoint_reproducible_and_complete (test_classification.PipelineTests.test_stratification_is_disjoint_reproducible_and_complete) ... ok
+test_train_only_encoding_and_no_test_clipping (test_classification.PipelineTests.test_train_only_encoding_and_no_test_clipping) ... ok
+test_boundary_endpoints_and_zero_weight_edges (test_classification.PrototypeTests.test_boundary_endpoints_and_zero_weight_edges) ... ok
+test_prim_weight_against_exhaustive_spanning_trees (test_classification.PrototypeTests.test_prim_weight_against_exhaustive_spanning_trees) ... ok
+test_single_class_and_direct_sparse_auto_selection (test_classification.PrototypeTests.test_single_class_and_direct_sparse_auto_selection) ... ok
+test_feature_oracle_marks_improvement_and_cleans_registers (test_feature_demo.FeatureDemoTests.test_feature_oracle_marks_improvement_and_cleans_registers) ... ok
+test_full_competition_without_old_answer_table (test_feature_demo.FeatureDemoTests.test_full_competition_without_old_answer_table) ... ok
+test_resource_widths_and_infinity_sentinel (test_feature_demo.FeatureDemoTests.test_resource_widths_and_infinity_sentinel) ... ok
+test_complete_classifier_matches_default_and_restores_backend (test_native_distance.NativeDistanceTests.test_complete_classifier_matches_default_and_restores_backend) ... ok
+test_gates_inverse_and_wide_registers (test_native_distance.NativeDistanceTests.test_gates_inverse_and_wide_registers) ... ok
+test_source_keyed_library_is_reused (test_native_distance.NativeDistanceTests.test_source_keyed_library_is_reused) ... ok
+test_synthetic_trajectories (test_native_profile.NativeTests.test_synthetic_trajectories) ... ok
+test_ties_and_repeated_updates (test_native_profile.NativeTests.test_ties_and_repeated_updates) ... ok
+test_costs_against_bottleneck_floyd_warshall (test_opf_profile.ProfileTests.test_costs_against_bottleneck_floyd_warshall) ... ok
+test_no_improvements_still_has_query_proxy (test_opf_profile.ProfileTests.test_no_improvements_still_has_query_proxy) ... ok
+test_repeated_improvements (test_opf_profile.ProfileTests.test_repeated_improvements) ... ok
+test_reproducible_dataset (test_opf_profile.ProfileTests.test_reproducible_dataset) ... ok
+test_empty_batches (test_ordered_conquest.OrderedTests.test_empty_batches) ... ok
+test_invalid_enumerator_outputs (test_ordered_conquest.OrderedTests.test_invalid_enumerator_outputs) ... ok
+test_random_discovery_orders (test_ordered_conquest.OrderedTests.test_random_discovery_orders) ... ok
+test_ties_change_counts_without_canonical_order (test_ordered_conquest.OrderedTests.test_ties_change_counts_without_canonical_order) ... ok
+test_capped_window_success_bound (test_qopf.GroverTests.test_capped_window_success_bound) ... ok
+test_empty_oracle_terminates_without_a_completeness_scan (test_qopf.GroverTests.test_empty_oracle_terminates_without_a_completeness_scan) ... ok
+test_statevector_matches_grover_probability (test_qopf.GroverTests.test_statevector_matches_grover_probability) ... ok
+test_unknown_number_of_marks_and_padding (test_qopf.GroverTests.test_unknown_number_of_marks_and_padding) ... ok
+test_classical_mode_and_input_validation (test_qopf.QOPFTests.test_classical_mode_and_input_validation) ... ok
+test_full_conquest_for_families (test_qopf.QOPFTests.test_full_conquest_for_families) ... ok
+test_prediction_and_save_load (test_qopf.QOPFTests.test_prediction_and_save_load) ... ok
+test_ties_repeated_updates_and_four_dimensions (test_qopf.QOPFTests.test_ties_repeated_updates_and_four_dimensions) ... ok
+test_fit_predict_csv_and_no_overwrite (test_qopf_cli.CLITests.test_fit_predict_csv_and_no_overwrite) ... ok
+test_quantum_comparators_exhaustively (test_reversible.GateTests.test_quantum_comparators_exhaustively) ... ok
+test_arbitrary_precision_basis_labels (test_sparse_qram.SparseQRAMTests.test_arbitrary_precision_basis_labels) ... ok
+test_comparison_matches_gate_circuit_on_dirty_registers (test_sparse_qram.SparseQRAMTests.test_comparison_matches_gate_circuit_on_dirty_registers) ... ok
+test_coordinate_distance_without_answer_table (test_sparse_qram.SparseQRAMTests.test_coordinate_distance_without_answer_table) ... ok
+test_coordinate_phase_and_diffusion_with_excluded_target (test_sparse_qram.SparseQRAMTests.test_coordinate_phase_and_diffusion_with_excluded_target) ... ok
+test_feature_mode_qiskit_with_concrete_read_replacement (test_sparse_qram.SparseQRAMTests.test_feature_mode_qiskit_with_concrete_read_replacement) ... ok
+test_input_precision_and_prototypes (test_sparse_qram.SparseQRAMTests.test_input_precision_and_prototypes) ... ok
+test_xor_read_is_reversible_with_padding_and_dirty_data (test_sparse_qram.SparseQRAMTests.test_xor_read_is_reversible_with_padding_and_dirty_data) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 1.970s
+
+OK

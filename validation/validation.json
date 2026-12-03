@@ -1,0 +1,72 @@
+{
+  "regression": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "tests": 41,
+    "passed": true,
+    "output": "validation/test_results.txt",
+    "execution_date": "2026-12-01"
+  },
+  "notebook": {
+    "path": "notebooks/qopf_coordinate.ipynb",
+    "sha256": "63f8416429b4e1213f81e2fb5db73018b7453f83731c0f2d6a8036aab03cd738",
+    "execution_method": "all code cells executed sequentially in process; Jupyter kernel startup did not finish in this environment and was interrupted",
+    "executed_code_cells": 5,
+    "real_fits": 2,
+    "synthetic_fits": 9,
+    "all_classical_equal": true,
+    "results": "results/distance_option_cleanup_notebook_20261128",
+    "execution_date": "2026-11-28",
+    "rerun_this_revision": false
+  },
+  "reports": {
+    "portugues": {
+      "pages": 41,
+      "no_overfull_boxes": true,
+      "no_unresolved_references": true,
+      "all_citations_resolve": true,
+      "all_figures_resolve": true,
+      "redundant_option_absent": true
+    },
+    "english": {
+      "pages": 40,
+      "no_overfull_boxes": true,
+      "no_unresolved_references": true,
+      "all_citations_resolve": true,
+      "all_figures_resolve": true,
+      "redundant_option_absent": true
+    }
+  },
+  "historical_coordinate_models_load_checked": [
+    "Iris split0",
+    "Iris split1",
+    "Iris split2",
+    "Iris split3",
+    "Iris split4",
+    "Iris split5",
+    "Iris split6",
+    "Iris split7",
+    "Iris split8",
+    "Iris split9",
+    "Wine split0",
+    "Wine split1",
+    "Wine split2",
+    "Wine split3",
+    "Wine split4",
+    "Wine split5",
+    "Wine split6",
+    "Wine split7",
+    "Wine split8",
+    "Wine split9"
+  ],
+  "backup": "archive/before_report_v6_reconciliation_20261201.zip",
+  "reference_pdf": "archive/user_report_reference_v6_20261201.pdf",
+  "revision_date": "2026-12-01",
+  "delivery_regression": {
+    "working_directory": "deliverables/QOPF/code",
+    "command": "PYTHONPATH=. /home/rafael/projects/QOPF/.venv/bin/python -m unittest discover -s tests -v",
+    "tests": 41,
+    "passed": true,
+    "output": "validation/organized_package_tests.txt",
+    "execution_date": "2026-12-01"
+  }
+}

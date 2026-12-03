@@ -1,0 +1,11 @@
+After the simulated read: target, feature, current cost, distance register
+0 0 0 0
+1 1 1 0
+2 2 4 0
+3 3 0 0
+Inverse read clears payload: True
+Ideal read count: 2 classical branch visits: 8
+QuantumCircuit exported; memory instruction: IDEAL_QRAM_XOR_READ
+Memory gate decomposition: None
+This backend provides no hardware target implementation of that instruction.
+The actual distance, comparison and diffusion gates are present in the export.

@@ -1,0 +1,12 @@
+{
+  "datasets": 2,
+  "splits_per_dataset": 10,
+  "all_models_reloaded": true,
+  "all_metrics_equal_recorded_matrix_mode": true,
+  "all_full_forests_and_trajectories_equal": true,
+  "no_coordinate_training_distance_matrices": true,
+  "exact_hashed_sources_preserved": true,
+  "native_executor_unit_tests": "tests.test_native_distance: 3 passed",
+  "native_python_full_joint_state_comparisons": 18,
+  "postrun_build_cache_note": "After recording results, shared-library compilation gained source-keyed caching and atomic publication; gate execution is unchanged. source_snapshot contains the exact versions used by the runs."
+}

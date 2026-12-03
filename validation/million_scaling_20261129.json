@@ -1,0 +1,23 @@
+{
+  "complete_profiles": 240,
+  "new_profiles": 30,
+  "new_size": 1000000,
+  "all_structural_checks_passed": true,
+  "expected_calls_not_executed_quantum_circuits": true,
+  "main_plot_growth": "8/7",
+  "reports": {
+    "portugues": {
+      "pages": 43,
+      "compiled": true,
+      "unresolved_references": false,
+      "overfull_boxes": false
+    },
+    "english": {
+      "pages": 41,
+      "compiled": true,
+      "unresolved_references": false,
+      "overfull_boxes": false
+    }
+  },
+  "input_campaign_manifest_sha256": "f2f7610b29c0f7a16166cc6a2e6c4f791b4a3a195204ca5d4e76501cd7c80049"
+}

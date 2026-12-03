@@ -1,0 +1,702 @@
+{
+  "coordinate_real": {
+    "iris": {
+      "aggregate": {
+        "accuracy": {
+          "mean": 0.9488888888888889,
+          "std": 0.03151414427582615
+        },
+        "balanced_accuracy": {
+          "mean": 0.9488888888888889,
+          "std": 0.031514144275826175
+        },
+        "precision_macro": {
+          "mean": 0.949781746031746,
+          "std": 0.031744991440185784
+        },
+        "recall_macro": {
+          "mean": 0.9488888888888889,
+          "std": 0.031514144275826175
+        },
+        "f1_macro": {
+          "mean": 0.9488518106538129,
+          "std": 0.031538370377458345
+        },
+        "f1_weighted": {
+          "mean": 0.9488518106538131,
+          "std": 0.03153837037745832
+        }
+      },
+      "resources": {
+        "logical_qubits": {
+          "min": 78,
+          "max": 78,
+          "mean": 78.0
+        },
+        "q": {
+          "min": 7,
+          "max": 7,
+          "mean": 7.0
+        },
+        "d": {
+          "min": 4,
+          "max": 4,
+          "mean": 4.0
+        },
+        "b": {
+          "min": 7,
+          "max": 7,
+          "mean": 7.0
+        },
+        "p": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "fit_total_seconds": {
+          "min": 25.74611306100269,
+          "max": 26.32826145000581,
+          "mean": 26.15835489190213
+        },
+        "phase_oracle_calls": {
+          "min": 36240,
+          "max": 37014,
+          "mean": 36753.3
+        },
+        "distance_gate_applications": {
+          "min": 98334720,
+          "max": 100439542,
+          "mean": 99564681.4
+        }
+      },
+      "all_ten_forests_and_predictions_match": true,
+      "training_size": 105,
+      "test_size": 45
+    },
+    "wine": {
+      "aggregate": {
+        "accuracy": {
+          "mean": 0.9433962264150942,
+          "std": 0.030811191733121728
+        },
+        "balanced_accuracy": {
+          "mean": 0.9523809523809523,
+          "std": 0.02592052637865799
+        },
+        "precision_macro": {
+          "mean": 0.9483826578963879,
+          "std": 0.026088782941401132
+        },
+        "recall_macro": {
+          "mean": 0.9523809523809523,
+          "std": 0.02592052637865799
+        },
+        "f1_macro": {
+          "mean": 0.9462290360592782,
+          "std": 0.029325923861298536
+        },
+        "f1_weighted": {
+          "mean": 0.9425681026952824,
+          "std": 0.031687488280666684
+        }
+      },
+      "resources": {
+        "logical_qubits": {
+          "min": 134,
+          "max": 150,
+          "mean": 140.8
+        },
+        "q": {
+          "min": 7,
+          "max": 7,
+          "mean": 7.0
+        },
+        "d": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "b": {
+          "min": 6,
+          "max": 7,
+          "mean": 6.5
+        },
+        "p": {
+          "min": 15,
+          "max": 16,
+          "mean": 15.1
+        },
+        "fit_total_seconds": {
+          "min": 50.05178430999513,
+          "max": 53.45916888301144,
+          "mean": 51.44739817619993
+        },
+        "phase_oracle_calls": {
+          "min": 43826,
+          "max": 44367,
+          "mean": 44159.3
+        },
+        "distance_gate_applications": {
+          "min": 498509630,
+          "max": 656181148,
+          "mean": 541231492.2
+        }
+      },
+      "all_ten_forests_and_predictions_match": true,
+      "training_size": 125,
+      "test_size": 53
+    }
+  },
+  "coordinate_synthetic_new": [
+    {
+      "samples": 30,
+      "features": 4,
+      "split_seed": 0,
+      "accuracy": 1.0,
+      "f1_macro": 1.0,
+      "logical_qubits": 45,
+      "fit_seconds": 0.4679971010191366,
+      "phase_oracle_calls": 2532,
+      "distance_gate_applications": 1313426,
+      "classical_equal": true
+    },
+    {
+      "samples": 30,
+      "features": 4,
+      "split_seed": 1,
+      "accuracy": 0.7,
+      "f1_macro": 0.64,
+      "logical_qubits": 45,
+      "fit_seconds": 0.47139432301628403,
+      "phase_oracle_calls": 2555,
+      "distance_gate_applications": 1312426,
+      "classical_equal": true
+    },
+    {
+      "samples": 30,
+      "features": 4,
+      "split_seed": 2,
+      "accuracy": 0.9,
+      "f1_macro": 0.8933333333333333,
+      "logical_qubits": 45,
+      "fit_seconds": 0.4676096269977279,
+      "phase_oracle_calls": 2552,
+      "distance_gate_applications": 1326124,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 4,
+      "split_seed": 0,
+      "accuracy": 0.65,
+      "f1_macro": 0.572121212121212,
+      "logical_qubits": 46,
+      "fit_seconds": 1.4604375880153384,
+      "phase_oracle_calls": 7743,
+      "distance_gate_applications": 3842894,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 4,
+      "split_seed": 1,
+      "accuracy": 0.75,
+      "f1_macro": 0.748095238095238,
+      "logical_qubits": 46,
+      "fit_seconds": 1.4506136770069133,
+      "phase_oracle_calls": 7664,
+      "distance_gate_applications": 3806676,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 4,
+      "split_seed": 2,
+      "accuracy": 0.95,
+      "f1_macro": 0.9492063492063492,
+      "logical_qubits": 46,
+      "fit_seconds": 1.4117435469815973,
+      "phase_oracle_calls": 7596,
+      "distance_gate_applications": 3904514,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 6,
+      "split_seed": 0,
+      "accuracy": 0.95,
+      "f1_macro": 0.9492063492063492,
+      "logical_qubits": 55,
+      "fit_seconds": 1.6780501389876008,
+      "phase_oracle_calls": 7624,
+      "distance_gate_applications": 7372054,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 6,
+      "split_seed": 1,
+      "accuracy": 0.8,
+      "f1_macro": 0.7925396825396825,
+      "logical_qubits": 55,
+      "fit_seconds": 1.6745090860058554,
+      "phase_oracle_calls": 7763,
+      "distance_gate_applications": 7524698,
+      "classical_equal": true
+    },
+    {
+      "samples": 60,
+      "features": 6,
+      "split_seed": 2,
+      "accuracy": 0.95,
+      "f1_macro": 0.9492063492063492,
+      "logical_qubits": 55,
+      "fit_seconds": 1.6518618389964104,
+      "phase_oracle_calls": 7647,
+      "distance_gate_applications": 7489276,
+      "classical_equal": true
+    }
+  ],
+  "coordinate_real_new": [
+    {
+      "dataset": "iris",
+      "split_seed": 0,
+      "train_size": 105,
+      "test_size": 45,
+      "metrics": {
+        "labels": [
+          "Iris-setosa",
+          "Iris-versicolor",
+          "Iris-virginica"
+        ],
+        "n": 45,
+        "accuracy": 0.8888888888888888,
+        "balanced_accuracy": 0.888888888888889,
+        "precision_macro": 0.8898809523809524,
+        "recall_macro": 0.888888888888889,
+        "f1_macro": 0.8887652947719689,
+        "f1_weighted": 0.888765294771969,
+        "opf_accuracy": 0.9166666666666666,
+        "cohen_kappa": 0.8333333333333333,
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            3
+          ],
+          [
+            0,
+            2,
+            13
+          ]
+        ],
+        "per_class": [
+          {
+            "label": "Iris-setosa",
+            "support": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "label": "Iris-versicolor",
+            "support": 15,
+            "precision": 0.8571428571428571,
+            "recall": 0.8,
+            "f1": 0.8275862068965518
+          },
+          {
+            "label": "Iris-virginica",
+            "support": 15,
+            "precision": 0.8125,
+            "recall": 0.8666666666666667,
+            "f1": 0.8387096774193549
+          }
+        ]
+      },
+      "logical_qubits": 78,
+      "fit_seconds": 25.22984172901488,
+      "classical_equal": true
+    },
+    {
+      "dataset": "wine",
+      "split_seed": 0,
+      "train_size": 125,
+      "test_size": 53,
+      "metrics": {
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "n": 53,
+        "accuracy": 0.9622641509433962,
+        "balanced_accuracy": 0.9682539682539683,
+        "precision_macro": 0.9602339181286549,
+        "recall_macro": 0.9682539682539683,
+        "f1_macro": 0.9628300714507612,
+        "f1_weighted": 0.9619010357136579,
+        "opf_accuracy": 0.9750915750915751,
+        "cohen_kappa": 0.9429494079655544,
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            1,
+            19,
+            1
+          ],
+          [
+            0,
+            0,
+            14
+          ]
+        ],
+        "per_class": [
+          {
+            "label": 1,
+            "support": 18,
+            "precision": 0.9473684210526315,
+            "recall": 1.0,
+            "f1": 0.972972972972973
+          },
+          {
+            "label": 2,
+            "support": 21,
+            "precision": 1.0,
+            "recall": 0.9047619047619048,
+            "f1": 0.9500000000000001
+          },
+          {
+            "label": 3,
+            "support": 14,
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1": 0.9655172413793104
+          }
+        ]
+      },
+      "logical_qubits": 147,
+      "fit_seconds": 48.45100480300607,
+      "classical_equal": true
+    }
+  ],
+  "large_kernel_projection": [
+    {
+      "n_train": 1000,
+      "features": 20,
+      "coordinate_bits": 7,
+      "value_bits": 18,
+      "logical_qubits": 208,
+      "padded_addresses": 1024,
+      "classical_complete_fit_seconds": 0.08255880800425075,
+      "prototype_count": 8,
+      "total_improvements": 6395,
+      "ideal_query_proxy": 56982.23586704332,
+      "per_source": [
+        {
+          "source": 0,
+          "forward_distance_gates": 15032,
+          "iteration_seconds": [
+            0.009573251668674251,
+            0.009945800668598773,
+            0.009858912002528086,
+            0.009634128999702321,
+            0.01018683533281243
+          ],
+          "median_seconds": 0.009858912002528086
+        },
+        {
+          "source": 499,
+          "forward_distance_gates": 14679,
+          "iteration_seconds": [
+            0.00947729999703976,
+            0.00954455733396268,
+            0.009954413665885417,
+            0.01014695633299804,
+            0.009638268000950726
+          ],
+          "median_seconds": 0.009638268000950726
+        },
+        {
+          "source": 999,
+          "forward_distance_gates": 14178,
+          "iteration_seconds": [
+            0.009657754000121107,
+            0.00953723833663389,
+            0.009846524335443974,
+            0.010023702998296358,
+            0.00977100700159402
+          ],
+          "median_seconds": 0.00977100700159402
+        }
+      ],
+      "iteration_seconds_min_source": 0.009638268000950726,
+      "iteration_seconds_mean_source": 0.009756062335024277,
+      "iteration_seconds_max_source": 0.009858912002528086,
+      "empty_search_expected_phase_calls_all_sources": 1216000.0,
+      "resource_simulations": [
+        {
+          "seed": 0,
+          "phase_oracle_calls": 1267442,
+          "candidate_predicate_checks": 119120,
+          "state_preparations": 119120,
+          "measurements": 119120,
+          "diffusion_steps": 1267442,
+          "found_flag_writes": 6395,
+          "searches": 7395,
+          "termination_returns": 1000,
+          "capped_window_failures": 73016
+        },
+        {
+          "seed": 1,
+          "phase_oracle_calls": 1268259,
+          "candidate_predicate_checks": 118534,
+          "state_preparations": 118534,
+          "measurements": 118534,
+          "diffusion_steps": 1268259,
+          "found_flag_writes": 6395,
+          "searches": 7395,
+          "termination_returns": 1000,
+          "capped_window_failures": 73009
+        },
+        {
+          "seed": 2,
+          "phase_oracle_calls": 1263513,
+          "candidate_predicate_checks": 118574,
+          "state_preparations": 118574,
+          "measurements": 118574,
+          "diffusion_steps": 1263513,
+          "found_flag_writes": 6395,
+          "searches": 7395,
+          "termination_returns": 1000,
+          "capped_window_failures": 73008
+        }
+      ],
+      "estimated_phase_calls_mean": 1266404.6666666667,
+      "estimated_simulation_seconds_min_source": 12205.947574988004,
+      "estimated_simulation_seconds_mean_source": 12355.122869365641,
+      "estimated_simulation_seconds_max_source": 12485.372168257582,
+      "estimate_note": "Iteration time \u00d7 projected calls, plus measured classical fit. Excludes some controller/state-preparation overhead. Not a full quantum-kernel training run."
+    },
+    {
+      "n_train": 5000,
+      "features": 20,
+      "coordinate_bits": 7,
+      "value_bits": 19,
+      "logical_qubits": 214,
+      "padded_addresses": 8192,
+      "classical_complete_fit_seconds": 1.3484460579929873,
+      "prototype_count": 8,
+      "total_improvements": 44974,
+      "ideal_query_proxy": 658438.0741766628,
+      "per_source": [
+        {
+          "source": 0,
+          "forward_distance_gates": 16716,
+          "iteration_seconds": [
+            0.06294510733278003,
+            0.059874338665395044,
+            0.06057477233601579,
+            0.062064769663265906,
+            0.062463679001666605
+          ],
+          "median_seconds": 0.062064769663265906
+        },
+        {
+          "source": 2499,
+          "forward_distance_gates": 15876,
+          "iteration_seconds": [
+            0.06144607766570213,
+            0.06796421799905754,
+            0.0666682230027315,
+            0.06509683333085074,
+            0.06473672100401018
+          ],
+          "median_seconds": 0.06509683333085074
+        },
+        {
+          "source": 4999,
+          "forward_distance_gates": 16704,
+          "iteration_seconds": [
+            0.062293272999037676,
+            0.06158247900020797,
+            0.06336118766436509,
+            0.061526586665422656,
+            0.06101006100167675
+          ],
+          "median_seconds": 0.06158247900020797
+        }
+      ],
+      "iteration_seconds_min_source": 0.06158247900020797,
+      "iteration_seconds_mean_source": 0.06291469399810821,
+      "iteration_seconds_max_source": 0.06509683333085074,
+      "empty_search_expected_phase_calls_all_sources": 20267500.0,
+      "resource_simulations": [
+        {
+          "seed": 0,
+          "phase_oracle_calls": 21216893,
+          "candidate_predicate_checks": 830648,
+          "state_preparations": 830648,
+          "measurements": 830648,
+          "diffusion_steps": 21216893,
+          "found_flag_writes": 44974,
+          "searches": 49974,
+          "termination_returns": 5000,
+          "capped_window_failures": 420065
+        },
+        {
+          "seed": 1,
+          "phase_oracle_calls": 21183465,
+          "candidate_predicate_checks": 829366,
+          "state_preparations": 829366,
+          "measurements": 829366,
+          "diffusion_steps": 21183465,
+          "found_flag_writes": 44974,
+          "searches": 49974,
+          "termination_returns": 5000,
+          "capped_window_failures": 420039
+        },
+        {
+          "seed": 2,
+          "phase_oracle_calls": 21223329,
+          "candidate_predicate_checks": 830558,
+          "state_preparations": 830558,
+          "measurements": 830558,
+          "diffusion_steps": 21223329,
+          "found_flag_writes": 44974,
+          "searches": 49974,
+          "termination_returns": 5000,
+          "capped_window_failures": 420040
+        }
+      ],
+      "estimated_phase_calls_mean": 21207895.666666668,
+      "estimated_simulation_seconds_min_source": 1306034.7895311017,
+      "estimated_simulation_seconds_mean_source": 1334288.2662121386,
+      "estimated_simulation_seconds_max_source": 1380566.8495110718,
+      "estimate_note": "Iteration time \u00d7 projected calls, plus measured classical fit. Excludes some controller/state-preparation overhead. Not a full quantum-kernel training run."
+    },
+    {
+      "n_train": 10000,
+      "features": 20,
+      "coordinate_bits": 7,
+      "value_bits": 19,
+      "logical_qubits": 215,
+      "padded_addresses": 16384,
+      "classical_complete_fit_seconds": 4.997293380001793,
+      "prototype_count": 8,
+      "total_improvements": 100309,
+      "ideal_query_proxy": 1892318.7894727679,
+      "per_source": [
+        {
+          "source": 0,
+          "forward_distance_gates": 16463,
+          "iteration_seconds": [
+            0.130582329002209,
+            0.12781799899918647,
+            0.12451243500011817,
+            0.1262082840015258,
+            0.12930739566703173
+          ],
+          "median_seconds": 0.12781799899918647
+        },
+        {
+          "source": 4999,
+          "forward_distance_gates": 15766,
+          "iteration_seconds": [
+            0.13246927766886074,
+            0.13280736999877263,
+            0.13145790766672386,
+            0.12902285899811736,
+            0.13406482633339087
+          ],
+          "median_seconds": 0.13246927766886074
+        },
+        {
+          "source": 9999,
+          "forward_distance_gates": 16706,
+          "iteration_seconds": [
+            0.12738851599957948,
+            0.12491157033461302,
+            0.12847303899858767,
+            0.12967162300386312,
+            0.12902457933523692
+          ],
+          "median_seconds": 0.12847303899858767
+        }
+      ],
+      "iteration_seconds_min_source": 0.12781799899918647,
+      "iteration_seconds_mean_source": 0.12958677188887827,
+      "iteration_seconds_max_source": 0.13246927766886074,
+      "empty_search_expected_phase_calls_all_sources": 60835000.0,
+      "resource_simulations": [
+        {
+          "seed": 0,
+          "phase_oracle_calls": 63709773,
+          "candidate_predicate_checks": 1889512,
+          "state_preparations": 1889512,
+          "measurements": 1889512,
+          "diffusion_steps": 63709773,
+          "found_flag_writes": 100309,
+          "searches": 110309,
+          "termination_returns": 10000,
+          "capped_window_failures": 890039
+        },
+        {
+          "seed": 1,
+          "phase_oracle_calls": 63662968,
+          "candidate_predicate_checks": 1888490,
+          "state_preparations": 1888490,
+          "measurements": 1888490,
+          "diffusion_steps": 63662968,
+          "found_flag_writes": 100309,
+          "searches": 110309,
+          "termination_returns": 10000,
+          "capped_window_failures": 890056
+        },
+        {
+          "seed": 2,
+          "phase_oracle_calls": 63753350,
+          "candidate_predicate_checks": 1889551,
+          "state_preparations": 1889551,
+          "measurements": 1889551,
+          "diffusion_steps": 63753350,
+          "found_flag_writes": 100309,
+          "searches": 110309,
+          "termination_returns": 10000,
+          "capped_window_failures": 890048
+        }
+      ],
+      "estimated_phase_calls_mean": 63708697.0,
+      "estimated_simulation_seconds_min_source": 8143118.169385474,
+      "estimated_simulation_seconds_mean_source": 8255804.385476663,
+      "estimated_simulation_seconds_max_source": 8439445.072814316,
+      "estimate_note": "Iteration time \u00d7 projected calls, plus measured classical fit. Excludes some controller/state-preparation overhead. Not a full quantum-kernel training run."
+    }
+  ],
+  "query_resource_model_validation": [
+    {
+      "dataset": "iris",
+      "actual_query_mean": 36753.3,
+      "resource_model_mean": 36848.8,
+      "relative_difference": 0.002598406129517672,
+      "note": "Distribution-equivalent resource simulation, not seed-identical sampling."
+    },
+    {
+      "dataset": "wine",
+      "actual_query_mean": 44159.3,
+      "resource_model_mean": 44099.9,
+      "relative_difference": -0.001345130017912477,
+      "note": "Distribution-equivalent resource simulation, not seed-identical sampling."
+    }
+  ],
+  "profiles": "results/scaling_to_100000/aggregate.csv"
+}
